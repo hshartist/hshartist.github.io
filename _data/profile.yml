@@ -71,6 +71,45 @@ card:
   affiliation_ko: "한국생명공학연구원 노화융합연구단"
   affiliation_en: "Aging Convergence Research Center, KRIBB"
 
+# -------------------------------------------------- TODAY IS… (오늘의 상태와 프로필 그림)
+# 한국 시간 기준으로 평일(월~금)에는 weekday, 주말에는 weekend 목록에서 하나가 뽑혀 나옵니다.
+# 뽑힌 상태의 image 가 그날의 프로필 그림이 됩니다. 그림 파일은 avatars 폴더에 있습니다.
+# change 가 "daily" 면 하루에 하나(그날은 누가 봐도 같은 것), "visit" 이면 페이지를 열 때마다 새로 뽑습니다.
+#   daily 일 때는 한 주 안에서 같은 상태가 겹치지 않도록 섞어서 정합니다.
+# 상태를 더하려면 "- ko:" 부터 "image:" 까지 세 줄을 복사해 붙이고 고칩니다.
+# 자바스크립트가 꺼진 브라우저에서는 위 card 의 today_ko / today_en 과 작은 세포 그림이 대신 보입니다.
+today:
+  change: "daily"
+  weekday:
+    - ko: "세포 키우는 중"
+      en: "culturing cells"
+      image: "avatars/culture.png"
+    - ko: "데이터 분석 중"
+      en: "analyzing data"
+      image: "avatars/analysis.png"
+    - ko: "미팅 준비 중"
+      en: "getting ready for a meeting"
+      image: "avatars/meeting.png"
+    - ko: "라이브러리 프렙 중"
+      en: "prepping libraries"
+      image: "avatars/libprep.png"
+    - ko: "논문 읽는 중"
+      en: "reading papers"
+      image: "avatars/reading.png"
+  weekend:
+    - ko: "예술 작업 중"
+      en: "making art"
+      image: "avatars/art.png"
+    - ko: "OTT 보는 중"
+      en: "streaming a show"
+      image: "avatars/ott.png"
+    - ko: "데이트 중"
+      en: "on a date"
+      image: "avatars/date.png"
+    - ko: "쉬는 중"
+      en: "resting"
+      image: "avatars/rest.png"
+
 # 파도타기: 왼쪽 카드 아래의 바깥 링크 모음
 surf:
   - label: "GitHub"
@@ -86,13 +125,13 @@ surf:
 #   (home, profile, research, paper, jukebox, video, diary, game, visitor). 필요 없으면 "" 로 둡니다.
 # 맨 위 소식에 NEW 표시가 붙습니다. 새 소식은 맨 위에 추가합니다.
 home:
-  room_ko: "어린 세포는 작고 맑습니다. 늙은 세포는 커지고 파랗게 물들어 꾸벅꾸벅 좁니다."
-  room_en: "Young cells are small and pale. Old ones grow, turn blue and doze off."
+  room_ko: "젊고 건강한 세포는 적절하게 분열하며, 활발하게 자신의 역할을 수행합니다. 노화 세포는 데미지가 오면 발생하여 회복을 돕지만, 일반적으로 자신의 역할을 유기하고, 지속적으로 SASP를 분비해 종종 주위의 세포들을 노화시키기도 합니다. 면역 세포는 이런 노화 세포가 적절한 시기에 제거되도록 제어합니다. 일반적으로, 노화 세포가 잘 컨트롤 되며 항상성을 유지하는 것이 이 작은 사회의 건강을 좌우합니다."
+  room_en: "Young, healthy cells divide as they should and keep busy at their jobs. Senescent cells appear when damage comes and help with the recovery, but in general they stop doing their own part, and they keep secreting SASP, which now and then turns the cells around them senescent too. Immune cells see to it that these senescent cells are cleared at the right time. On the whole, the health of this small society depends on senescent cells being kept well under control and homeostasis being maintained."
   # 미니룸 아래에 나오는 한 줄 안내 (미니룸이 움직일 때만 보입니다)
-  room_tip_ko: "세포나 바닥을 눌러 보세요."
-  room_tip_en: "Tap a cell or the floor."
-  lede_en: "I study cellular aging and senescence with single-cell genomics at the Aging Convergence Research Center, KRIBB, in Daejeon, Korea. Outside the lab I write, and make videos and music about biology."
-  lede_ko: "대전 한국생명공학연구원(KRIBB) 노화융합연구단에서 단일세포 유전체학으로 세포의 노화를 연구합니다. 연구실 밖에서는 글을 쓰고, 생물학을 다룬 영상과 음악을 만듭니다."
+  room_tip_ko: "세포를 눌러 보세요. 창문, 약병, DNA 화면, 문을 누르면 데미지가 생깁니다."
+  room_tip_en: "Tap a cell. Tap the window, the bottles, the DNA screen or the door to cause damage."
+  lede_en: "I study cellular senescence with single-cell functional genomics at the Aging Convergence Research Center, KRIBB. Outside the lab I sometimes write, and as a hobby I make videos or music about biology."
+  lede_ko: "한국생명공학연구원(KRIBB) 노화융합연구단에서 단일세포 기능유전체학으로 세포 노화를 연구합니다. 연구실 밖에서는 종종 글을 쓰고, 취미로 생물학을 다룬 영상이나 음악을 만듭니다."
   news:
     - date: "2026.12"
       text_en: "Opened this homepage."
@@ -149,29 +188,36 @@ awards:
 
 # -------------------------------------------------- Research 연구
 research:
-  intro_en: "Cells keep a record of what they have been through. As time passes and damage adds up, differences build up in their transcriptomes and epigenomes. I work on tracing that build-up one cell at a time."
-  intro_ko: "세포에는 지나온 시간이 남습니다. 시간이 흐르고 손상이 거듭되면 전사체와 후성유전체에 차이가 쌓입니다. 저는 그 차이가 쌓여 가는 과정을 세포 하나하나에서 추적하는 방법을 연구합니다."
+  intro_en: "Each cell keeps a record of the time it has lived through. As time passes and damage adds up, differences gradually build up in its transcriptome and epigenome. I work on ways to trace that build-up in each cell, one by one."
+  intro_ko: "세포에는 그 세포가 지나온 시간과 기록이 남습니다. 시간이 흐르고 손상이 거듭되면 전사체와 후성유전체에 점차 차이가 쌓입니다. 저는 그 차이가 쌓여 가는 과정을 각 세포 하나하나에서 추적하는 방법을 연구합니다."
   items:
     - label_en: "Question"
       label_ko: "질문"
       title_en: "Senescence as a time course"
       title_ko: "시간의 흐름으로 본 세포노화"
-      text_en: "For my master's thesis I followed human fibroblasts as they became senescent, profiling single nuclei over successive days instead of comparing one before with one after."
-      text_ko: "석사 학위 연구에서는 사람 섬유아세포가 노화세포로 바뀌어 가는 과정을 따라갔습니다. 전후 두 시점만 비교하는 대신, 여러 날에 걸쳐 단일핵 전사체를 읽었습니다."
+      text_en: "What exactly is happening at the moment a cell's fate switches and it commits to senescence? During my master's course I followed human fibroblasts as they turned into senescent cells. Instead of comparing only two time points, before and after induction, I read single-nucleus transcriptomes over successive days, hoping to read the past, present and future of senescent cells."
+      text_ko: "세포가 노화되기로 결정한 운명 전환의 순간은 대체 어떤 상황일까? 석사 학위 과정동안엔 사람 섬유아세포가 노화세포로 바뀌어 가는 과정을 추적했습니다. 노화 유도 전후의 두 시점만 비교하는 대신, 여러 날에 걸쳐 단일핵 전사체를 읽어 노화 세포들의 과거와 현재, 미래를 읽고자 합니다."
+
+    - label_en: "Analysis"
+      label_ko: "분석"
+      title_en: "From counts to gene regulatory programs"
+      title_ko: "발현량에서 유전자 조절 프로그램까지"
+      text_en: "I analyze the data in R and on Linux. In general I use Seurat for processing, hdWGCNA for co-expression modules, decoupleR for transcription factor activity and Slingshot for trajectories. Combinatorial indexing data come from custom sequencing, so I build the count matrices myself on Linux."
+      text_ko: "분석은 R과 Linux로 합니다. 일반적으로 Seurat으로 데이터를 처리하고, hdWGCNA로 공발현 모듈을, decoupleR로 전사인자 활성을, Slingshot으로 세포의 궤적을 봅니다. Combinatorial indexing 기반 시퀀싱의 경우, custom seq으로서 Linux를 통해 직접 매트릭스를 제작합니다."
 
     - label_en: "Bench"
       label_ko: "실험"
       title_en: "Combinatorial indexing, hands on"
-      title_ko: "직접 만드는 combinatorial indexing 라이브러리"
-      text_en: "I prepare single-nucleus RNA-seq and ATAC-seq libraries with EasySci, a combinatorial indexing method, and do the wet-lab work myself: Tn5 purification, library preparation and cell culture."
-      text_ko: "combinatorial indexing 방식인 EasySci로 단일핵 RNA-seq과 ATAC-seq 라이브러리를 만듭니다. Tn5 정제, 라이브러리 제작, 세포 배양까지 실험을 직접 합니다."
+      title_ko: "직접 만든 combinatorial indexing 라이브러리"
+      text_en: "I prepare single-nucleus RNA-seq and ATAC-seq libraries with EasySci, a combinatorial indexing method, and carry out the whole experiment myself, from handling Tn5 to library preparation and cell culture."
+      text_ko: "combinatorial indexing 방식인 EasySci로 단일핵 RNA-seq과 ATAC-seq 라이브러리를 만듭니다. Tn5 컨트롤부터 라이브러리 제작, 세포 배양까지 전 과정의 실험을 직접 수행합니다."
 
-    - label_en: "Analysis"
-      label_ko: "분석"
-      title_en: "From counts to regulatory programs"
-      title_ko: "발현량에서 조절 프로그램까지"
-      text_en: "I analyze the data in R: Seurat for processing, hdWGCNA for co-expression modules, decoupleR for transcription factor activity and Slingshot for trajectories."
-      text_ko: "분석은 R로 합니다. Seurat으로 데이터를 처리하고, hdWGCNA로 공발현 모듈을, decoupleR로 전사인자 활성을, Slingshot으로 세포의 궤적을 봅니다."
+    - label_en: "Screening"
+      label_ko: "스크리닝"
+      title_en: "Genome-wide perturbation screening"
+      title_ko: "전 유전체 교란 스크리닝"
+      text_en: "To find targets that switch senescent cells, I set up a qgRNA library and a TF MORF screening system for perturbation screening. I designed sciseq primers so that the perturbed gene ID of each cell can be captured on the EasySci platform, and I am now generating and analyzing the data."
+      text_ko: "노화세포를 switching하는 타겟을 찾고자, Perturbation screening을 위한 qgRNA library, TF MORF 스크리닝 시스템을 구축했고, 각 세포별 교란 gene ID를 EasySci 플랫폼에서 캡처할 수 있도록 sciseq 전용 프라이머를 직접 디자인하여 데이터 생산 및 분석중입니다."
 
 
 # -------------------------------------------------- Paper 논문
@@ -185,9 +231,9 @@ publications:
     journal: "Redox Biology"
     issue: "98, 104469 (2026)."
     doi: "10.1016/j.redox.2026.104469"
-    note_en: "Co-first author. I made the proteomics figure (Figure 1)."
-    summary_ko: "세포질에 쌓인 TDP-43 응집체가 Trx1 mRNA를 붙잡아 번역을 막고, 그 결과 산화 스트레스와 신경독성이 커진다는 것을 보인 연구입니다."
-    note_ko: "공동 제1저자로 참여해 프로테오믹스 분석 그림(Figure 1)을 맡았습니다."
+    note_en: "Co-first author. I handled the proteomics analysis in Figure 1."
+    summary_ko: "세포질에 쌓인 TDP-43 응집체가 Trx1 mRNA를 붙잡아 번역을 막고, 그 결과 산화 스트레스와 신경독성이 커진다는 것을 증명한 연구입니다."
+    note_ko: "저는 공동 1저자로서 Figure 1의 프로테오믹스 분석 파트를 맡았습니다."
 
   - year: "2024"
     title: "Comparative Analysis on Methylation Levels of Nerve and Stress Related Genes in Charcot-Marie-Tooth Disease Type 1A Patients"
@@ -196,9 +242,9 @@ publications:
     journal: "Journal of the Korean Neurological Association"
     issue: "42(2), 126–137 (2024)."
     doi: "10.17340/jkna.2023.0076"
-    note_en: "Second author. The article is written in Korean."
+    note_en: "Second author. I handled the statistical analysis and interpretation of the data. The article is written in Korean."
     summary_ko: "샤르코-마리-투스병 1A형 환자와 대조군의 DNA 메틸화 수준을 비교해, 신경계와 스트레스에 관련된 유전자 주변에서 메틸화 차이를 확인한 연구입니다."
-    note_ko: "제2저자로 참여했습니다. 대한신경과학회지에 실렸습니다."
+    note_ko: "저는 제2저자로 데이터의 통계 분석 및 해석을 맡았습니다."
 
 
 # -------------------------------------------------- Jukebox 쥬크박스
@@ -210,16 +256,16 @@ publications:
 #   (브라우저가 소리 나는 자동 재생을 막기 때문에, 들어오자마자 저절로 나오게 할 수는 없습니다.)
 jukebox:
   autoplay: false
-  intro_en: "Songs I made. Press play and the music keeps going while you look around."
-  intro_ko: "직접 만든 노래입니다. 재생을 누르면 다른 탭을 둘러보는 동안에도 계속 흐릅니다."
+  intro_en: "A list of songs I made with Suno AI. [Press play and the music keeps going while you look around.]"
+  intro_ko: "Suno AI를 이용하여 직접 제작한 노래 리스트입니다. [재생을 누르면 다른 탭을 둘러보는 동안에도 계속 흐릅니다.]"
   tracks:
     - title: "Beyond the Clock"
       title_ko: "노화세포의 밤"
       file: "music/beyond-the-clock.mp3"
       cover: "music/beyond-the-clock.jpg"
       length: "03:42"
-      text_en: "A song about aging, clearing senescent cells and the wish to live forever. Made with Suno AI."
-      text_ko: "노화와 노화세포 제거, 그리고 영원히 살고 싶다는 바람을 담은 노래입니다. Suno AI로 만들었습니다."
+      text_en: "A song about the fighting spirit of scientists who set out to clear senescent cells for humanity's age-old wish, eternal life."
+      text_ko: "오랜 인류의 염원, 영생을 위해 노화 세포를 제거하고자 하는 과학자들의 투지를 담은 노래입니다."
       link: ""
       link_label: ""
 
@@ -264,11 +310,19 @@ game:
   intro_ko: "파이펫 에이드 버튼을 꾹 눌러 배지를 올리다가, 목표 눈금에서 손을 떼는 게임입니다. 모두 다섯 판이고 갈수록 빨라집니다. 한 판에 100점까지, 필터를 적시면 0점입니다."
 
 
+# -------------------------------------------------- 방문자 수와 게임 순위를 적어 둘 곳
+# 이 사이트는 파일만 보여 주기 때문에, 방문자 수와 순위처럼 쌓이는 숫자는 바깥에 적어 둘 곳이 있어야 합니다.
+# 설치 안내(hompy-store-setup)대로 Google 스프레드시트에 저장소를 만들고, 받은 주소를 url 의 따옴표 안에 붙여 넣습니다.
+# url 이 비어 있는 동안에는 방문자 수가 나오지 않고, 게임 순위는 보는 사람 각자의 브라우저에만 남습니다.
+backend:
+  url: ""
+
+
 # -------------------------------------------------- Visitor 방명록
 # 링크를 더 걸려면 "- label:" 부터 "url:" 까지 세 줄을 복사해 아래에 붙입니다.
 contact:
-  note_en: "There is no guestbook yet, so please write to me by email."
-  note_ko: "방명록은 아직 없습니다. 하고 싶은 말은 메일로 보내 주세요."
+  note_en: "The guestbook is still in the works. If you have a question, please reach me through the contacts below!"
+  note_ko: "방명록은 아직 준비중입니다. 궁금한 점은 아래 연락처를 통해 연락주세요!"
   email: "hshartist@kribb.re.kr"
   links:
     - label: "ORCID"
