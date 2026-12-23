@@ -1,0 +1,269 @@
+# ==============================================================
+#  hshartist.github.io 에 나오는 글은 전부 이 파일에 있습니다.
+#
+#  고치는 법
+#    1. 큰따옴표 " " 안의 글만 바꿉니다.
+#    2. Commit changes 를 누르면 몇 분 뒤 사이트에 반영됩니다.
+#
+#  지켜야 할 것
+#    - 줄 맨 앞의 빈칸(들여쓰기)과 콜론(:)은 그대로 둡니다.
+#    - 글 안에 큰따옴표를 쓰려면 \" 로 적습니다.
+#    - # 으로 시작하는 줄은 설명입니다. 사이트에는 나오지 않습니다.
+#    - 이름이 _en 으로 끝나면 영어, _ko 로 끝나면 한국어 자리에 들어갑니다.
+#
+#  탭이 나타나는 조건
+#    - Paper    : publications 에 논문이 하나라도 있을 때
+#    - Jukebox  : tracks 에 file 이 채워진 곡이 있을 때 (첫 곡이 BGM 이 됩니다)
+#    - Video    : video 항목 중 link 가 채워진 것이 있을 때
+#    - Diary    : diary 항목 중 link 가 채워진 것이 있을 때
+#    link 가 비어 있는 항목은 사이트에 나오지 않습니다.
+#
+#  고쳤는데 사이트가 바뀌지 않을 때
+#    형식이 어긋나면 사이트가 새로 만들어지지 않습니다. 저장소의 Actions 탭에서
+#    실패한 실행을 열면 이 파일의 몇 번째 줄 근처가 문제인지 나옵니다.
+#    대부분 따옴표를 닫지 않았거나 들여쓰기가 바뀐 경우입니다.
+# ==============================================================
+
+# 홈피 이름. 맨 위에 큰 글씨로 나옵니다. 띄어쓰기한 자리에서 줄이 바뀔 수 있습니다.
+site_title_ko: "황작가의 미니홈피"
+site_title_en: "Author Hwang's mini homepage"
+
+# 별명은 왼쪽 카드에 크게, 이름은 그 아래 작게 나옵니다. 별명을 "" 로 비우면 이름이 크게 나옵니다.
+nickname_ko: "황작가"
+name_en: "Seonhyeok Hwang"
+name_ko: "황선혁"
+handle: "hshartist"
+
+# 검색 결과나 링크 미리보기에 보이는 한 줄 소개
+description: "황작가의 미니홈피. Seonhyeok Hwang (황선혁) studies cellular aging and senescence with single-cell genomics at KRIBB, and writes and makes videos and music about biology."
+
+# 홈피 이름 아래에서 흐르는 글
+ticker_ko: "세포의 시간을 읽고, 이야기를 씁니다"
+ticker_en: "I read the time kept in cells, and I write stories"
+
+
+# -------------------------------------------------- 꾸미기
+# title_font: 홈피 이름에 쓰는 글씨체입니다. 아래 다섯 가지 중 하나를 적습니다.
+#   "dunggeunmo"  Neo둥근모       도스 시절 둥근모꼴 (지금 쓰는 글씨)
+#   "galmuri"     갈무리11 Bold   굵은 도트 글씨
+#   "bubble"      Bagel Fat One   통통한 버블 글씨
+#   "gugi"        Gugi            각진 사이버 글씨
+#   "blackhan"    Black Han Sans  굵은 고딕
+# sparkle_cursor: true 면 마우스를 따라 반짝이가 나옵니다. 끄려면 false 로 바꿉니다.
+skin:
+  title_font: "dunggeunmo"
+  sparkle_cursor: true
+
+# 맨 아래에 붙는 작은 배지입니다. 줄을 지우거나 더해도 됩니다. 한 줄에 영문 13자 안팎이 알맞습니다.
+badges:
+  - "since 2026.12"
+  - "single cell ♥"
+  - "GitHub Pages"
+
+
+# -------------------------------------------------- 왼쪽 프로필 카드
+card:
+  today_ko: "세포 키우는 중"
+  today_en: "culturing cells"
+  welcome_ko: "황작가의 미니홈피에 오신 것을 환영합니다!"
+  welcome_en: "Welcome to my mini homepage!"
+  affiliation_ko: "한국생명공학연구원 노화융합연구단"
+  affiliation_en: "Aging Convergence Research Center, KRIBB"
+
+# 파도타기: 왼쪽 카드 아래의 바깥 링크 모음
+surf:
+  - label: "GitHub"
+    url: "https://github.com/hshartist"
+  - label: "ORCID"
+    url: "https://orcid.org/0009-0008-7056-8415"
+  - label: "YouTube"
+    url: "https://www.youtube.com/@author_hwang"
+
+
+# -------------------------------------------------- Home 홈
+# news 의 go 에는 눌렀을 때 열릴 탭 이름을 적습니다
+#   (home, profile, research, paper, jukebox, video, diary, visitor). 필요 없으면 "" 로 둡니다.
+# 맨 위 소식에 NEW 표시가 붙습니다. 새 소식은 맨 위에 추가합니다.
+home:
+  room_ko: "어린 세포는 작고 맑습니다. 늙은 세포는 커지고 파랗게 물들어 꾸벅꾸벅 좁니다."
+  room_en: "Young cells are small and pale. Old ones grow, turn blue and doze off."
+  lede_en: "I study cellular aging and senescence with single-cell genomics at the Aging Convergence Research Center, KRIBB, in Daejeon, Korea. Outside the lab I write, and make videos and music about biology."
+  lede_ko: "대전 한국생명공학연구원(KRIBB) 노화융합연구단에서 단일세포 유전체학으로 세포의 노화를 연구합니다. 연구실 밖에서는 글을 쓰고, 생물학을 다룬 영상과 음악을 만듭니다."
+  news:
+    - date: "2026.12"
+      text_en: "Opened this homepage."
+      text_ko: "홈피를 열었습니다."
+      go: ""
+    - date: "2026.11"
+      text_en: "New paper out in Redox Biology."
+      text_ko: "Redox Biology에 논문이 나왔습니다."
+      go: "paper"
+    - date: "2026.08"
+      text_en: "Finished my M.Sc."
+      text_ko: "석사 과정을 마쳤습니다."
+      go: "profile"
+
+
+# -------------------------------------------------- Profile 프로필
+# detail_en / detail_ko 는 없어도 됩니다. 필요 없으면 그 두 줄을 지웁니다.
+background:
+  - period: "2024.03 – 2026.08"
+    title_en: "M.Sc., Convergent Bioscience and Informatics"
+    place_en: "Chungnam National University and KRIBB"
+    detail_en: "Thesis: Longitudinal single-cell transcriptome analysis of cellular senescence"
+    title_ko: "생명정보융합 석사"
+    place_ko: "충남대학교–한국생명공학연구원(KRIBB)"
+    detail_ko: "학위논문: 세포 노화의 종단 단일 세포 전사체 분석"
+
+  - period: "2023.02 – 2023.10"
+    title_en: "Research intern"
+    place_en: "Aging Convergence Research Center, KRIBB"
+    detail_en: "Aging induction and single-cell transcriptome profiling"
+    title_ko: "연구 인턴"
+    place_ko: "한국생명공학연구원 노화융합연구단"
+    detail_ko: "노화 유도, 단일세포 전사체 프로파일링"
+
+  - period: "2016.03 – 2023.02"
+    title_en: "B.Sc., Biological Sciences"
+    place_en: "Kongju National University"
+    title_ko: "생명과학 학사"
+    place_ko: "공주대학교"
+
+awards:
+  - year: "2025"
+    title_en: "Outstanding Poster Award"
+    place_en: "Korea Genome Organization (KOGO)"
+    title_ko: "우수포스터상"
+    place_ko: "한국유전체학회"
+
+  - year: "2022"
+    title_en: "Outstanding Poster Award"
+    place_en: "Korean Society for Integrative Biology (KSIB)"
+    title_ko: "우수포스터상"
+    place_ko: "한국통합생물학회"
+
+
+# -------------------------------------------------- Research 연구
+research:
+  intro_en: "Cells keep a record of what they have been through. As time passes and damage adds up, differences build up in their transcriptomes and epigenomes. I work on tracing that build-up one cell at a time."
+  intro_ko: "세포에는 지나온 시간이 남습니다. 시간이 흐르고 손상이 거듭되면 전사체와 후성유전체에 차이가 쌓입니다. 저는 그 차이가 쌓여 가는 과정을 세포 하나하나에서 추적하는 방법을 연구합니다."
+  items:
+    - label_en: "Question"
+      label_ko: "질문"
+      title_en: "Senescence as a time course"
+      title_ko: "시간의 흐름으로 본 세포노화"
+      text_en: "For my master's thesis I followed human fibroblasts as they became senescent, profiling single nuclei over successive days instead of comparing one before with one after."
+      text_ko: "석사 학위 연구에서는 사람 섬유아세포가 노화세포로 바뀌어 가는 과정을 따라갔습니다. 전후 두 시점만 비교하는 대신, 여러 날에 걸쳐 단일핵 전사체를 읽었습니다."
+
+    - label_en: "Bench"
+      label_ko: "실험"
+      title_en: "Combinatorial indexing, hands on"
+      title_ko: "직접 만드는 combinatorial indexing 라이브러리"
+      text_en: "I prepare single-nucleus RNA-seq and ATAC-seq libraries with EasySci, a combinatorial indexing method, and do the wet-lab work myself: Tn5 purification, library preparation and cell culture."
+      text_ko: "combinatorial indexing 방식인 EasySci로 단일핵 RNA-seq과 ATAC-seq 라이브러리를 만듭니다. Tn5 정제, 라이브러리 제작, 세포 배양까지 실험을 직접 합니다."
+
+    - label_en: "Analysis"
+      label_ko: "분석"
+      title_en: "From counts to regulatory programs"
+      title_ko: "발현량에서 조절 프로그램까지"
+      text_en: "I analyze the data in R: Seurat for processing, hdWGCNA for co-expression modules, decoupleR for transcription factor activity and Slingshot for trajectories."
+      text_ko: "분석은 R로 합니다. Seurat으로 데이터를 처리하고, hdWGCNA로 공발현 모듈을, decoupleR로 전사인자 활성을, Slingshot으로 세포의 궤적을 봅니다."
+
+
+# -------------------------------------------------- Paper 논문
+# 새 논문은 "- year:" 부터 "note_ko:" 까지 한 묶음을 복사해 맨 위에 붙이고 고칩니다.
+# me 에는 저자 목록에서 굵게 보일 내 이름을 authors 에 적은 그대로 적습니다.
+publications:
+  - year: "2026"
+    title: "Cytoplasmic TDP-43 aggregation promotes oxidative stress and neurotoxicity through Trx1 mRNA sequestration and translational suppression"
+    authors: "Lee JM, Bok E, Jeon H, Hwang S, Hong J, Lee SB, Cha SJ, Kang SH, Kim HJ, Cheon M, Lee BH, Kim C, Lee SW, Kim SR, Nahm M, Kim J."
+    me: "Hwang S"
+    journal: "Redox Biology"
+    issue: "98, 104469 (2026)."
+    doi: "10.1016/j.redox.2026.104469"
+    note_en: "Co-first author. I made the proteomics figure (Figure 1)."
+    summary_ko: "세포질에 쌓인 TDP-43 응집체가 Trx1 mRNA를 붙잡아 번역을 막고, 그 결과 산화 스트레스와 신경독성이 커진다는 것을 보인 연구입니다."
+    note_ko: "공동 제1저자로 참여해 프로테오믹스 분석 그림(Figure 1)을 맡았습니다."
+
+  - year: "2024"
+    title: "Comparative Analysis on Methylation Levels of Nerve and Stress Related Genes in Charcot-Marie-Tooth Disease Type 1A Patients"
+    authors: "Nam DE, Hwang SH, Yim JY, Choi BO, Chung KW."
+    me: "Hwang SH"
+    journal: "Journal of the Korean Neurological Association"
+    issue: "42(2), 126–137 (2024)."
+    doi: "10.17340/jkna.2023.0076"
+    note_en: "Second author. The article is written in Korean."
+    summary_ko: "샤르코-마리-투스병 1A형 환자와 대조군의 DNA 메틸화 수준을 비교해, 신경계와 스트레스에 관련된 유전자 주변에서 메틸화 차이를 확인한 연구입니다."
+    note_ko: "제2저자로 참여했습니다. 대한신경과학회지에 실렸습니다."
+
+
+# -------------------------------------------------- Jukebox 쥬크박스
+# 곡 파일(mp3)은 music 폴더에 올리고, file 에 그 경로를 적습니다. 맨 위 곡이 BGM 입니다.
+# cover 는 곡 그림 파일입니다. 없으면 "" 로 둡니다.
+# length 는 재생하기 전에 보여 줄 곡 길이입니다.
+# link 에는 유튜브 같은 바깥 주소를 적습니다. 없으면 "" 로 둡니다.
+# autoplay 를 true 로 바꾸면 방문자가 페이지를 처음 누르는 순간 BGM 이 시작됩니다.
+#   (브라우저가 소리 나는 자동 재생을 막기 때문에, 들어오자마자 저절로 나오게 할 수는 없습니다.)
+jukebox:
+  autoplay: false
+  intro_en: "Songs I made. Press play and the music keeps going while you look around."
+  intro_ko: "직접 만든 노래입니다. 재생을 누르면 다른 탭을 둘러보는 동안에도 계속 흐릅니다."
+  tracks:
+    - title: "Beyond the Clock"
+      title_ko: "노화세포의 밤"
+      file: "music/beyond-the-clock.mp3"
+      cover: "music/beyond-the-clock.jpg"
+      length: "03:42"
+      text_en: "A song about aging, clearing senescent cells and the wish to live forever. Made with Suno AI."
+      text_ko: "노화와 노화세포 제거, 그리고 영원히 살고 싶다는 바람을 담은 노래입니다. Suno AI로 만들었습니다."
+      link: ""
+      link_label: ""
+
+
+# -------------------------------------------------- Video 동영상
+# link 가 비어 있는 항목은 나오지 않습니다. 공개되면 주소를 채웁니다.
+# link_label 은 버튼에 보일 글자입니다. 비우면 주소가 그대로 보입니다.
+video:
+  items:
+    - title_en: "황작가 on YouTube"
+      title_ko: "유튜브 채널 ‘황작가’"
+      text_en: "Sounds of everyday life and nature."
+      text_ko: "일상과 자연의 소리를 담고 있습니다."
+      link: "https://www.youtube.com/@author_hwang"
+      link_label: "YouTube"
+
+    - title_en: "Biology shorts"
+      title_ko: "생물학 쇼츠"
+      text_en: "Videos of about a minute on what goes on inside a cell: kinesin, ATP, mitochondria, chloroplasts."
+      text_ko: "세포 안에서 벌어지는 일을 1분 안팎의 영상으로 풀어냅니다. 키네신, ATP, 미토콘드리아, 엽록체 같은 주제를 다룹니다."
+      link: ""
+      link_label: ""
+
+
+# -------------------------------------------------- Diary 다이어리
+diary:
+  items:
+    - title_en: "Science fiction"
+      title_ko: "SF 소설"
+      text_en: "Fiction written in Korean."
+      text_ko: "한국어로 쓰는 SF 소설입니다."
+      link: ""
+      link_label: ""
+
+
+# -------------------------------------------------- Visitor 방명록
+# 링크를 더 걸려면 "- label:" 부터 "url:" 까지 세 줄을 복사해 아래에 붙입니다.
+contact:
+  note_en: "There is no guestbook yet, so please write to me by email."
+  note_ko: "방명록은 아직 없습니다. 하고 싶은 말은 메일로 보내 주세요."
+  email: "hshartist@kribb.re.kr"
+  links:
+    - label: "ORCID"
+      text: "0009-0008-7056-8415"
+      url: "https://orcid.org/0009-0008-7056-8415"
+    - label: "GitHub"
+      text: "github.com/hshartist"
+      url: "https://github.com/hshartist"
+    - label: "YouTube"
+      text: "@author_hwang"
+      url: "https://www.youtube.com/@author_hwang"
