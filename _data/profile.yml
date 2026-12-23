@@ -16,6 +16,7 @@
 #    - Jukebox  : tracks 에 file 이 채워진 곡이 있을 때 (첫 곡이 BGM 이 됩니다)
 #    - Video    : video 항목 중 link 가 채워진 것이 있을 때
 #    - Diary    : diary 항목 중 link 가 채워진 것이 있을 때
+#    - Game     : 늘 나옵니다. game 의 show 를 false 로 바꾸면 사라집니다.
 #    link 가 비어 있는 항목은 사이트에 나오지 않습니다.
 #
 #  고쳤는데 사이트가 바뀌지 않을 때
@@ -82,14 +83,21 @@ surf:
 
 # -------------------------------------------------- Home 홈
 # news 의 go 에는 눌렀을 때 열릴 탭 이름을 적습니다
-#   (home, profile, research, paper, jukebox, video, diary, visitor). 필요 없으면 "" 로 둡니다.
+#   (home, profile, research, paper, jukebox, video, diary, game, visitor). 필요 없으면 "" 로 둡니다.
 # 맨 위 소식에 NEW 표시가 붙습니다. 새 소식은 맨 위에 추가합니다.
 home:
   room_ko: "어린 세포는 작고 맑습니다. 늙은 세포는 커지고 파랗게 물들어 꾸벅꾸벅 좁니다."
   room_en: "Young cells are small and pale. Old ones grow, turn blue and doze off."
+  # 미니룸 아래에 나오는 한 줄 안내 (미니룸이 움직일 때만 보입니다)
+  room_tip_ko: "세포나 바닥을 눌러 보세요."
+  room_tip_en: "Tap a cell or the floor."
   lede_en: "I study cellular aging and senescence with single-cell genomics at the Aging Convergence Research Center, KRIBB, in Daejeon, Korea. Outside the lab I write, and make videos and music about biology."
   lede_ko: "대전 한국생명공학연구원(KRIBB) 노화융합연구단에서 단일세포 유전체학으로 세포의 노화를 연구합니다. 연구실 밖에서는 글을 쓰고, 생물학을 다룬 영상과 음악을 만듭니다."
   news:
+    - date: "2026.12"
+      text_en: "New mini game: pipette timing."
+      text_ko: "미니게임이 생겼습니다. 파이펫 타이밍!"
+      go: "game"
     - date: "2026.12"
       text_en: "Opened this homepage."
       text_ko: "홈피를 열었습니다."
@@ -249,6 +257,15 @@ diary:
       text_ko: "한국어로 쓰는 SF 소설입니다."
       link: ""
       link_label: ""
+
+
+# -------------------------------------------------- Game 미니게임
+# 파이펫 타이밍 게임입니다. show 를 false 로 바꾸면 Game 탭이 사라집니다. (true, false 는 따옴표 없이 적습니다.)
+# intro 는 게임 위에 나오는 설명 글입니다.
+game:
+  show: true
+  intro_en: "Hold the button to draw medium up the pipette, and let go at the target line. Five rounds, faster each time. Up to 100 points a round, and none if the filter gets wet."
+  intro_ko: "파이펫 에이드 버튼을 꾹 눌러 배지를 올리다가, 목표 눈금에서 손을 떼는 게임입니다. 모두 다섯 판이고 갈수록 빨라집니다. 한 판에 100점까지, 필터를 적시면 0점입니다."
 
 
 # -------------------------------------------------- Visitor 방명록

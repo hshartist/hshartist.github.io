@@ -14,7 +14,10 @@ layout: null
 {%- for v in d.diary.items -%}{%- if v.link and v.link != "" -%}{%- assign has_diary = true -%}{%- endif -%}{%- endfor -%}
 {%- assign has_paper = false -%}
 {%- if d.publications and d.publications.size > 0 -%}{%- assign has_paper = true -%}{%- endif -%}
+{%- assign has_game = true -%}
+{%- if d.game and d.game.show == false or d.game.show == "false" -%}{%- assign has_game = false -%}{%- endif -%}
 {%- assign tab_ids = "home,profile,research,visitor" -%}
+{%- if has_game -%}{%- assign tab_ids = tab_ids | append: ",game" -%}{%- endif -%}
 {%- if has_paper -%}{%- assign tab_ids = tab_ids | append: ",paper" -%}{%- endif -%}
 {%- if has_juke -%}{%- assign tab_ids = tab_ids | append: ",jukebox" -%}{%- endif -%}
 {%- if has_video -%}{%- assign tab_ids = tab_ids | append: ",video" -%}{%- endif -%}
@@ -106,7 +109,7 @@ a:hover{color:var(--hot);background:var(--sun2)}
 .i-heart{width:13px;height:12px;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAMCAYAAAC5tzfZAAAArElEQVR4Xn2SwQ3CMAxFnYpNQEKio3AAFmAwjgwAp4pFyKESF8QK3D/yVxwSk/Cktul3vqvvNEgCAGythBBCS2NNb1YcVwca4uOa/V7TZjQom+Ue2F14cd3R+IGq+HoDp/g1ahN9LzUAizJHZruWKEfRZ4uhEm/PytiDJg0+3s8i09zeN82s24AGTuOf0RlsP/mZogvvzyzjjTb6rqH8M/IxJHxQ5vGUnasMiQ8aPMHJuXBndwAAAABJRU5ErkJggg==)}
 .ti{display:block;flex:none;width:24px;height:24px;background:no-repeat center/100% 100%}
 .i-home{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAiUlEQVR4XmNgwAK0lAP+gzA2ORZ0QZDCqzpxYGFtBob/1+5uYERWw4TMgSv2VgcLgzSi2wTXgKJ46024OeiawBpwKYYBZE2MuDyHF4A0EQIwg1FCacLH12CDC/hFGbRVAhFOurMezsYIVmRwdTMPJHiRNKNoAJlMCKDEAzEAbgOytTCg7fsFwwwAhIRPu5pf0rEAAAAASUVORK5CYII=)}.i-profile{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAfElEQVR4XmNkQAJaygH/kfkwcO3uBkYMcZDiR/+/Y8UYBsEUgwAhTYwgxTvuLMfmEgzgoRLJwIQsChJAB+hiKBqIAXANsrPvMWBzGkgMJAcDcA2PU5XAYshOgLFhciDAgu4MkIkwhTgDA18cwIIZZ1xgiwdkxShRTkzSAADrqJf6Crn/OgAAAABJRU5ErkJggg==)}.i-research{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAeElEQVR4XmNkQAJaygH/kfkwcO3uBkZs4mAA0gQD2AxgwqkTByBZAwpAdg4uZ5FvA7Lp/R9ewW0AAWTPs6C4afY1MLcATL7G6m2wk0AmXC1vZWDYehNVEZQPkoPZguoHb3WIBphGGB8JYPc0FoUwAPeDdmc1UXEIAGXMTc8L5ub1AAAAAElFTkSuQmCC)}.i-paper{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAXUlEQVR4XmNkYGBg0FIO+A+icYFrdzcwosiBNOACIDlkA5nwmQwDV++sh7uCBVnDrhWo2t0iIHxtlUBUCXxOggGYs/DaAAMwm0AARQOyBC4wCGxAdyb5fsAIaxwAAFypUw7ZhB9+AAAAAElFTkSuQmCC)}
-.i-jukebox{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAa0lEQVR4XmNkQANaygH/0cVg4NrdDYws2CSv6sRhCGtfWQQWY8KmAR/AagMIwEwEAWQb8doAcjO6beQ5CV/IoAMWkOKr5a0MDFtvYkhiMwjiaSyKwZ7FYhB+P2AxiAUUEtoMDBixi0ucZAAAA3IiUKhhra8AAAAASUVORK5CYII=)}.i-video{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAX0lEQVR4XmPUUg74z0ACYAGpTT07iygts43TGJjQVRbwi+LVjKEBBPBpwqoBnyacGnBpwqthwsfXGP7BqQGbYhDAqgGXYhBgJDXiUABIM7IB6HywDTAdhGy6dncDWC0AqV8aUthJf/8AAAAASUVORK5CYII=)}.i-diary{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAbElEQVR4XmNkYGBg0FIO+A+iCYFrdzcwMsIUX93MQ0g9g7bvFwYmgqrQAAuGBs3FmGZcj4WLYWpgYGDQVgmEK7h6Zz2KAVg1oCtCBpgakKzHBkj2NH4NlUEMYIwESLYBq6fhoH0dhjcYSU0aAJHMGBtQ/f6zAAAAAElFTkSuQmCC)}.i-visitor{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAaUlEQVR4XmNgIBEwaikH/CdFDwtI8dU764nSo60SyMAEUgliEAIwNWANIBtAAtg0wsRhrgA7CdlZ6JrQnQvXgKIxAOqnDZhOBTsJBcAUg8DsaxjSmBqQTU3VwtCA4SQwwOIUGCA54kgGACwsHZSM8VfGAAAAAElFTkSuQmCC)}
+.i-jukebox{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAa0lEQVR4XmNkQANaygH/0cVg4NrdDYws2CSv6sRhCGtfWQQWY8KmAR/AagMIwEwEAWQb8doAcjO6beQ5CV/IoAMWkOKr5a0MDFtvYkhiMwjiaSyKwZ7FYhB+P2AxiAUUEtoMDBixi0ucZAAAA3IiUKhhra8AAAAASUVORK5CYII=)}.i-video{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAX0lEQVR4XmPUUg74z0ACYAGpTT07iygts43TGJjQVRbwi+LVjKEBBPBpwqoBnyacGnBpwqthwsfXGP7BqQGbYhDAqgGXYhBgJDXiUABIM7IB6HywDTAdhGy6dncDWC0AqV8aUthJf/8AAAAASUVORK5CYII=)}.i-diary{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAbElEQVR4XmNkYGBg0FIO+A+iCYFrdzcwMsIUX93MQ0g9g7bvFwYmgqrQAAuGBs3FmGZcj4WLYWpgYGDQVgmEK7h6Zz2KAVg1oCtCBpgakKzHBkj2NH4NlUEMYIwESLYBq6fhoH0dhjcYSU0aAJHMGBtQ/f6zAAAAAElFTkSuQmCC)}.i-visitor{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAaUlEQVR4XmNgIBEwaikH/CdFDwtI8dU764nSo60SyMAEUgliEAIwNWANIBtAAtg0wsRhrgA7CdlZ6JrQnQvXgKIxAOqnDZhOBTsJBcAUg8DsaxjSmBqQTU3VwtCA4SQwwOIUGCA54kgGACwsHZSM8VfGAAAAAElFTkSuQmCC)}.i-game{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAaUlEQVR4XmNgoDVgBFmgpRzwnxiLrt3dwAhWTCwAqWVCNllbJRC7RQHr4eJwDTDFGJquxzIwbAhkgGtCdhJO5/mvA7saw0lX7yCsRgEgG6CAhRg/IBuEogEEwEGHBLAGOUgQX1wQkscLAF3ybbMGtw7NAAAAAElFTkSuQmCC)}
 
 /* wallpaper: a tiled sparkle pattern sliding over a gradient, with soap bubbles */
 .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:linear-gradient(135deg,#ff8fd0 0%,#c79cff 36%,#8fb8ff 62%,#5fe6df 100%)}
@@ -274,6 +277,65 @@ h4>span:first-child,h4.hl{background:linear-gradient(transparent 58%,var(--aqua2
 .r-young{--w:10;--h:9;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAJCAYAAAALpr0TAAAAaklEQVR42mNkgAL/I2v/M2ABG22CGRmQFT36/x0rhhsAU/T//3+8iplgpj5m+MHgoRIJtwWZzcDAwMDEQCSAK5Rdfp9hx53lcIkdd5YzyC6/j6qaGM8wEhs8jAwMDAxW+lVu+Nx37GLbLgClzXSW1NPMTgAAAABJRU5ErkJggg==)}.r-mid{--w:12;--h:10;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAKCAYAAACALL/6AAAAk0lEQVR42mNkQAL28y/8Z8ACDiYaMMLYLMgKs5xUGbACqPzBRANGRvv5F/7DFIbJcTGsevSNAReYtu82AxOywKpH3xganaLhfGQ2DDAxkAjgGsJ2PmBgYGBgqN+3FC4JY8PkUDSscleAC15+/Jnh8uPPDNjkGIkJpWn7bsODl5HUeIAzrPSr3PB59tjFtl0MDAwMACwjNtKv/VCIAAAAAElFTkSuQmCC)}.r-old{--w:18;--h:11;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAALCAYAAAByF90EAAAAlElEQVR42mNkwAK00rb+Z8ADrs3yZkQXY8FmgIGdIQN+AFGHbCAjNgNKXSQZuvc8ZyAELhw6D3cho1ba1v+EXUDYQBZ0wb3TJsHZzll5RMtRzUVMyAKP77/CUPT4/iuc4iguggU2uqse33/FIKsoRlDswqHzkMAmPeoxYwzuIlISI65EicKx0q9yIyWQj11s2wVjAwCzCkueshu7mwAAAABJRU5ErkJggg==)}
 .r-zz{--w:6;--h:7;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAHCAYAAAArkDztAAAAIUlEQVR42mNkQAJaaVv/M+ACMElGonWgqMKpEpsEEy7VAF1tD+HjIBoIAAAAAElFTkSuQmCC)}.r-note{--w:4;--h:5;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAAJElEQVR42mNkYGBg+O+/7j8DFDDBGIwbgxhhbFQVyBwULTAAAAhyCf6KuHYaAAAAAElFTkSuQmCC)}.r-bub{--w:7;--h:7;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAM0lEQVR42mNkgIL///8/g7EZGRmlGLBJoPBhjP////9HV8CEZBQjAxpgYiAEcNnJiM+1AIhQI1n95eobAAAAAElFTkSuQmCC)}
 .room figcaption{margin-top:16px;line-height:22px;color:var(--ink2)}
+.room-cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:none;touch-action:manipulation}
+.room.live .room-cv{display:block}
+.room-led{display:none;margin:-2px 0 -1px auto;padding:2px 7px 1px;color:var(--aqua2);background:#17123c;box-shadow:0 0 0 2px var(--ink);white-space:nowrap}
+.room-led b{color:var(--pink2)}
+.room.live .room-led{display:block}
+@media (max-width:359px){.room.live .room-led{display:none}}
+.room.live .sp{display:none}
+.room .tip{display:none;margin-top:6px;font:700 12px/18px var(--px);color:var(--hot)}
+.room.live .tip{display:block}
+
+/* mini game */
+.gm-box{container-type:inline-size;margin:22px 6px 4px 0}
+.gm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.gm-stage{width:330px}
+.gm-cv{display:block;width:100%;height:auto;aspect-ratio:110/160;image-rendering:pixelated;background:#e6deff;cursor:pointer;-webkit-user-select:none;user-select:none}
+.gm-stat{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0}
+.gm-stat dt{font:700 12px/16px var(--px);color:var(--ink2)}
+.gm-stat dd{margin:4px 0 0}
+.gm-stat b{display:inline-block;font:700 24px/30px var(--px);white-space:nowrap}
+.gm-target b{padding:1px 10px 0;background:var(--sun2);box-shadow:var(--b2)}
+.gm-speed{flex-basis:100%;display:flex;align-items:center;gap:12px}
+.gm-speed dd{display:flex;gap:5px;align-items:center;margin:0;padding:2px}
+.gm-speed i{width:8px;height:14px;background:#e3dcff;box-shadow:0 0 0 2px var(--ink)}
+.gm-speed i.on{background:var(--pink)}
+.gm-hold{display:block;width:100%;margin:20px 0 0;padding:15px 10px 13px;font:700 24px/28px var(--px);color:var(--ink);border:0;cursor:pointer;background:var(--gel-pink);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -5px 0 rgba(0,0,0,.14),var(--b3),var(--d3);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.gm-hold:hover{background:var(--gel-sun)}
+.gm-hold.down{transform:translate(4px,5px);background:var(--gel-aqua);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.14),var(--b3)}
+.gm-msg{min-height:66px;margin:24px 0 0;padding:9px 12px 8px;line-height:24px;color:var(--aqua2);background:#17123c;box-shadow:var(--b2),inset 0 0 14px rgba(143,240,234,.2)}
+.gm-msg b{display:block;color:#fff}
+.gm-msg span{display:block}
+.gm-log{list-style:none;margin:14px 0 0;padding:0;font:700 12px/18px var(--px)}
+.gm-log li{display:flex;gap:10px;padding:4px 2px 3px;border-top:2px dotted #cfc7f7}
+.gm-log li:first-child{border-top:0}
+.gm-log b{flex:none;color:var(--hot)}
+.gm-log em{margin-left:auto;font-style:normal}
+.gm-led{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0;padding:6px 10px 5px;font:700 12px/16px var(--px);color:var(--aqua2);background:#17123c;box-shadow:var(--b2)}
+.gm-led b{color:var(--pink2)}
+.gm-keys{margin:14px 0 0;font:700 12px/18px var(--px);color:var(--ink2)}
+.gm-nojs{display:none;margin:18px 0 0}
+html:not(.js) .gm-box{display:none}
+html:not(.js) .gm-nojs{display:block}
+@container (max-width:599px){
+  .gm{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px}
+  .gm-stage{width:330px}
+  .gm-side{width:100%;display:flex;flex-direction:column}
+  .gm-hold{order:-1;margin:0 0 20px}
+  .gm-msg{margin-top:18px}
+}
+@container (max-width:345px){.gm-stage{width:220px}.gm-en{display:none}}
+@media (max-height:620px){.gm-stage{width:220px}.gm-en{display:none}}
+@supports not (container-type:inline-size){   /* older browsers: decide by the window's width instead of the box's */
+  @media (max-width:1157px){
+    .gm{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px}
+    .gm-side{width:100%;display:flex;flex-direction:column}
+    .gm-hold{order:-1;margin:0 0 20px}
+    .gm-msg{margin-top:18px}
+  }
+  @media (max-width:480px){.gm-stage{width:220px}.gm-en{display:none}}
+}
 
 /* jukebox */
 .track{display:grid;grid-template-columns:136px minmax(0,1fr);gap:20px;padding:18px 0;border-top:2px dotted #cfc7f7}
@@ -368,6 +430,8 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
   .playing .eq i:nth-child(2){animation-delay:.12s}.playing .eq i:nth-child(3){animation-delay:.3s}.playing .eq i:nth-child(4){animation-delay:.2s}.playing .eq i:nth-child(5){animation-delay:.38s}
   .playing .disc{animation:spin 2.4s linear infinite}
   .spk{animation:spk .7s steps(5,end) forwards}
+  .gm-stage.shake{animation:shake .36s steps(1,end) 1}
+  @keyframes shake{0%,100%{transform:translate(0,0)}17%{transform:translate(-5px,0)}34%{transform:translate(5px,0)}51%{transform:translate(-3px,0)}68%{transform:translate(3px,0)}85%{transform:translate(-1px,0)}}
   @keyframes slide{to{transform:translate3d(64px,64px,0)}}
   @keyframes drift{to{transform:translate3d(0,-22px,0)}}
   @keyframes foil{to{background-position:420px 0}}
@@ -469,6 +533,9 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
       {%- if has_diary %}
       <a class="tab" href="#diary"><i class="ti i-diary" aria-hidden="true"></i><span><b>Diary</b><small lang="ko">다이어리</small></span></a>
       {%- endif %}
+      {%- if has_game %}
+      <a class="tab" href="#game"><i class="ti i-game" aria-hidden="true"></i><span><b>Game</b><small lang="ko">미니게임</small></span></a>
+      {%- endif %}
       <a class="tab" href="#visitor"><i class="ti i-visitor" aria-hidden="true"></i><span><b>Visitor</b><small lang="ko">방명록</small></span></a>
     </nav>
 
@@ -479,7 +546,7 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
         <div class="pb">
           <figure class="room">
             <div class="frame">
-              <div class="room-bar"><i class="ico i-heart" aria-hidden="true"></i>MINIROOM <span lang="ko">미니룸</span></div>
+              <div class="room-bar"><i class="ico i-heart" aria-hidden="true"></i>MINIROOM <span lang="ko">미니룸</span><span class="room-led" aria-hidden="true"></span></div>
               <div class="room-in">
                 <img src="data:image/png;base64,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" width="200" height="112" alt="Pixel art of a small lab: an incubator, a bench with a microscope and tubes, and a translucent computer showing a map of cells. Cells with faces wander on the floor. The young ones are small and pale, the old ones big, blue and asleep.">
                 <i class="sp bob r-young" aria-hidden="true" style="--x:44;--y:93;--d:0s"></i>
@@ -492,9 +559,11 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
                 <i class="sp doze r-old" aria-hidden="true" style="--x:157;--y:88;--d:1.4s"></i>
                 <i class="sp float r-bub" aria-hidden="true" style="--x:46;--y:60;--d:0s"></i>
                 <i class="sp float r-bub" aria-hidden="true" style="--x:136;--y:44;--d:2s"></i>
+                <canvas class="room-cv" width="200" height="112" aria-hidden="true"></canvas>
               </div>
             </div>
-            <figcaption><span lang="ko">{{ d.home.room_ko | escape }}</span> {{ d.home.room_en | escape }}</figcaption>
+            <figcaption><span lang="ko">{{ d.home.room_ko | escape }}</span> {{ d.home.room_en | escape }}
+              <span class="tip"><span lang="ko">{{ d.home.room_tip_ko | default: "세포나 바닥을 눌러 보세요." | escape }}</span> {{ d.home.room_tip_en | default: "Tap a cell or the floor." | escape }}</span></figcaption>
           </figure>
           <div class="bi memo">
             <p>{{ d.home.lede_en | escape }}</p>
@@ -689,6 +758,39 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
       </section>
       {%- endif %}
 
+      {%- if has_game %}
+      <section class="panel card" id="game">
+        <h2 class="ph"><i class="ti i-game" aria-hidden="true"></i><span>Game</span> <span lang="ko">미니게임</span></h2>
+        <div class="pb">
+          <div class="bi memo">
+            <p>{{ d.game.intro_en | default: "Hold the button to draw medium up the pipette, and let go at the target line. Five rounds, faster each time. Up to 100 points a round, and none if the filter gets wet." | escape }}</p>
+            <p lang="ko">{{ d.game.intro_ko | default: "파이펫 에이드 버튼을 꾹 눌러 배지를 올리다가, 목표 눈금에서 손을 떼는 게임입니다. 모두 다섯 판이고 갈수록 빨라집니다. 한 판에 100점까지, 필터를 적시면 0점입니다." | escape }}</p>
+          </div>
+          <div class="gm-box">
+            <div class="gm">
+              <div class="gm-stage frame">
+                <div class="room-bar"><i class="ico i-heart" aria-hidden="true"></i><span class="gm-en">PIPETTE TIMING</span> <span lang="ko">파이펫 타이밍</span></div>
+                <canvas class="gm-cv" width="110" height="160" role="img" aria-label="Pixel art of a pipette controller holding a 10 mL pipette in a bottle of pink medium. A pink arrow beside the scale marks the target volume."></canvas>
+              </div>
+              <div class="gm-side">
+                <dl class="gm-stat">
+                  <div class="gm-target"><dt>Target <span lang="ko">목표</span></dt><dd><b>0.0 mL</b></dd></div>
+                  <div class="gm-round"><dt>Round <span lang="ko">판</span></dt><dd><b>1/5</b></dd></div>
+                  <div class="gm-speed"><dt>Speed <span lang="ko">속도</span></dt><dd><i></i><i></i><i></i><i></i><i></i></dd></div>
+                </dl>
+                <button class="gm-hold" type="button"><span lang="ko">꾹 누르기</span> HOLD</button>
+                <p class="gm-msg" role="status" aria-live="polite"></p>
+                <ol class="gm-log" aria-label="Rounds played"></ol>
+                <p class="gm-led"><span>SCORE <b class="gm-score">000</b></span><span>BEST <b class="gm-best">000</b></span></p>
+                <p class="gm-keys"><span lang="ko">키보드에서는 스페이스 바를 누르고 있으면 됩니다.</span> On a keyboard, hold the space bar.</p>
+              </div>
+            </div>
+          </div>
+          <p class="gm-nojs"><span lang="ko">이 게임은 자바스크립트가 켜져 있어야 할 수 있습니다.</span> This game needs JavaScript.</p>
+        </div>
+      </section>
+      {%- endif %}
+
       <section class="panel card" id="visitor">
         <h2 class="ph"><i class="ti i-visitor" aria-hidden="true"></i><span>Visitor</span> <span lang="ko">방명록</span></h2>
         <div class="pb">
@@ -789,6 +891,288 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
     };
     d.addEventListener('pointerdown',first); d.addEventListener('keydown',first);
   }
+})();
+// The living miniroom. A small canvas sits over the still picture and redraws the moving things twelve times a second:
+// cells that walk, dance to the BGM, divide, grow old and are cleared; the wall clock on the visitor's own time;
+// the window, the screens and the incubator lights. With "reduce motion" on, none of this starts and the still picture stays.
+(function(){
+  var d=document, box=d.querySelector('.room-in'), cv=box&&box.querySelector('.room-cv');
+  if(!cv||!cv.getContext) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var g=cv.getContext('2d'), A={"young":[0,0,10,9],"youngBlink":[11,0,10,9],"youngHappy":[22,0,10,9],"mid":[33,0,12,10],"midBlink":[46,0,12,10],"midHappy":[59,0,12,10],"old":[72,0,18,11],"oldAwake":[91,0,18,11],"divide":[110,0,16,9],"zz":[127,0,6,7],"zz2":[134,0,6,7],"note":[141,0,4,5],"heart":[146,0,5,5],"spark":[152,0,5,5],"bub":[158,0,3,3],"bang":[162,0,2,6],"planet":[165,0,29,17]}, fig=box.parentNode.parentNode, led=fig.querySelector('.room-led'), ledNow='', img=new Image(), T=0, uid=0, cells=[], parts=[], star=null, nextStar=70, nextDiv=54;
+  var DIM={y:[10,9],m:[12,10],o:[18,11]}, NAME={y:'young',m:'mid',o:'old'};
+  // where feet may stand: the front of the floor, under the bench, under the desk  [x0, x1, y0, y1]
+  var Z=[[1,199,102,110],[58,126,99,100],[146,177,99,100]];
+  function R(a,b){return a+Math.random()*(b-a)}
+  function playing(){return d.body.classList.contains('playing')}
+  function px(x,y,c){g.fillStyle=c; g.fillRect(x,y,1,1)}
+  function spr(n,x,y,a,oy,oh){var r=A[n]; g.globalAlpha=a==null?1:a; g.drawImage(img,r[0],r[1]+(oy||0),r[2],oh||r[3],Math.round(x),Math.round(y),r[2],oh||r[3]); g.globalAlpha=1}
+  function line(x0,y0,x1,y1,c){var dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx-dy; for(;;){px(x0,y0,c); if(x0===x1&&y0===y1) break; var e2=2*e; if(e2>-dy){e-=dy;x0+=sx} if(e2<dx){e+=dx;y0+=sy}}}
+  function burst(x,y,n){for(var i=0;i<n;i++) parts.push({k:'spark',x:x+R(-5,5),y:y+R(-4,3),vx:R(-.4,.4),vy:R(-.6,-.1),t:7+(Math.random()*6|0)})}
+
+  // ---- cells ----
+  function life(k){return (k==='y'?R(30,46):k==='m'?R(34,52):R(46,70))*12|0}
+  function mk(k,x,y){var c={id:uid++,k:k,x:x,y:y,st:k==='o'?'sleep':'idle',t:R(4,30)|0,age:0,life:life(k),path:[],face:0}; cells.push(c); return c}
+  function zone(c){return c.y>=101.5?0:c.x<136?1:2}
+  function place(c,zi,x,y){var z=Z[zi],hw=DIM[c.k][0]/2; return [Math.max(z[0]+hw,Math.min(z[1]-hw,x)),Math.max(z[2],Math.min(z[3],Math.round(y))),zi]}
+  function dest(o){var p=o.path[o.path.length-1]; return p||[o.x,o.y]}
+  function spot(c,zi){var z=Z[zi], best=null, bd=-1;                       // of five random spots, take the one farthest from where the others are heading
+    for(var i=0;i<5;i++){ var p=place(c,zi,R(z[0],z[1]),R(z[2],z[3]+.99)|0), near=1e9;
+      for(var j=0;j<cells.length;j++) if(cells[j]!==c){ var q=dest(cells[j]), dd=Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1])*3; if(dd<near) near=dd }
+      if(near>bd){ bd=near; best=p } }
+    return best}
+  function olds(zi){var n=0; cells.forEach(function(o){ if(o.k==='o'&&o.st!=='fade'){ var q=dest(o); if((q[1]>=101.5?0:q[0]<136?1:2)===zi) n++ } }); return n}
+  function go(c,p){var z=zone(c); c.path=[]; if(z!==p[2]){ if(z) c.path.push([c.x,102]); if(p[2]) c.path.push([p[0],102]) } c.path.push([p[0],p[1]]); c.st='walk'}
+  function move(c,v){var p=c.path[0]; if(!p) return true; var dx=p[0]-c.x, dy=p[1]-c.y, vy=v*.6;
+    if(Math.abs(dx)<=v&&Math.abs(dy)<=vy){c.x=p[0]; c.y=p[1]; c.path.shift(); return !c.path.length}
+    c.x=Math.abs(dx)>v?c.x+(dx>0?v:-v):p[0]; c.y=Math.abs(dy)>vy?c.y+(dy>0?vy:-vy):p[1]; return false}
+  function stepCell(c){
+    c.age++; if(c.face>0) c.face--;
+    if(c.st==='fade'){ if(--c.t<=0) c.dead=1; else if(c.t%3===0) burst(c.x,c.y-6,1); return }
+    if(c.st==='div'){ if(--c.t===5){ var n=mk('y',c.x+4,c.y); c.x-=4; c.age=n.age=0; c.life=life('y'); c.x=place(c,zone(c),c.x,c.y)[0]; n.x=place(n,zone(n),n.x,n.y)[0]; burst(c.x+4,c.y-5,6); c.st=n.st='idle'; c.t=n.t=5; c.face=n.face=16 } return }
+    if(c.st==='jump'||c.st==='wake'){ if(--c.t<=0){ c.st=c.k==='o'?'sleep':'idle'; c.t=c.k==='o'?R(90,170)|0:R(6,20)|0 } return }
+    if(c.age>=c.life){                                   // growing older: young, then middle-aged, then old, then cleared away
+      if(c.k==='o'){ c.st='fade'; c.t=18; c.path=[]; return }
+      c.k=c.k==='y'?'m':'o'; c.age=0; c.life=life(c.k); burst(c.x,c.y-6,4); if(!c.path.length){ var q=place(c,zone(c),c.x,c.y); c.x=q[0]; c.y=q[1] }
+      if(c.k==='o'){ var zi=Math.random()<.7?(Math.random()<.6?1:2):0; if(zi===2&&olds(2)>1) zi=1; if(zi===1&&olds(1)>2) zi=0; go(c,spot(c,zi)); return }   // old cells like to settle under the bench or the desk
+    }
+    if(c.k==='o'){                                       // old cells nap, and now and then shuffle a little in their sleep
+      if(c.st==='walk'){ if(move(c,.3)){ c.st='sleep'; c.t=R(90,170)|0 } }
+      else if(--c.t<=0) go(c,place(c,zone(c),c.x+R(-7,7),c.y));
+      return
+    }
+    if(playing()){ c.st='idle'; c.path=[]; c.t=4; if((T+c.id*5)%18===0) parts.push({k:'note',x:c.x+2,y:c.y-DIM[c.k][1]-3,vy:-.45,t:16}); return }
+    if(c.st==='walk'){ if(move(c,c.k==='y'?1:.6)){ c.st='idle'; c.t=R(8,34)|0 } }
+    else if(--c.t<=0) go(c,spot(c,Math.random()<.72?0:(Math.random()<.6?1:2)));
+  }
+  function hop(c){
+    if(c.st==='jump') return [0,1,3,5,6,6,5,3,1][c.t]||0;
+    if(c.k==='o'||c.st==='div'||c.st==='fade') return 0;
+    if(playing()) return [0,2,3,2,0,0][(T+c.id*2)%6];
+    if(c.st==='walk') return (c.k==='y'?[0,1,2,1]:[0,1,1,0])[(T+c.id)%4];
+    return 0
+  }
+  function look(c){
+    if(c.k==='o') return c.st==='wake'?'oldAwake':'old';
+    var b=NAME[c.k];
+    if(c.st==='div') return c.t<=11?'divide':b;
+    if(c.st==='jump'||c.face>0||playing()) return b+'Happy';
+    return (T+c.id*37)%50<2?b+'Blink':b
+  }
+  function drawCell(c){
+    var n=look(c), r=A[n], w=r[2], h=r[3], x=Math.round(c.x-w/2)+(c.st==='div'&&c.t>11?(T%2?1:-1):0), y=Math.round(c.y)-h+1, a=c.st==='fade'?(c.t%4<2?.3:.8):1;
+    spr(n,x,y+h-1,a,h-1,1); spr(n,x,y-hop(c),a,0,h-1);
+    if(c.k==='o'&&c.st!=='fade'){ if(c.st==='wake') spr('bang',x+w/2-1,y-8); else spr((T/9|0)%2?'zz':'zz2',x+w-3,y-8) }
+  }
+  function byY(a,b){return a.y-b.y||a.id-b.id}
+  function hit(p){var s=cells.slice().sort(byY); for(var i=s.length-1;i>=0;i--){var c=s[i], w=DIM[c.k][0], h=DIM[c.k][1]; if(p[0]>=c.x-w/2-1&&p[0]<=c.x+w/2+1&&p[1]>=c.y-h-1&&p[1]<=c.y+2) return c} return null}
+
+  // ---- the room itself ----
+  var DAY=['#74d6ff','#86cfff','#9bc6ff','#aebcff','#c1b2fb','#d3aef3','#e6acec','#f6aee2','#ffb4dc'], DUSK=['#5566d6','#6f6fdc','#8a79e0','#a682e0','#c48bdc','#e094d2','#f8a0c4','#ffb2b0','#ffc7a0'], NIGHT=['#17123c','#1c1648','#221b56','#292164','#312872','#3a3080','#463a8e','#54459c','#6452aa'], hourFix=null, ST=[[17,13],[30,11],[62,14],[58,34],[22,36],[36,28],[15,26]], PL=[[25,19],[60,24]], FACE=[];
+  for(var fy=-8;fy<=8;fy++) for(var fx=-8;fx<=8;fx++) if(Math.sqrt(fx*fx+fy*fy)<=6.4) FACE.push([88+fx,20+fy]);
+  var MP=[[160,40],[168,48],[152,49],[163,47],[155,43],[170,46],[154,51],[151,45],[169,41],[162,50]];
+  function room(){
+    var i,x,y;
+    var now=new Date(), hr=hourFix==null?now.getHours():hourFix, SKY=hr>=7&&hr<18?DAY:hr>=20||hr<5?NIGHT:DUSK;          // the window follows the visitor's own time of day
+    for(y=9;y<41;y++){ g.fillStyle=SKY[Math.min(8,(y-9)*9/32|0)]; g.fillRect(12,y,56,1) }            // window: sky, twinkling stars, a bobbing planet
+    for(i=0;i<ST.length;i++) if(((T/7|0)+i*2)%6&&(SKY!==DAY||i<4)) px(ST[i][0],ST[i][1],'#fff');
+    for(i=0;i<PL.length;i++){ x=PL[i][0]; y=PL[i][1]; px(x,y,'#fff'); if(((T/9|0)+i)%3){ px(x+1,y,'#fff'); px(x-1,y,'#fff'); px(x,y+1,'#fff'); px(x,y-1,'#fff') } }
+    spr('planet',31,17+Math.round(Math.sin(T/26)*1.6));
+    if(star) for(i=0;i<4;i++){ x=Math.round(star.x+i*2.2); y=Math.round(star.y-i*1.4); if(x>=12&&x<=67&&y>=9&&y<=40){ g.globalAlpha=1-i*.25; px(x,y,'#fff'); g.globalAlpha=1 } }
+    g.fillStyle='#fff'; for(i=0;i<FACE.length;i++) g.fillRect(FACE[i][0],FACE[i][1],1,1);            // wall clock, on the visitor's time
+    px(88,15,'#b9a7ff'); px(93,20,'#b9a7ff'); px(88,25,'#b9a7ff'); px(83,20,'#b9a7ff');
+    var s=now.getSeconds(), m=now.getMinutes()+s/60, h=now.getHours()%12+m/60;
+    function hand(a,len,c){ line(88,20,Math.round(88+Math.sin(a)*len),Math.round(20-Math.cos(a)*len),c) }
+    hand(s/60*6.2832,5,'#12c4c0'); hand(m/60*6.2832,5,'#2a2350'); hand(h/12*6.2832,3,'#2a2350'); px(88,20,'#ff4fae');
+    g.fillStyle='#201b45'; g.fillRect(162,10,28,20);                                                 // the DNA screen turns
+    for(i=0;i<26;i++){ var a=i/26*9.4248+T/5, y1=Math.round(19.5+6*Math.sin(a)), y2=Math.round(19.5-6*Math.sin(a)); x=163+i;
+      if(i%3===1&&Math.abs(y1-y2)>2){ g.fillStyle='#6c63b5'; g.fillRect(x,Math.min(y1,y2)+1,1,Math.abs(y1-y2)-1) } px(x,y1,'#ff5fb6'); px(x,y2,'#3fe0d8') }
+    for(i=0;i<MP.length;i++) px(MP[i][0],MP[i][1],((T/5|0)+i*3)%7<3?'#ffd65c':'#1c1840');             // points blinking on the monitor
+    var on=(T/6|0)%2; g.fillStyle=on?'#14c8c4':'#0c7d7a'; g.fillRect(28,88,3,3); g.fillStyle=on?'#a8862a':'#ffd65c'; g.fillRect(33,88,3,3);   // incubator lights
+    px(24,88,(T/12|0)%2?'#ff7cc5':'#201b45');
+  }
+
+  function step(){
+    T++;
+    if(!star&&T>=nextStar) star={x:R(34,66),y:9,t:15};
+    if(star){ star.x-=2.2; star.y+=1.4; if(--star.t<=0){ star=null; nextStar=T+(R(7,14)*12|0) } }
+    if(T%34===0){ var k=Math.random()*6|0; parts.push({k:'bub',x:79+k*3+(k/3|0),y:50,vy:-.35,t:32}) }     // bubbles off the tube rack
+    if(T>=nextDiv){ nextDiv=T+(R(13,19)*12|0);
+      if(cells.length<8){ var ys=cells.filter(function(c){return c.k==='y'&&(c.st==='idle'||c.st==='walk')&&c.age>50});
+        if(ys.length){ var c=ys[Math.random()*ys.length|0]; c.st='div'; c.t=20; c.path=[] }
+        else if(!cells.some(function(c){return c.k==='y'})){ mk('y',34,103).face=16; burst(34,98,6) } } }
+    for(var i=0;i<cells.length;i++) stepCell(cells[i]);
+    cells=cells.filter(function(c){return !c.dead});
+    for(i=0;i<parts.length;i++){ var p=parts[i]; p.t--; p.x+=p.vx||0; p.y+=p.vy||0; if(p.k==='note') p.x+=Math.sin((T+i)/3)*.4 }
+    parts=parts.filter(function(p){return p.t>0});
+  }
+  function draw(){
+    g.clearRect(0,0,200,112); room();
+    var i,p; for(i=0;i<parts.length;i++){ p=parts[i]; if(p.k==='bub') spr('bub',p.x,p.y,p.t<6?.5:1) }
+    var s=cells.slice().sort(byY); for(i=0;i<s.length;i++) drawCell(s[i]);
+    for(i=0;i<parts.length;i++){ p=parts[i]; if(p.k!=='bub') spr(p.k,p.x,p.y,p.t<4?.5:1) }
+    var old=0; for(i=0;i<cells.length;i++) if(cells[i].k==='o') old++;                       // the little counter on the title bar
+    var txt=cells.length+'/'+old; if(led&&txt!==ledNow){ ledNow=txt; led.innerHTML='OLD <b>'+('0'+old).slice(-2)+'</b>/'+('0'+cells.length).slice(-2) }
+  }
+
+  function at(e){var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*112]}
+  cv.addEventListener('pointerdown',function(e){
+    var p=at(e), c=hit(p);
+    if(c){ if(c.st==='div'||c.st==='fade') return;
+      if(c.k==='o'){ c.st='wake'; c.t=20; c.path=[] }                                     // poke an old cell: it wakes with a start, then dozes off again
+      else { c.st='jump'; c.t=8; c.path=[]; c.face=24; parts.push({k:'heart',x:c.x-2,y:c.y-DIM[c.k][1]-6,vy:-.5,t:14}) } }
+    else if(p[1]>=94){ var best=null;                                                     // tap the floor: the nearest young cell comes over
+      cells.forEach(function(q){ if(q.k!=='o'&&(q.st==='idle'||q.st==='walk')&&(!best||Math.abs(q.x-p[0])<Math.abs(best.x-p[0]))) best=q });
+      if(best){ var zi=0; for(var i=1;i<3;i++) if(p[0]>=Z[i][0]&&p[0]<=Z[i][1]&&p[1]<101) zi=i; go(best,place(best,zi,p[0],p[1])) } }
+    draw();
+  });
+  cv.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse') cv.style.cursor=hit(at(e))?'pointer':'' });
+
+  var acc=0, last=0;
+  function frame(ts){
+    requestAnimationFrame(frame);
+    if(box.offsetParent===null){ last=ts; return }                      // Home tab not showing: rest
+    acc+=Math.min(250,ts-(last||ts)); last=ts;
+    var n=0; while(acc>=83.33&&n<3){ acc-=83.33; step(); n++ } if(acc>=83.33) acc=0;
+    if(n) draw();
+  }
+  img.onload=function(){
+    mk('y',49,102).age=60; mk('y',69,110).age=200; mk('y',153,110).age=330; mk('m',84,104).age=240;
+    mk('o',109,109).age=300; var o=mk('o',166,99); o.age=o.life-110;
+    fig.classList.add('live'); draw(); requestAnimationFrame(frame);
+  };
+  img.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMMAAAARCAYAAABgiRiOAAAEFElEQVR4Xu2bPWgUQRTHdyWFCJZ+FScGYhFFjG0iClFUYhFUCMRgYWMR0M5GFJFIGjuFFDYWIQYCUVIYVDSgJGmNiFooRrxCo6Ugditvbt/cu7dvPnb39rjE/cGxk/l4M7vz/jvzZkkYxAwuzkaYpswdPhfy/KLqAkcfrIjjeHWxJzEOpFVtkH2XnohjRD7cP20cKyevLT4XfL5c5dI90fHT8dH8aPCRfgbh3Fl1v5AHabzSe42iKArDkOf9CsNwG7aFK9rKQnR9KQpv93k/e04HZMADu9c3IPe/OBvRB1xUXXTo0f698jhikVBRtKoNd5ieI4ccc1UTi00U6GR5bIlzQebLVU6BscKY+JhN+ei4KArpanPsKKoJAa+OB2oEBNAgOvJ3WmGE+MAqweagGvwVO728NK/eOEXVBadGEQzt3hLMfPtjvPmJhU9KEK1qAwPhjnv1+K7gzovvzvlbef1G1ZHetCiCrLZscwHzBcALTppXnE96A6YVwLYyUGenKwWiVokoqjnrxwtB0D1ZE1G8QlAhYHvflYGLwIavKDahERDCqa5hbZOmOSbRSKSxC4AQbvWPaFM0bcImHlsbn37AGcBx6RvcRwgAtkOHaqYtZH/XmcScgQhwpZfKJUCw+KPlUr7J8Wk7dGpwfOX83ZP1dAxukdKihTDQGeifBV/haDGkxVc4wNPP09o8TTcTH8fm3FyY0lk0bePlxF3949jKTGAbk60iAXG6YpY0aAHEMUQaoE2qdiAECv87A1oMlenVhNNCnkTaugCIBwVksjv07KuqKzkplnHytJEw9YMcG72ifxxbWVG8HxvXpmkasZW7YhqTUGyOa3JoHjxzYLWRVpxEPRYj+OLTrkMFxxBADycD6OpwZ8P+Mk9duiJwu8jMyT06/a76W6UPVLaqKy2j5G2DKwoK0NQPUF39GVQ6tzf0D3mAlM/zKGgLBIRQWzyf25Lmgj9XFVeQeeXlzVwV8uIItutB8o3lTF2tfVlTJ1rYWBKn3ucVdVzqa9d1MgSBM5DmNKlZbXCvLzmzKw+CaB5A8xMkk8i4ALgtwHV06ipvZyTnbXjD063RvLyLAUAIwM6H8RGwQRRKDL0Hr52wPZTlt+PPsbyoukirvhmk7cf/KLSGdJKENMuWaS5wvlzl7Qo6a+K7RIYtEgoBQUEgtK/MHyiKII3QsogzTxvuyC58Prz5blN8bG0kpA902nlTCMIlBCqI2pFXiTcusXLoispppq2NhmllAHzFwIUA8FVB2Yu3TKUYStoaZ8xgQBICFYM1ZigpaWeo8yZgp0tUCDum6h8kOdbTpJKS9ULDVmms1zjstZHHukzaIiUEsl4eQEkJhccOpq0R3R65KMVQsq4BUbhihJKS/44f5+v/Y5GFf70KUAADdRCZAAAAAElFTkSuQmCC';
+  // small hooks used to test this page; harmless to leave in
+  window.hompyTest=window.hompyTest||{};
+  window.hompyTest.room={hour:function(h){hourFix=h; draw()}, star:function(){nextStar=T}, tick:function(n){for(var i=0;i<n;i++) step(); draw(); return T}, cells:function(){return cells.map(function(c){return {id:c.id,k:c.k,st:c.st,x:c.x,y:c.y,z:zone(c),age:c.age,life:c.life,to:dest(c)}})}, parts:function(){return parts.length}};
+})();
+// Pipette timing: hold to draw medium up a 10 mL pipette, let go at the target line. Five rounds, faster each time.
+// The picture is drawn pixel by pixel on a small canvas (110 x 160); the words and the button are ordinary page elements.
+(function(){
+  var d=document, root=d.querySelector('.gm'); if(!root) return;
+  var cv=root.querySelector('.gm-cv'), g=cv&&cv.getContext&&cv.getContext('2d'); if(!g) return;
+  function $(s){return root.querySelector(s)}
+  var elRound=$('.gm-round b'), elTarget=$('.gm-target b'), elPips=root.querySelectorAll('.gm-speed i'), elMsg=$('.gm-msg'), elScore=$('.gm-score'), elBest=$('.gm-best'), btn=$('.gm-hold'), elLog=$('.gm-log'), stage=$('.gm-stage'), panel=d.getElementById('game');
+  var ROUNDS=[[2.5,1,3,8],[3.2,.5,2.5,9],[4,.5,3,9.5],[5,.1,3,9.6],[6.5,.1,4,9.7]];   // [mL per second at full speed, step of the target, lowest target, highest target]
+  var PPM=8, Y0=110, VMAX=10.75, TAU=.22;                      // 8 pixels per mL; 0 mL line at y=110; the cotton plug starts at 10.75 mL
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st='ready', pressSt='', by='', rnd=0, v=0, target=0, shown=0, score=0, best=0, t0=0, tEnd=0, fxT=0, raf=0, held=false, over=false, perfect=false;
+  try{ best=+localStorage.getItem('hompy.pipette.best')||0 }catch(e){}
+
+  function f1(x){return (Math.round(x*10)/10).toFixed(1)}
+  function pad(n){return ('00'+n).slice(-3)}
+  function say(ko,en){ elMsg.textContent=''; var b=d.createElement('b'); b.lang='ko'; b.textContent=ko; var s=d.createElement('span'); s.textContent=en; elMsg.appendChild(b); elMsg.appendChild(s) }
+  function label(again){ btn.textContent=''; var s=d.createElement('span'); s.lang='ko'; s.textContent=again?'다시 하기':'꾹 누르기'; btn.appendChild(s); btn.appendChild(d.createTextNode(again?' RETRY':' HOLD')) }
+  function hud(){ elRound.textContent=(rnd+1)+'/5'; elTarget.textContent=f1(target)+' mL'; for(var i=0;i<elPips.length;i++) elPips[i].className=i<=rnd?'on':''; elScore.textContent=pad(score); elBest.textContent=pad(best) }
+  function pick(){ var r=ROUNDS[rnd], n=Math.round((r[3]-r[2])/r[1]), t, k=0;
+    do{ t=Math.round((r[2]+(Math.random()*(n+1)|0)*r[1])*10)/10;
+        if(r[1]===.1&&Math.round(t*10)%5===0) t=Math.round((t+.2)*10)/10 }       // late rounds never land on a printed line
+    while((t===target||t>r[3])&&++k<12);
+    return t }
+  // volume after holding for ms: the motor spins up over the first quarter second, then runs at the round's speed
+  function vol(ms){ var t=Math.max(0,ms)/1000, S=ROUNDS[rnd][0]; return S*(t-TAU*(1-Math.exp(-t/TAU))) }
+
+  function ready(){ st='ready'; v=0; over=perfect=false; target=pick(); hud(); label(false); say('꾹 눌렀다가 목표에서 떼세요.','Hold, then let go at the target.'); draw() }
+  function reset(){ rnd=0; score=0; target=0; elLog.textContent=''; ready() }
+  function press(src){ if(held) return; held=true; by=src; pressSt=st; btn.classList.add('down');
+    if(st==='ready'){ st='up'; t0=performance.now(); say('올라가는 중…','Drawing up…'); loop() } }
+  function release(src){ if(!held||(src&&src!==by)) return; held=false; btn.classList.remove('down');
+    if(st==='up'){ v=Math.min(vol(performance.now()-t0),VMAX); finish(v>=VMAX) }
+    else if(st==='done'&&pressSt==='done') reset() }
+  function finish(ov){
+    over=ov; shown=Math.round(v*10)/10; var err=Math.round(Math.abs(shown-target)*10)/10, p=ov?0:Math.max(0,100-Math.round(err*50));
+    perfect=!ov&&err===0; score+=p; st='res'; tEnd=fxT=performance.now();
+    var diff=(shown>target?'+':shown<target?'−':'±')+f1(err), tier=ov?['앗, 필터가 젖었어요!','Oops, the filter got wet.']:err===0?['딱 맞았어요!','Spot on!']:err<=.2?['아깝다, 거의 맞았어요.','So close.']:err<=.5?['나쁘지 않아요.','Not bad.']:err<=1?['조금 빗나갔어요.','A little off.']:['많이 빗나갔어요.','Way off.'];
+    say(tier[0]+(ov?' 0점':' +'+p+'점'), tier[1]+(ov?' 0 points':' +'+p+' points'));                      // two short lines, so the box keeps its height while playing
+    var li=d.createElement('li'), b=d.createElement('b'), em=d.createElement('em'); b.textContent='R'+(rnd+1); em.textContent=p;
+    li.appendChild(b); li.appendChild(d.createTextNode(f1(target)+' → '+(ov?'OVER':f1(shown)+' ('+diff+')'))); li.appendChild(em); elLog.appendChild(li);
+    hud();
+    stage.classList.remove('shake'); if(ov){ void stage.offsetWidth; stage.classList.add('shake') }
+    loop();
+    setTimeout(function(){ if(st!=='res') return; st='down'; tEnd=performance.now(); loop() }, ov?1900:1500);
+  }
+  function done(){ st='done';
+    var rank=score>=470?['황금손','Golden hands']:score>=420?['믿고 맡기는 손','Hands you can trust']:score>=340?['성실한 대학원생','Diligent grad student']:score>=220?['실험실 신입','New in the lab']:['파이펫과 친해지는 중','Still making friends with the pipette'];
+    var nb=score>best; if(nb){ best=score; try{ localStorage.setItem('hompy.pipette.best',String(best)) }catch(e){} }
+    hud(); label(true); say('끝! 500점 만점에 '+score+'점. 칭호는 ‘'+rank[0]+'’'+(nb?' 최고 기록이에요!':''),'Done! '+score+' out of 500. Your title: '+rank[1]+'.'+(nb?' New best!':'')); draw() }
+
+  function loop(){ if(!raf) raf=requestAnimationFrame(tick) }
+  function tick(now){ raf=0;
+    if(st==='up'){ if(panel&&panel.hidden){ held=false; btn.classList.remove('down'); v=Math.min(vol(now-t0),VMAX); finish(v>=VMAX) } else { v=vol(now-t0); if(v>=VMAX){ v=VMAX; finish(true) } } }
+    else if(st==='down'&&now-tEnd>=350){ v=0; if(rnd<4){ rnd++; ready() } else done(); return }
+    draw(now);
+    if(st==='up'||st==='down'||(st==='res'&&now-fxT<900)) loop();
+  }
+
+  // ---- drawing ----
+  var FONT={'0':['###','#.#','#.#','#.#','###'],'1':['.#.','##.','.#.','.#.','###'],'2':['###','..#','###','#..','###'],'3':['###','..#','###','..#','###'],'4':['#.#','#.#','###','..#','..#'],'5':['###','#..','###','..#','###'],'6':['###','#..','###','#.#','###'],'7':['###','..#','..#','..#','..#'],'8':['###','#.#','###','#.#','###'],'9':['###','#.#','###','..#','###'],'.':['.','.','.','.','#'],'-':['...','...','###','...','...'],'m':['.....','.....','####.','#.#.#','#.#.#'],'L':['#..','#..','#..','#..','###']};
+  function P(x,y,w,h,c){ g.fillStyle=c; g.fillRect(x,y,w,h) }
+  function width(s,k){ var w=0; for(var i=0;i<s.length;i++){ var gl=FONT[s.charAt(i)]; if(gl) w+=(gl[0].length+1)*k } return w-k }
+  function text(s,x,y,c,k){ g.fillStyle=c; for(var i=0;i<s.length;i++){ var gl=FONT[s.charAt(i)]; if(!gl) continue; for(var r=0;r<5;r++) for(var q=0;q<gl[r].length;q++) if(gl[r].charAt(q)==='#') g.fillRect(x+q*k,y+r*k,k,k); x+=(gl[0].length+1)*k } }
+  function draw(now){
+    now=now||performance.now();
+    var vv=st==='down'?v*Math.max(0,1-(now-tEnd)/350):v, yM=Math.round(Y0-vv*PPM), yT=Math.round(Y0-target*PPM), i, x, y, s, GL='#7f8baa', DK='#5b6385', WL='#9aa6c8';
+    P(0,0,110,160,'#e6deff'); for(y=4;y<146;y+=8) for(x=4+((y>>3)%2?4:0);x<110;x+=8) P(x,y,1,1,'#f6f1ff');                 // wall
+    P(0,149,110,1,'#fff'); P(0,150,110,3,'#dde3f0'); P(0,153,110,1,'#aeb8d0'); P(0,154,110,6,'#c8bcf3');                  // bench
+    P(72,142,34,7,'#b9a7ff'); P(72,142,34,1,'#d6cbff'); P(72,148,34,1,'#8f7fe0');                                          // a rack of tubes at the back
+    for(i=0;i<3;i++){ x=75+i*11; P(x,122,8,20,'#f4f8ff'); P(x-1,122,1,20,WL); P(x+8,122,1,20,WL); P(x,131+i*3,8,11-i*3,'#ff9ad5'); P(x,131+i*3,8,1,'#ffc6e6'); P(x-1,118,10,4,i===1?'#ff7cc5':'#3fe0d8'); P(x-1,121,10,1,i===1?'#e85aae':'#12c4c0') }
+    var surf=130+Math.round(vv*.45);                                                                                       // bottle, back: glass and medium
+    P(29,122,35,26,'#f4f8ff'); P(32,121,29,1,'#f4f8ff'); P(35,120,23,1,'#f4f8ff'); P(37,119,19,1,'#f4f8ff'); P(39,114,15,5,'#f4f8ff');
+    P(29,surf,35,148-surf,'#ff9ad5'); P(29,surf,35,1,'#ffc6e6');
+    P(43,19,6,103,'#f6faff'); P(42,19,1,103,WL); P(49,19,1,103,WL);                                                        // pipette: glass
+    P(43,20,6,5,over?'#ff7cc5':'#fff'); P(44,21,1,1,over?'#ffc6e6':'#dde3f0'); P(47,23,1,1,over?'#ffc6e6':'#dde3f0');      // cotton plug
+    P(43,110,6,12,'#ff7cc5'); P(43,110,1,12,'#ffa6d6');                                                                    // below the 0 line it is always full
+    P(43,122,1,6,WL); P(48,122,1,6,WL); P(44,122,4,6,'#ff7cc5'); P(42,122,1,1,WL); P(49,122,1,1,WL);
+    P(44,128,1,10,WL); P(47,128,1,10,WL); P(45,128,2,10,'#ff7cc5');
+    if(yM<110){ P(43,yM,6,110-yM,'#ff7cc5'); P(43,yM,1,110-yM,'#ffa6d6'); P(43,yM,6,1,'#ffc6e6') }                         // the column of medium
+    for(i=0;i<=20;i++){ y=Y0-i*4; if(i%2===0){ P(37,y,5,1,DK); s=String(i/2); text(s,35-width(s,1),y-2,DK,1) } else P(40,y,2,1,WL) }   // graduations, 0 to 10 mL
+    P(28,122,1,26,GL); P(64,122,1,26,GL); P(28,148,37,1,GL);                                                              // bottle, front
+    P(29,121,3,1,GL); P(32,120,3,1,GL); P(35,119,2,1,GL); P(37,118,2,1,GL); P(38,114,1,4,GL);
+    P(61,121,3,1,GL); P(58,120,3,1,GL); P(56,119,2,1,GL); P(54,118,2,1,GL); P(54,114,1,4,GL);
+    P(37,112,19,2,WL); P(37,112,5,2,'#b9a7ff'); P(50,112,6,2,'#b9a7ff'); P(31,124,1,14,'#fff'); P(53,136,9,9,'#fff'); P(54,138,7,2,'#ff4fae'); P(54,142,5,1,'#b9a7ff');
+    var on=st==='up', jig=on&&(now/70|0)%2?1:0;                                                                            // pipette controller
+    P(33,2,36,13,DK); P(62,8,22,58,DK); P(34,3,34,11,'#eef1f8'); P(63,9,20,56,'#eef1f8'); P(34,12,28,2,'#c9d0e0'); P(80,9,3,56,'#c9d0e0');
+    P(37,6,20,2,'#b9a7ff'); P(66,50,10,1,'#c9d0e0'); P(66,54,10,1,'#c9d0e0'); P(66,58,10,1,'#c9d0e0');
+    P(40,15,12,2,'#8f9bb8'); P(41,17,10,2,'#aeb8d0');
+    P(62,5,2,2,over?'#ff3b3b':on&&jig?'#ffffff':'#3fe0d8');
+    P(58+(on?1:0),20,5,9,DK); P(59+(on?1:0),21,3,7,on?'#c2187a':'#ff4fae'); P(58,33,5,9,DK); P(59,34,3,7,'#12c4c0');
+    if(on){ P(28,5+jig,3,1,DK); P(27,9-jig,4,1,DK) }
+    if(over){ P(27,3,2,6,'#ff3b3b'); P(27,10,2,2,'#ff3b3b') }
+    if(st!=='ready'||calm||(Date.now()/450|0)%2){ P(51,yT,6,1,'#ff4fae'); P(53,yT-1,4,3,'#ff4fae'); P(55,yT-2,2,5,'#ff4fae') }   // target arrow
+    P(42,yT,1,1,'#ff4fae'); P(49,yT,1,1,'#ff4fae');
+    P(85,95,24,1,'#cfc3f5'); P(84,70,24,25,'#fff3b0'); P(92,68,8,3,'#ff9ad5');                                            // sticky note with the target
+    s=f1(target); text(s,84+((24-width(s,2))>>1),74,'#2a2350',2); text('mL',91,87,'#5c5690',1);
+    P(83,99,26,17,'#2a2350'); P(84,100,24,15,'#17123c');                                                                   // read-out
+    if(st==='ready'||st==='up') { P(89,107,5,1,'#3a3470'); P(98,107,5,1,'#3a3470') }
+    else { s=over?'--.-':f1(shown); text(s,84+((24-width(s,2))>>1),103,over?'#ff7cc5':perfect?'#ffd65c':'#8ff0ea',2) }
+    if(perfect&&!calm&&now-fxT<900){ var k=(now-fxT)/900, rr=4+k*12; for(i=0;i<6;i++){ var a=i*1.047+k*2, sx=Math.round(46+Math.cos(a)*rr), sy=Math.round(yT+Math.sin(a)*rr*.7), c=i%2?'#ffd65c':'#ffffff';
+        P(sx,sy-1,1,3,c); P(sx-1,sy,3,1,c) } }
+  }
+
+  // ---- input: mouse or finger on the button, mouse on the picture, or the space bar ----
+  function down(e){ if(e.button) return; e.preventDefault(); try{ e.currentTarget.setPointerCapture(e.pointerId) }catch(x){} press('ptr') }
+  function up(){ release('ptr') }
+  [btn,cv].forEach(function(el){
+    el.addEventListener('pointerdown',function(e){ if(el===cv&&e.pointerType==='touch') return; down(e) });
+    el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); el.addEventListener('lostpointercapture',up);
+    el.addEventListener('contextmenu',function(e){ e.preventDefault() });
+  });
+  d.addEventListener('keydown',function(e){
+    var sp=e.code==='Space'||e.key===' ';
+    if(!sp&&!(e.key==='Enter'&&e.target===btn)) return;
+    if(!panel||panel.hidden) return;
+    var t=e.target, tag=t&&t.tagName;
+    if(t!==btn&&(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='BUTTON'||tag==='SUMMARY'||tag==='AUDIO')) return;
+    e.preventDefault(); if(!e.repeat) press('key');
+  });
+  d.addEventListener('keyup',function(e){ if((e.code==='Space'||e.key===' '||e.key==='Enter')&&held&&by==='key'){ e.preventDefault(); release('key') } });
+  window.addEventListener('blur',function(){ release() });
+  d.addEventListener('visibilitychange',function(){ if(d.hidden) release() });
+  if(!calm) setInterval(function(){ if(st==='ready'&&panel&&!panel.hidden) draw() },450);       // the target arrow blinks while waiting
+
+  reset();
+  window.hompyTest=window.hompyTest||{};
+  window.hompyTest.game={peek:function(){return {st:st,round:rnd+1,v:v,shown:shown,target:target,score:score,best:best,held:held,speed:ROUNDS[rnd][0]}}};
 })();
 {% endraw %}</script>
 </body>
