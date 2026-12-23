@@ -493,6 +493,93 @@ html:not(.js) .gm-nojs{display:block}
 .links li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 16px;align-items:baseline;padding:13px 0;border-top:2px dotted #cfc7f7}
 .links li:first-child{border-top:0}
 .links a{overflow-wrap:anywhere}
+.sh+.links{margin-top:0}
+/* ---- the guestbook ---- */
+.gb-intro p+p{margin-top:8px}
+.gb{margin-top:20px}
+.gb-closed{margin:0 6px 24px 0}
+.gb-closed p+p{margin-top:6px;color:var(--ink2)}
+.gb-form{container-type:inline-size;margin:0 6px 30px 0}
+.gb-form[hidden],.gb-closed[hidden],.gb-book[hidden],.gb-out[hidden],.gb-in[hidden],.gb-pages[hidden]{display:none}
+.gb-make{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 22px;align-items:center;padding:16px 16px 6px}
+.gb-face{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gb-pic{display:block;width:144px;height:216px;image-rendering:pixelated;box-shadow:var(--b2),var(--d2)}
+.gb-dice{padding:4px 10px 3px;font:700 12px/16px var(--px)}
+.gb-pick{display:grid;gap:9px}
+.gb-row{display:grid;grid-template-columns:minmax(0,1fr) 36px 50px 36px;align-items:center;gap:6px;max-width:270px}
+.gb-row>b{justify-self:start}
+.gb-step{height:30px;padding:0;font:700 12px/16px var(--px);color:var(--ink);border:0;cursor:pointer;background:var(--gel-aqua);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.14),var(--b2)}
+.gb-step:hover{background:var(--gel-sun)}
+.gb-step:active{transform:translate(1px,1px)}
+.gb-n{font:700 12px/16px var(--px);text-align:center}
+.gb-write{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 16px 16px}
+.gb-write label{display:flex;gap:8px;align-items:baseline;margin-top:6px;font:700 12px/16px var(--px)}
+.gb-count{margin-left:auto;color:var(--ink2)}
+.gb-count.over{color:#d9264f}
+.gb-write input,.gb-write textarea{width:100%;margin:0;padding:6px 9px 5px;font:400 16px/24px var(--body);color:var(--ink);background:#fff;border:0;border-radius:0;box-shadow:var(--b2);-webkit-appearance:none;appearance:none}
+.gb-write input{max-width:260px}
+.gb-write textarea{display:block;min-height:108px;resize:vertical}
+.gb-write input:focus,.gb-write textarea:focus{outline:3px solid var(--pink);outline-offset:2px}
+.gb-write input,.gb-write textarea{scroll-margin-top:96px}
+.gb-out,.gb-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:46px;margin-top:10px}
+.gb-gbtn{min-width:min(240px,100%);max-width:100%;min-height:40px;overflow:hidden}
+.gb-hint{flex:1 1 200px;font-size:16px;line-height:22px}
+.gb-hint b,.gb-inapp b{display:block}
+.gb-hint span,.gb-inapp span{display:block;color:var(--ink2)}
+.gb-inapp{flex:1 1 100%;padding:8px 10px 6px;font-size:16px;line-height:22px;background:#fffbe0;border:2px dotted #e0b93c}
+.gb-inapp[hidden]{display:none}
+.gb-me{flex:1 1 200px;overflow-wrap:anywhere}
+.gb-bye{margin-left:6px;padding:2px 7px 1px;font:700 12px/16px var(--px);color:var(--ink);background:#fff;border:0;box-shadow:var(--b2);cursor:pointer}
+.gb-bye:hover{background:var(--sun2)}
+.gb-send{padding:9px 22px 8px}
+.gb-send:disabled{cursor:default;filter:saturate(.4);opacity:.75}
+.gb-msg{min-height:44px;margin-top:4px;line-height:22px}
+.gb-msg b{display:block}
+.gb-msg span{display:block;color:var(--ink2)}
+.gb-msg.bad b{color:#d9264f}
+.gb-book{margin:0 6px 6px 0}
+.gb-sum{margin-left:auto;color:var(--ink2)}
+.gb-sum b{color:var(--hot)}
+.gb-list{list-style:none;margin:0;padding:0}
+.gb-book.busy .gb-list{opacity:.55}
+.gb-item+.gb-item{border-top:3px solid var(--ink)}
+.gb-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:6px 14px 4px;background:var(--lilac2);border-bottom:2px dotted var(--lilac)}
+.gb-no{font:700 12px/16px var(--px);color:var(--ink2)}
+.gb-by{color:var(--hot);word-break:keep-all;overflow-wrap:anywhere}
+.gb-head time{color:var(--ink2)}
+.gb-body{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;padding:14px 14px 16px}
+.gb-av{display:block;width:96px;height:144px;image-rendering:pixelated;box-shadow:var(--b2)}
+.gb-text{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.gb-item.gb-fresh .gb-head{background:var(--sun2)}
+.gb-note{padding:22px 14px;text-align:center}
+.gb-note b{display:block}
+.gb-note span{display:block;color:var(--ink2)}
+.gb-note .btn{margin-top:12px}
+.gb-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px 10px 16px;border-top:3px solid var(--ink);background:var(--lilac2)}
+.gb-pages button{min-width:34px;height:30px;padding:0 8px;font:700 12px/16px var(--px);color:var(--ink);background:#fff;border:0;box-shadow:var(--b2);cursor:pointer}
+.gb-pages button:hover{background:var(--sun2)}
+.gb-pages button.on{background:var(--gel-pink);cursor:default}
+.gb-nojs{display:none;margin:18px 0 0}
+html:not(.js) .gb{display:none}
+html:not(.js) .gb-nojs{display:block}
+@container (max-width:470px){
+  .gb-make{grid-template-columns:minmax(0,1fr);justify-items:center;padding-bottom:2px}
+  .gb-pick{width:100%;justify-items:center}
+  .gb-row{width:100%}
+  .gb-write input{max-width:none}
+}
+@container (max-width:285px){
+  .gb-row{grid-template-columns:36px minmax(0,1fr) 36px;row-gap:3px;max-width:none}
+  .gb-row>b{grid-column:2;grid-row:1;justify-self:center}
+  .gb-row .gb-n{grid-column:2;grid-row:2}
+  .gb-row .gb-prev{grid-column:1;grid-row:1/3;height:100%;min-height:44px}
+  .gb-row .gb-next{grid-column:3;grid-row:1/3;height:100%;min-height:44px}
+}
+@media (max-width:520px){
+  .gb-body{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 10px 14px}
+  .gb-av{width:72px;height:108px}
+  .gb-head{padding:6px 10px 4px}
+}
 
 footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
@@ -795,6 +882,18 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
                 <div lang="ko"><h4><span>{{ a.title_ko | escape }}</span></h4><p>{{ a.place_ko | escape }}</p></div>
               </div>
             </li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+          {%- assign has_mail = false %}{% if d.contact.email and d.contact.email != "" %}{% assign has_mail = true %}{% endif %}
+          {%- if has_mail or d.contact.links.size > 0 %}
+          <h3 class="sh">Contact <span lang="ko">연락처</span></h3>
+          <ul class="links">
+            {%- if has_mail %}
+            <li><div class="key"><b>Email</b> <b lang="ko">이메일</b></div><a href="mailto:{{ d.contact.email | escape }}">{{ d.contact.email | escape }}</a></li>
+            {%- endif %}
+            {%- for l in d.contact.links %}
+            <li><div class="key"><b>{{ l.label | escape }}</b></div><a href="{{ l.url | escape }}">{{ l.text | default: l.url | escape }}</a></li>
             {%- endfor %}
           </ul>
           {%- endif %}
@@ -1112,20 +1211,65 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
       <section class="panel card" id="visitor">
         <h2 class="ph"><i class="ti i-visitor" aria-hidden="true"></i><span>Visitor</span> <span lang="ko">방명록</span></h2>
         <div class="pb">
-          {%- if d.contact.note_en or d.contact.note_ko %}
-          <div class="bi memo">
-            <p>{{ d.contact.note_en | escape }}</p>
-            <p lang="ko">{{ d.contact.note_ko | escape }}</p>
-          </div>
-          {%- endif %}
-          <ul class="links" style="margin-top:12px">
-            {%- if d.contact.email and d.contact.email != "" %}
-            <li><div class="key"><b>Email</b> <b lang="ko">이메일</b></div><a href="mailto:{{ d.contact.email | escape }}">{{ d.contact.email | escape }}</a></li>
+          <div class="bi memo gb-intro">
+            {%- if d.guestbook.intro and d.guestbook.intro.size > 0 %}
+            {%- for a in d.guestbook.intro %}{% if a.en and a.en != "" %}
+            <p>{{ a.en | escape }}</p>
+            {%- endif %}{% endfor %}
+            {%- capture gb_ko %}{% for a in d.guestbook.intro %}{% if a.ko and a.ko != "" %}<p>{{ a.ko | escape }}</p>{% endif %}{% endfor %}{% endcapture %}
+            {%- if gb_ko != "" %}
+            <div lang="ko">{{ gb_ko }}</div>
             {%- endif %}
-            {%- for l in d.contact.links %}
-            <li><div class="key"><b>{{ l.label | escape }}</b></div><a href="{{ l.url | escape }}">{{ l.text | default: l.url | escape }}</a></li>
-            {%- endfor %}
-          </ul>
+            {%- else %}
+            <p>Leave a word while you are here. Dress up a character, write a name and a message.</p>
+            <p>Signing needs a Google sign-in, to keep spam and nasty comments out. Only the owner of this page can see the name and address of the account you sign in with; the guestbook shows just the name you type and your character.</p>
+            <div lang="ko"><p>다녀가신 김에 한마디 남겨 주세요. 캐릭터를 골라 꾸미고, 이름과 남길 말을 적으면 됩니다.</p><p>글을 남기려면 Google 로그인이 필요합니다. 악플과 광고를 막기 위해서입니다. 로그인한 계정의 이름과 이메일 주소는 홈피 주인만 볼 수 있고, 방명록에는 직접 적은 이름과 캐릭터만 나옵니다.</p></div>
+            {%- endif %}
+          </div>
+          <div class="gb">
+            <div class="memo gb-closed" hidden>
+              <p lang="ko">{{ d.guestbook.closed_ko | default: "방명록 글쓰기는 아직 준비 중입니다. 궁금한 점은 프로필 탭의 연락처로 연락 주세요!" | escape }}</p>
+              <p>{{ d.guestbook.closed_en | default: "Signing is not open yet. If you have a question, please reach me through the contacts on the Profile tab!" | escape }}</p>
+            </div>
+            <form class="gb-form frame" novalidate hidden>
+              <div class="room-bar"><span>SIGN</span><span lang="ko">방명록 쓰기</span></div>
+              <div class="gb-make">
+                <div class="gb-face">
+                  <canvas class="gb-pic" width="48" height="72" role="img" aria-label="내 캐릭터 My character"></canvas>
+                  <button type="button" class="btn aq gb-dice"><span lang="ko">아무거나</span> RANDOM</button>
+                </div>
+                <div class="gb-pick">
+                  <div class="gb-row key" data-part="f"><b>Face <span lang="ko">얼굴</span></b><button type="button" class="gb-step gb-prev" aria-label="이전 얼굴 Previous face">◀</button><i class="gb-n">1/1</i><button type="button" class="gb-step gb-next" aria-label="다음 얼굴 Next face">▶</button></div>
+                  <div class="gb-row key" data-part="h"><b>Hair <span lang="ko">헤어</span></b><button type="button" class="gb-step gb-prev" aria-label="이전 헤어 Previous hair">◀</button><i class="gb-n">1/1</i><button type="button" class="gb-step gb-next" aria-label="다음 헤어 Next hair">▶</button></div>
+                  <div class="gb-row key" data-part="o"><b>Outfit <span lang="ko">옷</span></b><button type="button" class="gb-step gb-prev" aria-label="이전 옷 Previous outfit">◀</button><i class="gb-n">1/1</i><button type="button" class="gb-step gb-next" aria-label="다음 옷 Next outfit">▶</button></div>
+                  <div class="gb-row key" data-part="x"><b>Extra <span lang="ko">소품</span></b><button type="button" class="gb-step gb-prev" aria-label="이전 소품 Previous extra">◀</button><i class="gb-n">1/1</i><button type="button" class="gb-step gb-next" aria-label="다음 소품 Next extra">▶</button></div>
+                  <div class="gb-row key" data-part="b"><b>Backdrop <span lang="ko">배경</span></b><button type="button" class="gb-step gb-prev" aria-label="이전 배경 Previous backdrop">◀</button><i class="gb-n">1/1</i><button type="button" class="gb-step gb-next" aria-label="다음 배경 Next backdrop">▶</button></div>
+                </div>
+              </div>
+              <div class="gb-write">
+                <label for="gb-name">Name <span lang="ko">이름</span></label>
+                <input id="gb-name" type="text" maxlength="10" autocomplete="nickname" spellcheck="false">
+                <label for="gb-text">Message <span lang="ko">남길 말</span> <i class="gb-count">0/200</i></label>
+                <textarea id="gb-text" rows="4" maxlength="200"></textarea>
+                <div class="gb-out">
+                  <div class="gb-gbtn"></div>
+                  <p class="gb-hint"><b lang="ko">글을 남기려면 Google 로그인이 필요합니다.</b><span>Sign in with Google to leave an entry.</span></p>
+                  <p class="gb-inapp" hidden><b lang="ko">카카오톡 같은 앱 안에서 열었다면 Google 로그인이 막힐 수 있어요. Chrome이나 Safari에서 열어 주세요.</b><span>Google sign-in may be blocked inside another app's browser. Please open this page in Chrome or Safari.</span></p>
+                </div>
+                <div class="gb-in" hidden>
+                  <p class="gb-me"><span class="gb-who"></span> <button type="button" class="gb-bye"><span lang="ko">로그아웃</span> SIGN OUT</button></p>
+                  <button type="submit" class="btn gb-send"><span lang="ko">남기기</span> SIGN</button>
+                </div>
+                <p class="gb-msg" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+            <div class="gb-book frame" hidden>
+              <div class="room-bar"><span>GUESTBOOK</span><span lang="ko">방명록</span><span class="gb-sum"><span lang="ko">모두</span> <b class="gb-total">0</b></span></div>
+              <ol class="gb-list"></ol>
+              <nav class="gb-pages" aria-label="방명록 쪽 Guestbook pages" hidden></nav>
+            </div>
+          </div>
+          <p class="gb-nojs"><span lang="ko">방명록은 자바스크립트가 켜져 있어야 보입니다.</span> The guestbook needs JavaScript.</p>
         </div>
       </section>
 
@@ -1220,7 +1364,7 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
       var cb='hompyCb'+(++seq)+Date.now().toString(36), q='a='+encodeURIComponent(a), k, s=d.createElement('script'), over=false, timer;
       for(k in p||{}) q+='&'+encodeURIComponent(k)+'='+encodeURIComponent(p[k]);
       function end(fn,v){ if(over) return; over=true; clearTimeout(timer); window[cb]=function(){}; if(s.parentNode) s.parentNode.removeChild(s); fn(v) }
-      window[cb]=function(j){ if(j&&j.ok) end(yes,j); else end(no,new Error((j&&j.error)||'bad answer')) };
+      window[cb]=function(j){ if(j&&j.ok) end(yes,j); else { var er=new Error((j&&j.error)||'bad answer'); er.code=(j&&j.error)||''; end(no,er) } };
       s.onerror=function(){ end(no,new Error('no answer')) };
       s.onload=function(){ end(no,new Error('no data')) };                  // it loaded, but what came was not the store's answer
       timer=setTimeout(function(){ end(no,new Error('timeout')) },15000);
@@ -2092,6 +2236,158 @@ hompyGames.add('qpcr',{max:300},function(root,ctx){
   return {show:function(){ draw() }, hide:function(){ if(st==='play'||st==='res') ready() }};
 });
 if(window.hompyGames) hompyGames.ready();
+// The guestbook (Visitor tab): a character to dress up, a name and a message. Entries are kept in the store, ten to a page, newest first.
+// Signing needs a Google sign-in: the sign-in hands the page a token, the store has Google check it and gives back a pass that is good for a few hours.
+// Whether signing is open, and the Google client ID to sign in with, come from the store along with the entries (so the ID is kept in one place, the store).
+// The store keeps the account's address with each entry, for the owner's eyes only; the page is never given it (except the visitor's own, to show who is signed in).
+(function(){
+  var d=document, panel=d.getElementById('visitor'), root=panel&&panel.querySelector('.gb'); if(!root) return;
+  var api=window.hompyApi, client='';
+  function q(s){ return root.querySelector(s) }
+  var form=q('.gb-form'), closed=q('.gb-closed'), pic=q('.gb-pic'), inName=q('#gb-name'), inText=q('#gb-text'), count=q('.gb-count'), boxOut=q('.gb-out'), boxIn=q('.gb-in'), gbtn=q('.gb-gbtn'), who=q('.gb-who'),
+      send=q('.gb-send'), msg=q('.gb-msg'), book=q('.gb-book'), list=q('.gb-list'), nav=q('.gb-pages'), total=q('.gb-total');
+  var CNT={"bg":12,"outfit":12,"face":10,"hair":12,"extra":10,"w":48,"h":72}, N={b:CNT.bg,o:CNT.outfit,f:CNT.face,h:CNT.hair,x:CNT.extra}, TW=CNT.w, TH=CNT.h, ORDER=['f','h','o','x','b'];
+  var atlas=new Image(), ready=false, later=[];
+  atlas.onload=function(){ ready=true; for(var i=0;i<later.length;i++) later[i](); later=[] };
+  atlas.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAH4CAMAAACVNaKBAAADAFBMVEUAAAAuMFIvKjgzKz05JR86KmY8VUk/PXhCKR9CRm9EPVBETGhJQFRKP3xLOkpMRopNNCxSq5RTODBVOjhVpVhWW4xXOi9aUmZad7RdUpxeU2hfQTZfj3hftaJqn9hrTEJtS0Bvf6Z0OVp0ea11ZrN6Vkh7VkZ8c4l9bMB/nNZ/07uGcMyGhqCG0HqKXU2KZFWKdsiPetKT3MiWi6aXyPSacVybeGif2P+iz66jve6lf2ypu9yp2P+p7Nithnaumuyzrta0tMi17Nm2X4a27Jy5inq5ruq5sOa8qfK/4P+/4//Cmk/D5P/E8eTG2PjHSmLIwO7JoYjJuP/KpT7MdkjNsHzNuP/NvfrPnH7P6P/QbJjTmpDU7f/V9ePW1uLW9uzY8P/ZcJ/ZyP/Z1PTcxv/cz//c2PDc+vDe+8jgpZXi1v/m5PXoaobo9v/qor/qyHjr4//s1v/s5P/u8P/vb4Tv6P/wtKbzxObz3bD1k7n1nm71n8D21mz3prr58f/61sn746L9+v//f6j/mqj/nbb/nbb/s8f/s8v/s8//udD/udP/v5T/wdj/xM//xtz/zNH/0OD/07X/1uj/2Ob/3/D/4Ir/4Mj/4Oz/4+7/5O7/5Yr/5rj/6cn/6fH/7vT/8Kj/8Ob/8PX/8fT/87D/9Nn/9Pr/9tb/9vj/98L/98j/+/3//fX///////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7hLTLAAAAr3RSTlMA/////yz/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////eP////////////////+M////////////////////////////////////////////////////Lsj/9WqKiwAAJFBJREFUeNrt3Y1jG+V9B3ApzmhStBS7xA24mNIMAwkFDAldaMEqHSTUyTri0G5uWVHXwNLQeYHE1HEaKGxtCK1KWUcCZXUKSQaF3d+45+VenufueftJd9LJ+n6lWHe6i3x3+vh5nrvnTmr8V5z/ieMbf4mYbxITRT9KEzL8OWL+TMw7aT5I83GaZ9P8U5wfE/MyMe8R8z1iPiWmAUCBgML8DBjQBQDK50fEDApQoJ/BArrw3xcAqCJAkR/Qm+z2Z9840c9PBwHowuBLoKcGBejo6JRAb/L82TdO9NMDoIMHiYACyp0+Ab1f8PPUU+UCimx+jh4dKqCIUoXpXizjND6VAhIzauXOhSeqAPQ+T8UlUFRxCRTelJYsPvGw+cjYBnoz194xjRP9VA7oCRZCEygBFKlIIk8JVPSTy5vs1g+giKfSNhAR0CefeAV91HMjmuSHDujgwUBBcsYn4nAcT1x4rydAvirs/U/dgETlngAKhZOMe0ogMyAOrtIqzOeHAfqoR0DSThTopwdAv/lNIKCNjYOyClMRBQESf/El7oVlfqoFFElAkcw3gxBV1IjuGVDsJ4rC/AwEkGz+hCHqpQQKEPRpn4BMVGwlUKRkeHthiaDeAH0QhfEZGCDR/IkNXRg8oE/LBvRSIKBoiCVQX4BC/bwzsBIo8Ghi5QcSqwc0rK6MqERAwX4GBsjcn3HhbQCqpi+sP0Dhft555ce0G3UvrHadqX0COjoafWEfqY3ooC4MFRDBzzsffvghCdA/pHHhyeaqCFA0JEDFI891A8TgfCSTAArrwsgAUfgIQB++wu6hGXlAffaF1b8E+kjz87nQLowUUIifKPUjAAlEganF+UDKcaLa9cZ/55u0GxXQFz7nvQk+yVhoF0aSID9RlPhJAX1YE0A/+V7QLUqGNgmg8KZ0ACDtRm1EB9VfmZ93XiGm5oAeHz4gYsiAiOkVUEj7p5aAiMn5efzx4QCK+gREqMIGAiiUzwcf1AbQhTIAmUqgxwGIDCjcT30Avfd2GYAMfvRCqRJA6ukefjJ85lIBfVI2IIIfOiB+fPA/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';
+
+  // ---- the character: a code such as b3o0f6h2 (backdrop, outfit, face, hair). The extra (headphones, a bow...) rides in the tens of the face number: f16 = face 6 with extra 1 ----
+  function parse(code){ var m=/^b(\d{1,2})o(\d{1,2})f(\d{1,2})h(\d{1,2})$/.exec(String(code||'')), a={b:0,o:0,f:0,h:0,x:0};
+    if(m){ a.b=+m[1]; a.o=+m[2]; a.f=+m[3]%10; a.x=Math.floor(+m[3]/10); a.h=+m[4] } for(var k in a) if(!(a[k]<N[k])) a[k]=0; return a }
+  function code(a){ return 'b'+a.b+'o'+a.o+'f'+(a.x*10+a.f)+'h'+a.h }
+  function paint(cv,a){ var g=cv.getContext('2d'); g.imageSmoothingEnabled=false; g.clearRect(0,0,TW,TH);
+    function part(row,i){ g.drawImage(atlas,i*TW,row*TH,TW,TH,0,0,TW,TH) }
+    part(0,a.b); part(1,a.h); part(2,0); part(3,a.o); part(4,a.f); part(5,a.h); part(6,a.x) }   // backdrop, hair behind, body, outfit, face, hair in front, extra
+  function any(){ return {b:rnd(N.b),o:rnd(N.o),f:rnd(N.f),h:rnd(N.h),x:rnd(2)?rnd(N.x):0} }      // a random character (with an extra about half the time)
+  function draw(cv,a){ if(ready) paint(cv,a); else later.push(function(){ paint(cv,a) }) }
+  function rnd(n){ return Math.floor(Math.random()*n) }
+  function get(store,k){ try{ return JSON.parse(store.getItem(k)) }catch(e){ return null } }
+  function put(store,k,v){ try{ if(v==null) store.removeItem(k); else store.setItem(k,JSON.stringify(v)) }catch(e){} }
+
+  var rule={name:10,text:200,lines:6,wait:30,daily:5}, me, pass=null, open=false, got=false, off=false, gateOn=false, busy=false, seq=0, page=1, draft='', draftOf='', fresh=0;
+  var saved=get(localStorage,'hompy.gb.me');
+  me=saved&&saved.v?parse(saved.v):any();
+  if(saved&&typeof saved.n==='string') inName.value=saved.n.slice(0,rule.name);
+  function keep(){ put(localStorage,'hompy.gb.me',{v:code(me),n:inName.value}) }
+  function show(){ draw(pic,me); for(var i=0;i<ORDER.length;i++){ var k=ORDER[i], el=q('.gb-row[data-part='+k+'] .gb-n');
+    if(el) el.textContent=k==='x'?(me.x?me.x+'/'+(N.x-1):'없음'):(me[k]+1)+'/'+N[k] } }                                       // (the first extra is "none")
+  root.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null; if(!b||!root.contains(b)) return;
+    var row=b.parentNode&&b.parentNode.getAttribute?b.parentNode.getAttribute('data-part'):null;
+    if(row&&b.classList.contains('gb-step')){ var k=row, by=b.classList.contains('gb-prev')?-1:1; me[k]=(me[k]+by+N[k])%N[k]; show(); keep(); return }
+    if(b.classList.contains('gb-dice')){ me=any(); show(); keep(); return }
+    if(b.classList.contains('gb-bye')){ leave(); say('로그아웃했어요.','Signed out.'); return }
+    if(b.classList.contains('gb-again')){ load(page); return }
+    if(b.hasAttribute('data-p')&&b.parentNode===nav){ load(+b.getAttribute('data-p'),true); return }
+  });
+
+  // ---- words under the form ----
+  function say(ko,en,bad){ msg.textContent=''; msg.className='gb-msg'+(bad?' bad':''); if(!ko) return;
+    var b=d.createElement('b'); b.lang='ko'; b.textContent=ko; var s=d.createElement('span'); s.textContent=en; msg.appendChild(b); msg.appendChild(s) }
+  function tally(){ var n=inText.value.length; count.textContent=n+'/'+rule.text; count.className='gb-count'+(n>rule.text?' over':'') }
+  inText.addEventListener('input',tally); inName.addEventListener('input',keep);
+
+  // ---- signed in or not ----
+  function stored(){ var p=get(sessionStorage,'hompy.gb.pass'); return p&&p.k&&p.x>Date.now()+60000?p:null }
+  function mode(){                                                                      // the form when signing is open; the "not open yet" note when there is no store, or the store says it is not;
+    var can=!!api&&got&&open&&!!client;                                                 // neither while the first answer is on its way (or did not come)
+    form.hidden=!can; closed.hidden=can||(!!api&&!got&&!off); if(!can) return;
+    pass=stored(); boxOut.hidden=!!pass; boxIn.hidden=!pass;
+    if(pass) who.textContent=pass.e; else if(!panel.hidden) gate();
+  }
+  // Google does not allow its sign-in inside the browser built into another app (a messenger, a social app): say so before it fails there
+  var ua=navigator.userAgent||'', inApp=/KAKAOTALK|NAVER\(inapp|DaumApps|Instagram|FBAN|FBAV|FB_IAB|\bLine\/|; wv\)/i.test(ua)||(/iPhone|iPad|iPod/.test(ua)&&!/Safari\//.test(ua));
+  if(inApp){ var tip=q('.gb-inapp'); if(tip) tip.hidden=false }
+  function leave(){ pass=null; put(sessionStorage,'hompy.gb.pass',null); try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect() }catch(e){} mode() }
+  function gate(){                                                                      // the Sign in with Google button, drawn by Google's own library the first time it is needed
+    if(gateOn) return; gateOn=true;
+    function hint(ko,en){ var h=q('.gb-hint'); h.textContent=''; var b=d.createElement('b'); b.lang='ko'; b.textContent=ko; var s=d.createElement('span'); s.textContent=en; h.appendChild(b); h.appendChild(s) }
+    function fail(){ gateOn=false; hint('Google 로그인 버튼을 불러오지 못했어요. 광고 차단 기능을 잠시 끄고 새로 고쳐 보세요.','The Google sign-in button did not load. Try again with ad blocking off.') }
+    if(window.hompyGate){ window.hompyGate(gbtn,enter); return }                        // (a stand-in, used by the preview)
+    var s=d.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true;
+    s.onload=function(){ try{
+        google.accounts.id.initialize({client_id:client,callback:function(r){ enter(r&&r.credential) },auto_select:false,ux_mode:'popup'});
+        var room=Math.floor(boxOut.getBoundingClientRect().width)||240, wide=room>=220;        // on a very narrow screen the full wording does not fit: Google's short "Sign in" button there
+        google.accounts.id.renderButton(gbtn,{type:'standard',theme:'outline',size:'large',text:wide?'signin_with':'signin',shape:'rectangular',logo_alignment:'left',width:String(wide?Math.min(240,room):Math.max(120,room))});
+      }catch(e){ fail() } };
+    s.onerror=fail; d.head.appendChild(s);
+  }
+  var WHY={blocked:['이 계정으로는 글을 남길 수 없어요.','This account cannot sign the guestbook.'],unverified:['이메일 확인이 끝나지 않은 Google 계정이에요.','This Google account has no verified e-mail address.'],
+    busy:['Google 확인이 잠시 안 되고 있어요. 한 번 더 눌러 주세요.','Google could not be reached just now. Please try once more.'],closed:['방명록 글쓰기는 아직 준비 중이에요.','Signing is not open yet.'],
+    setup:['방명록 로그인 설정이 아직 끝나지 않았어요. 홈피 주인에게 알려 주세요.','Sign-in is not fully set up yet. Please let the owner know.'],
+    refused:['로그인을 확인하지 못했어요. 다시 로그인해 주세요.','The sign-in could not be confirmed. Please sign in again.'],login:['로그인한 지 오래됐어요. 다시 로그인해 주세요.','Your sign-in has run out. Please sign in again.'],
+    name:['이름을 1~'+rule.name+'자로 적어 주세요.','Please write a name of 1 to '+rule.name+' letters.'],message:['남길 말을 적어 주세요.','Please write a message.'],
+    wait:['방금 남기셨어요. 조금 뒤에 다시 써 주세요.','You have just signed. Please wait a little.'],daily:['오늘은 여기까지 쓸 수 있어요. 내일 또 와 주세요.','That is all for today. Come back tomorrow.']};
+  function sorry(err){ var c=err&&err.code, w=WHY[c]; if(c==='name') w=['이름을 1~'+rule.name+'자로 적어 주세요.','Please write a name of 1 to '+rule.name+' letters.'];
+    if(c==='message') w=['남길 말은 '+rule.text+'자, '+rule.lines+'줄까지예요.','A message can be up to '+rule.text+' letters and '+rule.lines+' lines.'];
+    if(c==='wait') w=['방금 남기셨어요. '+rule.wait+'초 뒤에 다시 써 주세요.','You have just signed. Please wait '+rule.wait+' seconds.'];
+    if(c==='daily') w=['하루에 '+rule.daily+'번까지 쓸 수 있어요. 내일 또 와 주세요.','You can sign '+rule.daily+' times a day. Come back tomorrow.'];
+    if(!w) w=['저장소가 응답하지 않아요. 잠시 뒤에 다시 눌러 주세요.','The store did not answer. Please try again in a moment.'];
+    say(w[0],w[1],true) }
+  function enter(token){
+    if(!token||busy) return; busy=true; say('로그인을 확인하는 중…','Checking the sign-in…');
+    api('login',{j:token}).then(function(j){ busy=false; put(sessionStorage,'hompy.gb.pass',{k:j.k,e:j.e,x:j.x}); mode(); say('로그인했어요. 이제 글을 남길 수 있습니다.','Signed in. You can sign the guestbook now.') })
+      .catch(function(err){ busy=false; sorry(err) });
+  }
+
+  // ---- signing ----
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); if(busy) return;
+    var had=pass; pass=stored(); if(!pass){ mode(); if(had) sorry({code:'login'}); else say('먼저 Google 로그인을 해 주세요.','Please sign in with Google first.',true); return }
+    var n=inName.value.replace(/\s+/g,' ').replace(/^ | $/g,''), m=inText.value.replace(/\r\n?/g,'\n').replace(/[^\S\n]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
+    if(!n||n.length>rule.name){ sorry({code:'name'}); inName.focus(); return }
+    if(!m){ say('남길 말을 적어 주세요.','Please write a message.',true); inText.focus(); return }
+    if(m.length>rule.text||m.split('\n').length>rule.lines){ sorry({code:'message'}); inText.focus(); return }
+    if(!draft||draftOf!==n+'\n'+m){ draft='v'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); draftOf=n+'\n'+m }   // one id for this entry as written, so that sending the same thing twice writes it once
+    busy=true; send.disabled=true; say('남기는 중…','Signing…');
+    api('sign',{k:pass.k,n:n,m:m,v:code(me),i:draft}).then(function(j){
+      busy=false; send.disabled=false; draft=''; inText.value=''; tally(); keep(); fresh=j.list&&j.list[0]?j.list[0].no:0; render(j); say('남겼어요. 고맙습니다!','Signed. Thank you!');
+    }).catch(function(err){ var c=err&&err.code; busy=false; send.disabled=false; if(c==='login') leave(); if(c==='name'||c==='message') draft='';
+      if(c==='wait') load(1);                                                             // (an earlier try may have been written after all: show the list as it is now)
+      sorry(err) });
+  });
+
+  // ---- the entries ----
+  function two(n){ return (n<10?'0':'')+n }
+  function when(t){ var k=new Date(t+9*36e5); return k.getUTCFullYear()+'.'+two(k.getUTCMonth()+1)+'.'+two(k.getUTCDate())+' '+two(k.getUTCHours())+':'+two(k.getUTCMinutes()) }   // the time in Korea
+  function el(tag,cls,text){ var x=d.createElement(tag); if(cls) x.className=cls; if(text!=null) x.textContent=text; return x }
+  function note(ko,en,again){ list.textContent=''; var li=el('li','gb-note'); li.appendChild(el('b',null,ko)).lang='ko'; li.appendChild(el('span',null,en));
+    if(again){ var b=el('button','btn aq gb-again','다시 불러오기 RELOAD'); b.type='button'; li.appendChild(b) } list.appendChild(li) }
+  function turn(label,to,cur,name){ var b=el('button',cur?'on':null,label); b.type='button'; b.setAttribute('data-p',to); if(cur) b.setAttribute('aria-current','page'); b.setAttribute('aria-label',name); nav.appendChild(b) }
+  function render(j){
+    got=true; off=false; open=!!j.open; client=j.open&&typeof j.client==='string'?j.client:''; book.hidden=!open&&!j.total;   // (writing closed and nothing written yet: no empty list either)
+    if(j.rule){ for(var k in rule) if(j.rule[k]>0) rule[k]=j.rule[k]; inName.maxLength=rule.name; inText.maxLength=rule.text; tally() }
+    page=j.page; total.textContent=j.total; list.textContent='';
+    if(!j.list.length) note('아직 글이 없어요. 첫 글을 남겨 주세요!','No entries yet. Be the first to sign!');
+    for(var i=0;i<j.list.length;i++){ var e=j.list[i], li=el('li','gb-item'+(e.no===fresh?' gb-fresh':'')), head=el('div','gb-head'), body=el('div','gb-body'), cv=el('canvas','gb-av');
+      head.appendChild(el('b','gb-no','NO. '+e.no)); head.appendChild(el('span','gb-by',e.n)); var tm=el('time',null,'('+when(e.t)+')'); tm.dateTime=new Date(e.t).toISOString(); head.appendChild(tm);
+      cv.width=TW; cv.height=TH; cv.setAttribute('role','img'); cv.setAttribute('aria-label',e.n+'의 캐릭터'); draw(cv,parse(e.v));
+      body.appendChild(cv); body.appendChild(el('p','gb-text',e.m)); li.appendChild(head); li.appendChild(body); list.appendChild(li) }
+    fresh=0; nav.textContent=''; nav.hidden=j.pages<2;
+    if(j.pages>1){ var a=Math.max(1,Math.min(j.page-2,j.pages-4)), z=Math.min(j.pages,a+4), p;                    // at most five numbers, the current page in the middle where it can be
+      turn('처음',1,false,'처음 쪽 First page'); for(p=a;p<=z;p++) turn(String(p),p,p===j.page,p+'쪽 Page '+p); turn('끝',j.pages,false,'끝 쪽 Last page') }
+    mode();
+  }
+  function toTop(){                                                                     // after turning a page: the top of the list back into the window (below the row of tabs that stays up on a narrow screen)
+    var t0=0, tb=d.querySelector('.tabs'), top=book.getBoundingClientRect().top;
+    try{ var cs=getComputedStyle(tb); if(cs.position==='sticky'&&cs.flexDirection==='row') t0=tb.getBoundingClientRect().height }catch(e){}
+    if(top<t0+8&&window.scrollBy) window.scrollBy(0,Math.round(top-t0-8)) }
+  function load(p,jump){
+    if(!api){ mode(); return } var mine=++seq; book.hidden=false;
+    if(!got) note('불러오는 중…','Loading…'); book.classList.add('busy');
+    api('book',{p:p||1}).then(function(j){ if(mine!==seq) return; book.classList.remove('busy'); render(j);
+      if(jump) toTop() })
+    .catch(function(err){ if(mine!==seq) return; book.classList.remove('busy');
+      if(!got&&err&&err.code==='unknown request'){ off=true; book.hidden=true; mode(); return }   // a store that does not know the guestbook yet (its code has not been updated): the "not open yet" note, no list
+      if(!got) nav.hidden=true; note('방명록을 불러오지 못했어요.','The guestbook could not be loaded.',true) });
+  }
+  var first=true;
+  function seen(){ if(panel.hidden) return; if(first){ first=false; load(1) } mode() }
+  show(); tally(); mode(); book.hidden=!api;
+  seen(); if(window.MutationObserver) new MutationObserver(seen).observe(panel,{attributes:true,attributeFilter:['hidden']});
+  window.hompyTest=window.hompyTest||{};
+  window.hompyTest.book={ inApp:inApp, me:function(){ return code(me) }, set:function(c){ me=parse(c); show(); keep() }, state:function(){ return {open:open,got:got,off:off,client:client,page:page,pass:!!stored(),busy:busy,gate:gateOn,rule:rule,ready:ready} }, enter:enter, load:load, n:N };
+})();
 {% endraw %}</script>
 </body>
 </html>
