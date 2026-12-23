@@ -95,10 +95,6 @@ home:
   lede_ko: "대전 한국생명공학연구원(KRIBB) 노화융합연구단에서 단일세포 유전체학으로 세포의 노화를 연구합니다. 연구실 밖에서는 글을 쓰고, 생물학을 다룬 영상과 음악을 만듭니다."
   news:
     - date: "2026.12"
-      text_en: "New mini game: pipette timing."
-      text_ko: "미니게임이 생겼습니다. 파이펫 타이밍!"
-      go: "game"
-    - date: "2026.12"
       text_en: "Opened this homepage."
       text_ko: "홈피를 열었습니다."
       go: ""
