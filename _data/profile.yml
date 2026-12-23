@@ -376,7 +376,7 @@ game:
 # 설치 안내(hompy-store-setup)대로 Google 스프레드시트에 저장소를 만들고, 받은 주소를 url 의 따옴표 안에 붙여 넣습니다.
 # url 이 비어 있는 동안에는 방문자 수가 나오지 않고, 게임 순위는 보는 사람 각자의 브라우저에만 남습니다.
 backend:
-  url: ""
+  url: "https://script.google.com/macros/s/AKfycbzsUPYJa_s7fgTKoYmw-I8HunfGAF8zBDvrDv92K1-0FSfLWGQYU5NWfuei7pJ6cOajRA/exec"
 
 
 # -------------------------------------------------- Visitor 방명록
