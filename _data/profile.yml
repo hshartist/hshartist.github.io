@@ -130,6 +130,13 @@ home:
   # 미니룸 아래에 나오는 한 줄 안내 (미니룸이 움직일 때만 보입니다)
   room_tip_ko: "세포를 눌러 보세요. 창문, 약병, DNA 화면, 문을 누르면 데미지가 생깁니다."
   room_tip_en: "Tap a cell. Tap the window, the bottles, the DNA screen or the door to cause damage."
+  # 데미지를 연달아 줘서 건강한 세포가 하나만 남으면, 그 세포가 울면서 하는 말입니다. (ko 아래에 en 이 회색 작은 글씨로 붙습니다.)
+  # 여러 줄을 적어 두면 그중 하나가 무작위로 나옵니다.
+  room_cry:
+    - ko: "내가 너한테 뭔가 잘못했니?"
+      en: "Did I do something wrong?"
+    - ko: "너무해."
+      en: "That's so mean."
   lede_en: "I study cellular senescence with single-cell functional genomics at the Aging Convergence Research Center, KRIBB. Outside the lab I sometimes write, and as a hobby I make videos or music about biology."
   lede_ko: "한국생명공학연구원(KRIBB) 노화융합연구단에서 단일세포 기능유전체학으로 세포 노화를 연구합니다. 연구실 밖에서는 종종 글을 쓰고, 취미로 생물학을 다룬 영상이나 음악을 만듭니다."
   news:
@@ -302,12 +309,66 @@ diary:
 
 
 # -------------------------------------------------- Game 미니게임
-# 파이펫 타이밍 게임입니다. show 를 false 로 바꾸면 Game 탭이 사라집니다. (true, false 는 따옴표 없이 적습니다.)
-# intro 는 게임 위에 나오는 설명 글입니다.
+# Game 탭에는 게임 네 개가 카드로 나오고, 하나를 누르면 그 게임이 열립니다. show 를 false 로 바꾸면 Game 탭이 사라집니다. (true, false 는 따옴표 없이 적습니다.)
+# 게임마다  name = 이름,  line = 카드에 나오는 한 줄,  about = 게임 위에 나오는 설명 글(문단을 더하려면 "- en:" 과 "ko:" 두 줄을 복사해 붙입니다).
+# qpcr 의 more 는 "qPCR과 NTC가 뭔가요?"를 눌렀을 때 펼쳐지는 설명입니다.
 game:
   show: true
-  intro_en: "Hold the button to draw medium up the pipette, and let go at the target line. Five rounds, faster each time. Up to 100 points a round, and none if the filter gets wet."
-  intro_ko: "파이펫 에이드 버튼을 꾹 눌러 배지를 올리다가, 목표 눈금에서 손을 떼는 게임입니다. 모두 다섯 판이고 갈수록 빨라집니다. 한 판에 100점까지, 필터를 적시면 0점입니다."
+
+  # 파이펫 타이밍
+  pipette:
+    name_ko: "파이펫 타이밍"
+    name_en: "Pipette timing"
+    line_ko: "목표 눈금에서 딱 떼기"
+    line_en: "Let go right at the target line"
+    about:
+      - en: "Hold the button to draw medium up the pipette, and let go at the target line. Five rounds, faster each time. Up to 100 points a round, and none if the filter gets wet."
+        ko: "파이펫 에이드 버튼을 꾹 눌러 배지를 올리다가, 목표 눈금에서 손을 떼는 게임입니다. 모두 다섯 판이고 갈수록 빨라집니다. 한 판에 100점까지, 필터를 적시면 0점입니다."
+
+  # 원심분리기 밸런스 (1.5 mL 튜브용 12구 미니 원심분리기)
+  spin:
+    name_ko: "원심분리기 밸런스"
+    name_en: "Centrifuge balance"
+    line_ko: "밸런스 튜브를 찾아 맞은편에 꽂기"
+    line_en: "Find the balance tube, put it opposite"
+    about:
+      - en: "A centrifuge runs quietly only when opposite positions weigh the same. Look at your sample volume, find a balance tube with the same volume in the rack and put it in the opposite hole. Get it wrong and the machine rattles and goes for a walk across the bench."
+        ko: "원심분리기는 마주 보는 자리의 무게가 같아야 조용히 돕니다. 샘플 볼륨을 보고, 랙에서 같은 볼륨의 밸런스 튜브를 찾아 맞은편 구멍에 꽂으세요. 밸런스가 틀리면 기계가 덜덜 떨다가 실험대 위를 걸어 다닙니다."
+      - en: "The speed has to follow the protocol, too. rpm is how many turns a minute and × g (rcf) is the force the sample actually feels, so the same number means a very different spin. Five rounds, and the sooner you get it right the more you score."
+        ko: "속도도 프로토콜대로 맞춰야 합니다. rpm은 1분에 도는 횟수이고 × g(rcf)는 샘플이 실제로 받는 힘이라서, 같은 숫자여도 전혀 다른 세기입니다. 모두 다섯 판, 빨리 맞출수록 점수가 높습니다."
+
+  # 팁 꽂기
+  tips:
+    name_ko: "팁 꽂기"
+    name_en: "Tip racking"
+    line_ko: "시간 안에 팁 빨리 꽂기"
+    line_en: "Rack tips against the clock"
+    about:
+      - en: "Nine out of ten biology grad students have racked tips by hand. Tip racking is a communal ritual of the lab, done together like kimjang, the yearly kimchi-making. It is plain manual labour, and a duty shared equally* by everyone from interns to postdocs. (*Not in every lab.)"
+        ko: "생물학 대학원생의 9할은 직접 팁을 꽂아본 경험이 있을 거다. 팁 꽂기는 실험방에서 다 같이 수행하는 김장 같은 공동체 문화이다. 이는 단순 노동이며 인턴부터 포닥까지 모두에게 평등한* 의무이다. (*때론 아닌 랩실도 있음.)"
+      - en: "Press start, then tap the empty holes to rack tips. You get 30 seconds from your first tip. Tapping a hole that is already filled crushes a tip and costs 2 points; finishing a box earns 10 more and brings a new one."
+        ko: "시작을 누르고 빈 구멍을 눌러 팁을 꽂으세요. 첫 팁을 꽂는 순간부터 30초입니다. 이미 꽂힌 자리를 누르면 팁이 구겨져 2점이 깎이고, 한 상자를 다 채우면 10점을 더 받고 새 상자가 옵니다."
+
+  # qPCR 플레이트
+  qpcr:
+    name_ko: "qPCR 플레이트"
+    name_en: "qPCR plate"
+    line_ko: "구역마다 맞는 시약 넣기"
+    line_en: "The right reagent in the right zone"
+    about:
+      - en: "Read the plate map, pick a reagent below, then tap or swipe across wells to add it. Every well in use needs Mix, the primer of its row and the DNA of its column, once each; an NTC column gets DW instead of DNA. Once it is in, it is all the same clear liquid, so you have to keep track in your head. Press RUN when you are done. Three rounds."
+        ko: "플레이트 맵을 보고, 아래에서 시약을 골라 well을 누르거나 문질러 넣으세요. 쓰는 well마다 Mix, 그 줄의 primer, 그 칸의 DNA가 한 번씩 들어가야 하고, NTC 칸에는 DNA 대신 DW를 넣습니다. 넣고 나면 다 똑같이 투명한 액체라서, 어디까지 했는지는 머리로 기억해야 합니다. 다 넣었으면 RUN을 누르세요. 모두 세 판입니다."
+    more_title_ko: "qPCR과 NTC가 뭔가요?"
+    more_title_en: "What are qPCR and NTC?"
+    more:
+      - ko: "qPCR(정량 PCR)은 특정 유전자의 DNA 조각을 반복해서 복제하면서, 복제될 때마다 늘어나는 형광을 실시간으로 재는 실험입니다. 처음에 그 유전자가 많이 들어 있었을수록 형광이 빨리 올라오기 때문에, 샘플마다 그 유전자가 얼마나 있었는지 비교할 수 있습니다."
+        en: "qPCR (quantitative PCR) copies a DNA fragment of one chosen gene over and over while measuring, in real time, the fluorescence that grows with each round of copying. The more of that gene there was at the start, the earlier the fluorescence rises, so samples can be compared for how much of the gene they held."
+      - ko: "well 하나에는 세 가지가 들어갑니다. 반응에 필요한 효소와 재료가 섞여 있는 Mix, 어떤 유전자를 잴지 정하는 primer, 그리고 샘플에서 얻은 DNA입니다. (유전자가 얼마나 켜져 있는지 볼 때는 RNA를 DNA로 베낀 cDNA를 씁니다.) 여기서는 젊은 세포와 노화 세포를 비교합니다. p16, p53, IL-6는 세포 노화 연구에서 자주 재는 유전자이고, GAPDH는 비교의 기준으로 쓰는 유전자입니다."
+        en: "Each well gets three things: the Mix, which holds the enzyme and the building blocks for the reaction; a primer pair, which decides which gene is measured; and DNA from a sample. (To see how active a gene is, the DNA used is cDNA, copied from RNA.) Here young cells are compared with senescent cells. p16, p53 and IL-6 are genes often measured in senescence research, and GAPDH is the gene used as the reference for comparison."
+      - ko: "NTC(no-template control)는 DNA 대신 물(DW)을 넣는 well입니다. DNA가 없으니 신호가 나오지 않아야 정상입니다. 여기서 신호가 나오면 시약 어딘가가 오염되었거나, primer끼리 붙어서 증폭된 것(primer dimer)을 의심해야 합니다."
+        en: "An NTC (no-template control) is a well that gets water (DW) instead of DNA. With no DNA in it, it should give no signal. If it does, suspect contamination somewhere in the reagents, or primers that stuck to each other and got amplified (primer dimers)."
+      - ko: "한 플레이트에서 여러 유전자와 여러 샘플을 한꺼번에 재기 때문에, 줄마다 primer를, 칸마다 샘플을 정해 구역을 나눕니다. 그래서 한 줄만 밀려도 엉뚱한 유전자를 재게 됩니다."
+        en: "Several genes and several samples are measured on one plate, so the plate is divided into zones: one primer per row, one sample per column. Slip by a single row and you measure the wrong gene."
 
 
 # -------------------------------------------------- 방문자 수와 게임 순위를 적어 둘 곳
