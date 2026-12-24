@@ -272,7 +272,7 @@ jukebox:
       cover: "music/beyond-the-clock.jpg"
       length: "03:42"
       text_en: "A song about the fighting spirit of scientists who set out to clear senescent cells for humanity's age-old wish, eternal life."
-      text_ko: "오랜 인류의 염원, 영생을 위해 노화 세포를 제거하고자 하는 과학자들의 투지를 담은 노래입니다."
+      text_ko: "오랜 인류의 염원, 영생을 위해 노화 세포를 제거하고자 하는 과학자들의 투지를 담은 노래입니다. 노동요로 추천!!"
       link: ""
       link_label: ""
 
@@ -420,9 +420,9 @@ backend:
 guestbook:
   intro:
     - en: "Leave a word while you are here. Dress up a character, write a name and a message."
-      ko: "다녀가신 김에 한마디 남겨 주세요. 캐릭터를 골라 꾸미고, 이름과 남길 말을 적으면 됩니다."
+      ko: "재밌게 보셨다면 방명록을 남겨주세요! 캐릭터를 골라 꾸미고, 닉네임과 글을 적을 수 있습니다."
     - en: "Signing needs a Google sign-in, to keep spam and nasty comments out. Only the owner of this page can see the name and address of the account you sign in with; the guestbook shows just the name you type and your character."
-      ko: "글을 남기려면 Google 로그인이 필요합니다. 악플과 광고를 막기 위해서입니다. 로그인한 계정의 이름과 이메일 주소는 홈피 주인만 볼 수 있고, 방명록에는 직접 적은 이름과 캐릭터만 나옵니다."
+      ko: "※ 단, 글을 남기려면 Google 로그인이 필요하며, 스팸을 막기 위한 시스템입니다. 작성자의 이메일 주소만 '홈피 주인'만 열람 가능하며, 구글 로그인 정보는 누구도 알 수 없고 Google을 통해 본인이 사람이라고 '인증'만 받는 시스템입니다. 방명록에서도 본인이 작성한 닉네임과 내용만 남게 됩니다."
   # 글쓰기를 아직 열지 않았을 때 (저장소에 Google 로그인 설정을 하기 전) 글쓰기 칸 대신 나오는 말
   closed_en: "Signing is not open yet. If you have a question, please reach me through the contacts on the Profile tab!"
   closed_ko: "방명록 글쓰기는 아직 준비 중입니다. 궁금한 점은 프로필 탭의 연락처로 연락 주세요!"
