@@ -393,6 +393,23 @@ h4>span:first-child,h4.hl{background:linear-gradient(transparent 58%,var(--aqua2
 .gm-more summary{cursor:pointer;font:700 12px/18px var(--px);color:var(--hot)}
 .gm-more p{margin:8px 0 0}
 .gm-more p.en{margin-top:2px;font:700 12px/18px var(--px);color:var(--ink2)}
+/* microscope focus, cell counting, gel loading */
+.gm-focus .gm-stage,.gm-count .gm-stage,.gm-gel .gm-stage{width:100%;max-width:480px}
+.gm-focus .gm-cv{aspect-ratio:160/124;cursor:default}
+.gm-count .gm-cv{aspect-ratio:160/140;touch-action:none}
+.gm-gel .gm-cv{aspect-ratio:160/124}
+.gm-gel .gm-hold{touch-action:none}
+.fc-keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;margin:18px 6px 0 0}
+.fc-b{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:8px 6px 6px;color:var(--ink);text-align:center;border:0;cursor:pointer;background:var(--gel-aqua);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -5px 0 rgba(0,0,0,.14),var(--b3),var(--d3);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.fc-b b{display:block;font:700 24px/28px var(--px)}
+.fc-b small{display:block;font:700 12px/14px var(--px)}
+@media (hover:hover){.fc-b:hover{background:var(--gel-sun)}}
+.fc-b.down{transform:translate(4px,5px);background:var(--gel-pink);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.14),var(--b3)}
+.fc-b:disabled{cursor:default;filter:saturate(.4);opacity:.75;background:var(--gel-aqua)}
+.fc-tri{flex:none;width:0;height:0;border:10px solid transparent}
+.fc-l{border-left-width:0;border-right:13px solid currentColor}
+.fc-r{border-right-width:0;border-left:13px solid currentColor}
+.gm-focus .gm-hold{margin-top:24px}
 /* centrifuge balance */
 .gm-spin .gm-stage{width:320px;max-width:100%}
 .gm-spin .gm-cv{aspect-ratio:160/214;touch-action:none}
@@ -1048,6 +1065,9 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
               <li><button type="button" class="gm-card" data-open="tips"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABVUlEQVR4XmNgGGDAiGx/dHLrf1Lcs3RuNYp+cgALuqYlxdeJMiemV5ModYQAEyEFtAYYIUAtnxELwHFIatxTC4DSEDwEJvcVU8tcokBuUS9Y3YCnAZwOuD1PCqdPqCmH4QCQ4YJPUxjM3L3ANLJltJDDHQXq03DHJRXlcDvgZhZuB1BbDpQN3338gYJP9gthiMHUUEMOlvVxhoBq0jOcIUBNOarnggifBSTlHqrlApDFMMuR2SCAL/dQPRc8ebaDpNxD9VwgI+VBeu6hZi5ws51BVO6hWS5YsSWBpNyDMwpITc0wgK+ewGYmvD0Aq46xKYL5CmQ4qI6AgVM7t8HLBHxy2MwUVXsLbg/gDAFSUzMc4KknsJmJ0wFkpWYQwFNP4DQTWy4gNjWTUocgm0kwF5CammEAXz2BzUx4m/D2/RdEteWoDQa8TQgPgUmTl1Lbc6NgaAAAdPTa+fkDnGAAAAAASUVORK5CYII=" alt="" width="64" height="64"><span class="gm-card-t"><b lang="ko">{{ d.game.tips.name_ko | default: "팁 꽂기" | escape }}</b><span>{{ d.game.tips.name_en | default: "Tip racking" | escape }}</span></span><small><span lang="ko">{{ d.game.tips.line_ko | default: "시간 안에 팁 빨리 꽂기" | escape }}</span> {{ d.game.tips.line_en | default: "Rack tips against the clock" | escape }}</small><em>BEST <i class="gm-card-best">000</i><i class="gm-card-top" lang="ko"></i></em></button></li>
               <li><button type="button" class="gm-card" data-open="qpcr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAvElEQVR4XmNgGAUjHTAiB0B0cut/egbI0rnVjCwwC0GWT+4rppv9uUW9YLuYQAS9LUcGYAcMJMDpgAPHb+B0FzXlMBwAMpyDk53Bw0kfTCNbRgs5eCJEBpxNxxBcG26i5WbeQyiVJzJeBzwNgAEoF7z7+AMFr9txAUMMpoYacrAyB2cIOFhq4AxEasoNeBSMZkOqZkNywICngdFsOOBRMJoNSc6G+MBobQiqLYmtKQdNbQhPA7Bm8igYcQAAWM/J+UW140IAAAAASUVORK5CYII=" alt="" width="64" height="64"><span class="gm-card-t"><b lang="ko">{{ d.game.qpcr.name_ko | default: "qPCR 플레이트" | escape }}</b><span>{{ d.game.qpcr.name_en | default: "qPCR plate" | escape }}</span></span><small><span lang="ko">{{ d.game.qpcr.line_ko | default: "구역마다 맞는 시약 넣기" | escape }}</span> {{ d.game.qpcr.line_en | default: "The right reagent in the right zone" | escape }}</small><em>BEST <i class="gm-card-best">000</i><i class="gm-card-top" lang="ko"></i></em></button></li>
               <li><button type="button" class="gm-card" data-open="pipette"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABDUlEQVR4XmNgGGDAiMv+6OTW/9R029K51VjtYsFnyeS+Yqq4IbeoF6c5TFSxgQKANwRg4PQ2drxWmHr9xCuPDxDlAGIswBfMIABKU9jSAVEOIBbgSzO4HDi40wChYKUGwBkF6PFV373qf3l+KNzOzomrGRpLwxj/+6+DlxfvyXDRgEfB4HYAKOtQu0hGB3izIa7yGxkwbgwCl/Egh05m8CI5FQzuKKAHwBsCQyINUAqoVhcseaPJwBC3DeyeGJHrRLuLJAdwnnmOYTBySQgDxOQeGMDrAFgZADdw232EA/ghTFg2xOYQYgDF5QAMwBxCKhgtB0bLgdE0MBoCJBXFDfxPSS1nqA9ArWNqmgoANV5UURYWwWMAAAAASUVORK5CYII=" alt="" width="64" height="64"><span class="gm-card-t"><b lang="ko">{{ d.game.pipette.name_ko | default: "파이펫 타이밍" | escape }}</b><span>{{ d.game.pipette.name_en | default: "Pipette timing" | escape }}</span></span><small><span lang="ko">{{ d.game.pipette.line_ko | default: "목표 눈금에서 딱 떼기" | escape }}</span> {{ d.game.pipette.line_en | default: "Let go right at the target line" | escape }}</small><em>BEST <i class="gm-card-best">000</i><i class="gm-card-top" lang="ko"></i></em></button></li>
+              <li><button type="button" class="gm-card" data-open="focus"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABaElEQVR4XmNgGGDAiG5/dHLr/ziXKqzOWrSnjWHp3GoMPZQAFmyaQRYNKACFwruPP1AwSIwWjmKihaGkgAF3ANY0gAuQGg3EJFicDsgt6sVwx+S+YqJDF5t+bACrA9BdDvI5KZaTAkiKAlIBcpThig6aJkJQqOXlRuN1N9EhcPv+C1IDgChAtAMmTV5KlIE0BcSUkOhqTl54gLcUpWkaIAYMuAOITgMwIPg0Bc1jmsR4FCegeQgQSrwkh8B76TlovsEsskEAVhQveaPJECNyHZw4sRVGJDuAmDIepAZkMUO5BQND5wkIGwSwOIIkB8B8ACtiCdZ2nScIpg+iHGD/4AZKa+gJ1Fj72mC4+EEFDbLaijg1kVr34wKwNAACJKcBcqtgUBqA6Y2BtitwRRfeKCAmwRECoNqQUFakKhhydQFGFFAr8aEDXFkXaxogN/FhA6qKEnDzsKUprA6gVesHG8DqALqm2oEGAKUuu7zRdQa1AAAAAElFTkSuQmCC" alt="" width="64" height="64"><span class="gm-card-t"><b lang="ko">{{ d.game.focus.name_ko | default: "현미경 초점 맞추기" | escape }}</b><span>{{ d.game.focus.name_en | default: "Microscope focus" | escape }}</span></span><small><span lang="ko">{{ d.game.focus.line_ko | default: "가장 또렷한 초점을 빨리 찾기" | escape }}</span> {{ d.game.focus.line_en | default: "Find the sharpest focus, fast" | escape }}</small><em>BEST <i class="gm-card-best">000</i><i class="gm-card-top" lang="ko"></i></em></button></li>
+              <li><button type="button" class="gm-card" data-open="count"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB1klEQVR4XmNgGGDACLI/Orn1/0C4Y+ncakYWmMUzp1YR5YbzV54zGOpIYlWLTw4dpGe3gYWYiLKVhmDAHQCPAmQACx5qA2zRPDhDAF/CxJXQHHfPYeiT9MaaQPGFKEkhALIEHYDEuNkZGNb6xDDIGwtiVYMPEOUAQpY8ZvhBdnIhygEgQIklFIcAPrDfNYVB6CcHQ/CWJQwPz74H80kB8GwISlzoACYGSlwgw4uebwWzQRhdPUgMBLCZAwPY5OAOQC5ebwWIMahteIWRovfrpBBdFIPSDXpoYCvCUdIAcmJrn1NEVIo29piLEnDIZrxj/0HQDIxESGxiA1m8ch8Dg4WbD0N230sUhxBrBsWV0aELL0lJb1gBSgggp+jKlD6SUzQIIJsByh2EcgXWygiUAAmBszuSwUpAUQFmFyWjpHJCFsMAUdkQBGBZED2rzenxQrGYKtkQBkDZBpSqT/mkMKxliAELgwocXL4DWQ5yKC55gtkQFyAmVYMcamMsCa6UiMl+MEB0XUAMIMah6ICgA9BTNazIpRYg6AAYIJSqQfKg+gKURojJfhi5ABsgp22oxsDAkL4B0uQmBhAdArQCWAsifJ0UanVMaJILyAGDJwrISXDDAgAAgCzQoWeHqUcAAAAASUVORK5CYII=" alt="" width="64" height="64"><span class="gm-card-t"><b lang="ko">{{ d.game.count.name_ko | default: "세포 계수" | escape }}</b><span>{{ d.game.count.name_en | default: "Cell counting" | escape }}</span></span><small><span lang="ko">{{ d.game.count.line_ko | default: "살아 있는 세포만 골라 세기" | escape }}</span> {{ d.game.count.line_en | default: "Count the live cells, and only those" | escape }}</small><em>BEST <i class="gm-card-best">000</i><i class="gm-card-top" lang="ko"></i></em></button></li>
+              <li><button type="button" class="gm-card" data-open="gel"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABEUlEQVR4XmNkoBM42S/0H9kq88J3jCA+E53sxwnArqAX+H8tBh4KjFpLBi4EYJaDANgV0cmtKPFDC7Ck+DrY2JheTbjxS+dWM7LAeOcPnKaFvQhQzANmw+wxdDAF8+EOAAEBQQWaOSJ6SgbD0pwWsB0f3j+A2zPguQAlBEDg7r0zKKGgrGRCkVhoTT/cvAm3FjMwMBSimD/4QgDkY3RAidjqFlQfo4MBD4EBdwBGIjzaIIUSStYNzzCCjZoAwwG0thAdYDiAEnB0vwNq6DkeIGgcVaOAGAsJhgC2KCDHZ8QCoqKAHJ8RC6gaBeSAoZsLqJUuyI4CaqWLAY+C0bpgNAoGVxpAbi7TC8DTAKyjMOIAAJkOVthWcGfhAAAAAElFTkSuQmCC" alt="" width="64" height="64"><span class="gm-card-t"><b lang="ko">{{ d.game.gel.name_ko | default: "젤 로딩" | escape }}</b><span>{{ d.game.gel.name_en | default: "Gel loading" | escape }}</span></span><small><span lang="ko">{{ d.game.gel.line_ko | default: "떨리는 팁으로 well에 샘플 넣기" | escape }}</span> {{ d.game.gel.line_en | default: "Load the wells with a shaky tip" | escape }}</small><em>BEST <i class="gm-card-best">000</i><i class="gm-card-top" lang="ko"></i></em></button></li>
             </ul>
           </div>
           <div class="gm-play" data-game="pipette" data-name="{{ d.game.pipette.name_ko | default: "파이펫 타이밍" | escape }}" hidden>
@@ -1195,6 +1215,107 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
                   <p class="gm-msg" role="status" aria-live="polite"></p>
                   <ol class="gm-log" aria-label="Rounds played"></ol>
                   <p class="gm-led"><span>SCORE <b class="gm-score">000</b></span><span>BEST <b class="gm-best">000</b></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gm-play" data-game="focus" data-name="{{ d.game.focus.name_ko | default: "현미경 초점 맞추기" | escape }}" hidden>
+            <p class="gm-nav"><button type="button" class="btn gm-back"><span><i class="gm-tri" aria-hidden="true"></i><span lang="ko">게임 목록</span> GAMES</span></button></p>
+            <div class="bi memo gm-about">
+              {%- if d.game.focus.about %}
+              {%- for a in d.game.focus.about %}<p>{{ a.en | escape }}</p>{% endfor %}
+              {%- for a in d.game.focus.about %}<p lang="ko">{{ a.ko | escape }}</p>{% endfor %}
+              {%- else %}
+              <p>On a microscope you get close with the coarse focus knob and finish with the fine one. Here a tap on a button is the fine knob (one step), and holding it down is the coarse knob (faster and faster).</p>
+              <p>The stage starts at the bottom. Hold UP until the cells appear, tap to find the sharpest point, then press SNAP. Three rounds, at 4x, 10x and 40x: the higher the power, the narrower the band that is in focus. Accuracy counts most, speed second.</p>
+              <p lang="ko">현미경은 조동 나사로 대강 맞추고 미동 나사로 또렷하게 다듬습니다. 여기서는 버튼을 톡 누르면 미동(한 칸), 꾹 누르고 있으면 조동(점점 빠르게)입니다.</p>
+              <p lang="ko">스테이지는 맨 아래에서 시작합니다. 올리기를 꾹 눌러 세포가 보이기 시작하면, 톡톡 눌러 가장 또렷한 곳을 찾고 찰칵을 누르세요. 4배, 10배, 40배 순서로 세 판이고, 배율이 높을수록 초점이 맞는 구간이 좁아집니다. 정확할수록, 그리고 빠를수록 점수가 높습니다.</p>
+              {%- endif %}
+            </div>
+            <div class="gm-box">
+              <div class="gm gm-wide gm-focus">
+                <div class="gm-stage frame">
+                  <div class="room-bar"><i class="ico i-heart" aria-hidden="true"></i><span class="gm-en">MICROSCOPE</span> <span lang="ko">현미경 초점</span></div>
+                  <canvas class="gm-cv" width="160" height="124" role="img" aria-label="Pixel art of the round field of view of a microscope. Beside it are the lens in use and the two focus knobs."></canvas>
+                </div>
+                <div class="gm-side">
+                  <dl class="gm-stat">
+                    <div class="fc-lens"><dt>Lens <span lang="ko">렌즈</span></dt><dd><b>4×</b></dd></div>
+                    <div class="gm-time"><dt>Time <span lang="ko">시간</span></dt><dd><b>0.0 s</b></dd></div>
+                  </dl>
+                  <div class="fc-keys"><button type="button" class="fc-b" data-dir="-1" disabled><i class="fc-tri fc-l" aria-hidden="true"></i><span><b lang="ko">내리기</b><small>DOWN</small></span></button><button type="button" class="fc-b" data-dir="1" disabled><span><b lang="ko">올리기</b><small>UP</small></span><i class="fc-tri fc-r" aria-hidden="true"></i></button></div>
+                  <button class="gm-hold" type="button"><span lang="ko">시작</span> START</button>
+                  <p class="gm-msg" role="status" aria-live="polite"></p>
+                  <ol class="gm-log" aria-label="Rounds played"></ol>
+                  <p class="gm-led"><span>SCORE <b class="gm-score">000</b></span><span>BEST <b class="gm-best">000</b></span></p>
+                  <p class="gm-keys"><span lang="ko">키보드에서는 ← → 로 초점을 맞추고, 스페이스 바로 찍습니다.</span> On a keyboard: ← → to focus, space bar to snap.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gm-play" data-game="count" data-name="{{ d.game.count.name_ko | default: "세포 계수" | escape }}" hidden>
+            <p class="gm-nav"><button type="button" class="btn gm-back"><span><i class="gm-tri" aria-hidden="true"></i><span lang="ko">게임 목록</span> GAMES</span></button></p>
+            <div class="bi memo gm-about">
+              {%- if d.game.count.about %}
+              {%- for a in d.game.count.about %}<p>{{ a.en | escape }}</p>{% endfor %}
+              {%- for a in d.game.count.about %}<p lang="ko">{{ a.ko | escape }}</p>{% endfor %}
+              {%- else %}
+              <p>A hemocytometer is a glass slide with a grid etched into it. Count the cells in a marked square and you can work out how many there are in the whole sample. Mixed with trypan blue, only the dead cells turn blue, so the live ones can be counted on their own.</p>
+              <p>Tap the live cells inside the heavy border to count them. Leave the blue ones out. Of the cells lying on the border, only those on two of its sides count. Here that means the top and left lines: count the cells on those, but not the ones on the bottom and right lines. Three rounds; the more exact you are and the sooner you finish, the higher the score.</p>
+              <p lang="ko">혈구계산판은 격자가 새겨진 유리판입니다. 정해진 칸 안의 세포를 세면 샘플 전체의 세포 수를 계산할 수 있습니다. 트리판 블루를 섞으면 죽은 세포만 파랗게 물들어서, 살아 있는 세포만 골라 셀 수 있습니다.</p>
+              <p lang="ko">굵은 테두리 안의 살아 있는 세포를 눌러서 세어 주세요. 파란 세포는 세지 않습니다. 테두리 선에 걸친 세포는 네 변 중 두 변의 것만 셉니다. 여기서는 위쪽 선과 왼쪽 선에 걸친 세포를 세고, 아래쪽 선과 오른쪽 선에 걸친 세포는 세지 않습니다. 모두 세 판이고, 정확할수록 그리고 빨리 끝낼수록 점수가 높습니다.</p>
+              {%- endif %}
+            </div>
+            <div class="gm-box">
+              <div class="gm gm-wide gm-count">
+                <div class="gm-stage frame">
+                  <div class="room-bar"><i class="ico i-heart" aria-hidden="true"></i><span class="gm-en">CELL COUNT</span> <span lang="ko">세포 계수</span></div>
+                  <canvas class="gm-cv" width="160" height="140" role="img" aria-label="Pixel art of one large square of a counting chamber, divided into sixteen small squares, with cells scattered over it. Live cells are pale green; dead cells are stained blue."></canvas>
+                </div>
+                <div class="gm-side">
+                  <div class="tp-bar" aria-hidden="true"><i></i></div>
+                  <dl class="gm-stat">
+                    <div class="gm-round"><dt>Round <span lang="ko">판</span></dt><dd><b>1/3</b></dd></div>
+                    <div class="gm-time"><dt>Time <span lang="ko">남은 시간</span></dt><dd><b>0.0</b></dd></div>
+                    <div class="ct-n"><dt>Count <span lang="ko">센 수</span></dt><dd><b>0</b></dd></div>
+                  </dl>
+                  <button class="gm-hold" type="button"><span lang="ko">시작</span> START</button>
+                  <p class="gm-msg" role="status" aria-live="polite"></p>
+                  <ol class="gm-log" aria-label="Rounds played"></ol>
+                  <p class="gm-led"><span>SCORE <b class="gm-score">000</b></span><span>BEST <b class="gm-best">000</b></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gm-play" data-game="gel" data-name="{{ d.game.gel.name_ko | default: "젤 로딩" | escape }}" hidden>
+            <p class="gm-nav"><button type="button" class="btn gm-back"><span><i class="gm-tri" aria-hidden="true"></i><span lang="ko">게임 목록</span> GAMES</span></button></p>
+            <div class="bi memo gm-about">
+              {%- if d.game.gel.about %}
+              {%- for a in d.game.gel.about %}<p>{{ a.en | escape }}</p>{% endfor %}
+              {%- for a in d.game.gel.about %}<p lang="ko">{{ a.ko | escape }}</p>{% endfor %}
+              {%- else %}
+              <p>To run a gel, each DNA sample goes into a well, a small pit in the agarose gel. The sample is mixed with loading dye first: the dye gives it a colour you can see, and makes it denser than the buffer, so it sinks to the bottom of the well.</p>
+              <p>The tip sways from side to side. Hold the button when it is over the target well: the tip goes down, and the sample comes out the moment you let go. Let go while the end of the tip is inside the well. Too early and the sample drifts away in the buffer; too late and the tip goes through the bottom of the well. Miss the well and the sample spreads over the gel. Six lanes, each shakier and faster than the last.</p>
+              <p lang="ko">전기영동을 하려면 아가로스 젤의 작은 홈(well)에 DNA 샘플을 넣어야 합니다. 샘플에는 먼저 로딩 다이를 섞습니다. 로딩 다이는 색이 있어서 샘플이 눈에 보이게 하고, 샘플을 버퍼보다 무겁게 만들어 well 바닥으로 가라앉게 합니다.</p>
+              <p lang="ko">팁이 좌우로 흔들립니다. 목표 well 위에 왔을 때 버튼을 꾹 누르면 팁이 내려가고, 손을 떼는 순간 샘플이 나옵니다. 팁 끝이 well 안에 들어왔을 때 떼세요. 너무 일찍 떼면 샘플이 버퍼 속으로 퍼지고, 너무 늦으면 well 바닥이 뚫립니다. well을 빗나가면 샘플이 젤 위로 퍼집니다. 모두 여섯 레인이고, 갈수록 손이 더 떨리고 빨라집니다.</p>
+              {%- endif %}
+            </div>
+            <div class="gm-box">
+              <div class="gm gm-wide gm-gel">
+                <div class="gm-stage frame">
+                  <div class="room-bar"><i class="ico i-heart" aria-hidden="true"></i><span class="gm-en">GEL LOADING</span> <span lang="ko">젤 로딩</span></div>
+                  <canvas class="gm-cv" width="160" height="124" role="img" aria-label="Pixel art of an agarose gel in its tank, seen from the front: a row of wells along the top of the gel, and a pipette tip hovering above them."></canvas>
+                </div>
+                <div class="gm-side">
+                  <dl class="gm-stat">
+                    <div class="gm-round"><dt>Lane <span lang="ko">레인</span></dt><dd><b>1/6</b></dd></div>
+                    <div class="gm-speed"><dt>Shake <span lang="ko">손 떨림</span></dt><dd><i></i><i></i><i></i><i></i><i></i><i></i></dd></div>
+                  </dl>
+                  <button class="gm-hold" type="button"><span lang="ko">꾹 누르기</span> HOLD</button>
+                  <p class="gm-msg" role="status" aria-live="polite"></p>
+                  <ol class="gm-log" aria-label="Lanes loaded"></ol>
+                  <p class="gm-led"><span>SCORE <b class="gm-score">000</b></span><span>BEST <b class="gm-best">000</b></span></p>
+                  <p class="gm-keys"><span lang="ko">키보드에서는 스페이스 바를 누르고 있으면 됩니다.</span> On a keyboard, hold the space bar.</p>
                 </div>
               </div>
             </div>
@@ -1540,9 +1661,9 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
   // ---- keeping the balance ----
   function split(c){ free(c); c.path=[]; c.st='div'; c.t=20 }
   function control(){
-    var hs=healthy(), n=hs.length, s=0, dividing=0, o=null, guard=null, i, c;
+    var hs=healthy(), n=hs.length, s=0, dividing=0, going=0, o=null, guard=null, i, c;
     for(i=0;i<cells.length;i++){ c=cells[i];
-      if(c.k==='n'){ if(c.st==='div') dividing++ }
+      if(c.k==='n'){ if(c.st==='div') dividing++; else if(c.st==='leave') going++ }
       else if(c.k==='t') s++;
       else if(c.k==='s'&&c.st!=='out'){ s++; if(c.st==='done'&&!c.claim&&!c.self&&(!o||c.wait>o.wait)) o=c } }
     if(o){ for(i=0;i<cells.length;i++){ c=cells[i]; if(c.k==='i'&&c.st==='patrol'&&(!guard||Math.abs(c.x-o.x)<Math.abs(guard.x-o.x))) guard=c }      // an immune cell on patrol fetches the one that has waited longest
@@ -1553,7 +1674,7 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
     else if(rest&&n>=REST){ rest=false; dmgT=R(40,65)*12|0 }
     var ready=hs.filter(function(c){return c.age>40&&c.y>=101.5&&lively(c)&&!aimed(c)});
     if(--divT<=0){ divT=12; if(n+s<WANT.n&&!dividing&&ready.length){ split(ready[Math.random()*ready.length|0]); divT=R(30,46)|0 } }      // room for one more: a healthy cell divides
-    if(--spT<=0){ if(!rest&&!s&&!strikes.length&&n===WANT.n&&!dividing&&ready.length){ split(ready[Math.random()*ready.length|0]); spT=R(22,45)*12|0 } else spT=36 }   // now and then one divides for no reason at all
+    if(--spT<=0){ if(!rest&&!s&&!strikes.length&&!going&&n===WANT.n&&!dividing&&ready.length){ split(ready[Math.random()*ready.length|0]); spT=R(22,45)*12|0 } else spT=36 }   // now and then one divides for no reason at all (not while the last spare one is still on its way out)
     if(n>WANT.n&&!dividing){ if(--outT<=0){ var go=hs.filter(function(c){return lively(c)&&!aimed(c)});                                    // one too many: after a while one of them leaves by the door
         if(go.length){ c=go[Math.random()*go.length|0]; free(c); route(c,DOOR.x,DOOR.y); c.st='leave' } outT=R(50,100)|0 } }
     else outT=R(50,100)|0;
@@ -1708,13 +1829,13 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
 })();
 // The Game tab: a list of games to pick from, one play area for each, and a top-ten board for each
 // (a name of one to four letters, the score and the date). The boards are shared by all visitors when the site has a store (backend);
-// otherwise each browser keeps its own.
+// otherwise each browser keeps its own. A store set up before a game was added does not know that game: its board is then kept in the browser too.
 (function(){
   window.hompyGames={add:function(){},ready:function(){}};          // the game files below call these even on a page without the Game tab (game.show: false)
   var d=document, panel=d.getElementById('game'); if(!panel) return;
   var hub=panel.querySelector('.gm-hub'), rank=panel.querySelector('.gm-rank'); if(!hub||!rank) return;
   var elTop=rank.querySelector('.gm-top'), elScope=rank.querySelector('.gm-scope'), elOf=rank.querySelector('.gm-of');
-  var api=window.hompyApi||null, G={}, cur=null, tops={}, mine={}, lastLoad=0, loading=false, HERE='이 브라우저 기록';
+  var api=window.hompyApi||null, G={}, cur=null, tops={}, mine={}, shared={}, lastLoad=0, loading=false, HERE='이 브라우저 기록';
   function ls(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }
   function put(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
   function pad(n){ return n>999?String(n):('00'+n).slice(-3) }
@@ -1723,9 +1844,10 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
   function ymd(t){ var k=new Date(t+9*36e5); return k.getUTCFullYear()+'.'+('0'+(k.getUTCMonth()+1)).slice(-2)+'.'+('0'+k.getUTCDate()).slice(-2) }   // the date in Korea
   function kept(id){ try{ return tidy(JSON.parse(ls('hompy.'+id+'.top')||'[]'),G[id].max) }catch(e){ return [] } }
   function local(){ for(var id in G) tops[id]=kept(id) }
-  function setAll(j){ for(var id in G) tops[id]=tidy(j&&j[id],G[id].max) }
+  function setAll(j){ for(var id in G){ shared[id]=!!j&&Object.prototype.hasOwnProperty.call(j,id); tops[id]=shared[id]?tidy(j[id],G[id].max):kept(id) } }   // a game the store does not list keeps its board in this browser
+  function far(id){ return !!api&&shared[id]!==false }                                                         // is this game's board kept in the store?
   function board(){ if(!cur) return; var top=tops[cur]||[];
-    elScope.textContent=api?(loading?'…':''):HERE; elOf.textContent=G[cur].name; elTop.textContent='';
+    elScope.textContent=far(cur)?(loading?'…':''):HERE; elOf.textContent=G[cur].name; elTop.textContent='';
     for(var i=0;i<10;i++){ var e=top[i], li=d.createElement('li'), b=d.createElement('b'), nm=d.createElement('span'), sc=d.createElement('em'), dt=d.createElement('time');
       b.textContent=i+1; nm.textContent=e?e.n:'····'; sc.textContent=e?e.s:''; dt.textContent=e?ymd(e.t):''; li.className=!e?'none':e.n+'/'+e.s+'/'+e.t===mine[cur]?'me':'';
       li.appendChild(b); li.appendChild(nm); li.appendChild(sc); li.appendChild(dt); elTop.appendChild(li) } }
@@ -1738,13 +1860,14 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
     api('top').then(function(j){ loading=false; setAll(j.top); board(); cards() }).catch(function(){ loading=false; api=null; local(); board(); cards() }) }   // store out of reach: fall back to this browser's own lists
   function busy(){ for(var id in G) if(!G[id].form.hidden) return true; return false }
   function seen(){ if(panel.hidden){ if(cur&&G[cur].on.hide) G[cur].on.hide(); return }                        // leaving the tab stops a game that is running
+    if(cur&&G[cur].on.show) G[cur].on.show();                                                                  // coming back to the tab: the game that is open draws itself again (and moves again, if it moves by itself)
     if(!lastLoad||(api&&!busy()&&Date.now()-lastLoad>60000)) load() }                                          // the shared boards are fetched when the tab is first opened, and again on a later look
 
   // ---- small drawing helpers shared by the games (pixel art on a small canvas) ----
   var FONT={'0':['###','#.#','#.#','#.#','###'],'1':['.#.','##.','.#.','.#.','###'],'2':['###','..#','###','#..','###'],'3':['###','..#','###','..#','###'],'4':['#.#','#.#','###','..#','..#'],'5':['###','#..','###','..#','###'],'6':['###','#..','###','#.#','###'],'7':['###','..#','..#','..#','..#'],'8':['###','#.#','###','#.#','###'],'9':['###','#.#','###','..#','###'],
     '.':['.','.','.','.','#'],'-':['...','...','###','...','...'],'+':['...','.#.','###','.#.','...'],'?':['##.','..#','.#.','...','.#.'],'m':['.....','.....','####.','#.#.#','#.#.#'],
     'A':['.#.','#.#','###','#.#','#.#'],'B':['##.','#.#','##.','#.#','##.'],'C':['.##','#..','#..','#..','.##'],'D':['##.','#.#','#.#','#.#','##.'],'E':['###','#..','##.','#..','###'],'F':['###','#..','##.','#..','#..'],'G':['.##','#..','#.#','#.#','.##'],'H':['#.#','#.#','###','#.#','#.#'],'I':['###','.#.','.#.','.#.','###'],
-    'L':['#..','#..','#..','#..','###'],'M':['#...#','##.##','#.#.#','#...#','#...#'],'N':['#..#','##.#','#.##','#..#','#..#'],'P':['##.','#.#','##.','#..','#..'],'S':['.##','#..','.#.','..#','##.'],' ':['..','..','..','..','..']};
+    'K':['#.#','#.#','##.','#.#','#.#'],'L':['#..','#..','#..','#..','###'],'M':['#...#','##.##','#.#.#','#...#','#...#'],'N':['#..#','##.#','#.##','#..#','#..#'],'O':['###','#.#','#.#','#.#','###'],'P':['##.','#.#','##.','#..','#..'],'R':['##.','#.#','##.','#.#','#.#'],'S':['.##','#..','.#.','..#','##.'],'T':['###','.#.','.#.','.#.','.#.'],'U':['#.#','#.#','#.#','#.#','###'],'V':['#.#','#.#','#.#','#.#','.#.'],'X':['#.#','#.#','.#.','#.#','#.#'],' ':['..','..','..','..','..']};
   var U={ FONT:FONT,
     P:function(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(x,y,w,h) },
     disc:function(g,cx,cy,r,c){ g.fillStyle=c; for(var dy=-r;dy<=r;dy++){ var w=Math.floor(Math.sqrt(r*r-dy*dy)+.5); g.fillRect(cx-w,cy+dy,2*w+1,1) } },
@@ -1794,9 +1917,12 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
       function done(){ var top=tops[id], me=null; top.forEach(function(q){ if(q.n===n&&q.s===s&&(!me||q.t>me.t)) me=q }); mine[id]=me?me.n+'/'+me.s+'/'+me.t:'';
         if(d.activeElement===inp||d.activeElement===bt) main(); form.hidden=true; board(); cards();
         ctx.say(me?'기록했어요! '+(top.indexOf(me)+1)+'위입니다.':'기록은 남겼지만, 그사이 순위가 바뀌어 10위 밖이에요.',me?'Saved! You are number '+(top.indexOf(me)+1)+'.':'Saved, but the list has moved on: outside the top ten now.') }
-      if(api){ bt.disabled=true;
-        api('score',{g:id,n:n,s:s,k:g.key}).then(function(j){ bt.disabled=false; setAll(j.top); done() }).catch(function(){ bt.disabled=false; ctx.say('저장하지 못했어요. 잠시 뒤에 다시 눌러 주세요.','Could not save. Please try again in a moment.') }) }
-      else { var a=kept(id); a.push({n:n,s:s,t:Date.now()}); a=order(a); put('hompy.'+id+'.top',JSON.stringify(a)); tops[id]=a; done() }
+      function here(){ var a=kept(id); a.push({n:n,s:s,t:Date.now()}); a=order(a); put('hompy.'+id+'.top',JSON.stringify(a)); tops[id]=a; done() }
+      if(far(id)){ bt.disabled=true;
+        api('score',{g:id,n:n,s:s,k:g.key}).then(function(j){ bt.disabled=false; setAll(j.top); done() }).catch(function(er){ bt.disabled=false;
+          if(er&&er.code==='unknown game'){ shared[id]=false; here(); board() }                                   // the store has not heard of this game yet
+          else ctx.say('저장하지 못했어요. 잠시 뒤에 다시 눌러 주세요.','Could not save. Please try again in a moment.') }) }
+      else here()
     });
     inp.addEventListener('input',function(){ inp.classList.remove('bad') });
     ctx.hud(0); g.on=make(root,ctx)||{};
@@ -1811,17 +1937,17 @@ footer{padding:0 18px 22px;text-align:center;color:var(--ink2);line-height:22px}
     if(b.className.indexOf('gm-back')>=0){ close(); var c=hub.querySelector('[data-open]'); if(c) c.focus({preventScroll:true}) } else open(b.getAttribute('data-open')) });
   window.hompyGames={add:add};
   window.hompyTest=window.hompyTest||{};
-  window.hompyTest.games={open:open, close:close, cur:function(){return cur}, tops:function(){return tops}, shared:function(){return !!api}, form:function(id){return !G[id].form.hidden}, list:function(){return Object.keys(G)}};
+  window.hompyTest.games={open:open, close:close, cur:function(){return cur}, tops:function(){return tops}, shared:function(){return !!api}, far:function(id){return far(id)}, form:function(id){return !G[id].form.hidden}, list:function(){return Object.keys(G)}};
   window.hompyGames.ready=function(){ local(); cards(); seen(); if(window.MutationObserver) new MutationObserver(seen).observe(panel,{attributes:true,attributeFilter:['hidden']}); else if(!lastLoad) load() };
 })();
-// Pipette timing: hold to draw medium up a 10 mL pipette, let go at the target line. Five rounds, faster each time.
+// Pipette timing: hold to draw medium up a 10 mL pipette, let go at the target line. Five rounds, each faster than the last and with its target nearer the filter.
 // The picture is drawn pixel by pixel on a small canvas (110 x 160); the words and the button are ordinary page elements.
 hompyGames.add('pipette',{max:500},function(root,ctx){
   var d=document;
   var cv=root.querySelector('.gm-cv'), g=cv&&cv.getContext&&cv.getContext('2d'); if(!g) return;
   function $(s){return root.querySelector(s)}
   var elRound=$('.gm-round b'), elTarget=$('.gm-target b'), elPips=root.querySelectorAll('.gm-speed i'), elMsg=$('.gm-msg'), elScore=$('.gm-score'), elBest=$('.gm-best'), btn=$('.gm-hold'), elLog=$('.gm-log'), stage=$('.gm-stage'), panel=d.getElementById('game');
-  var ROUNDS=[[2.5,1,3,8],[3.2,.5,2.5,9],[4,.5,3,9.5],[5,.1,3,9.6],[6.5,.1,4,9.7]];   // [mL per second at full speed, step of the target, lowest target, highest target]
+  var ROUNDS=[[2.5,1,3,7],[3.2,.5,5,8.5],[4,.5,7,9.5],[5,.1,8.6,9.8],[6.5,.1,9.2,9.9]];   // [mL per second at full speed, step of the target, lowest target, highest target]: the faster the round, the nearer its target is to the cotton plug
   var PPM=8, Y0=110, VMAX=10.75, TAU=.22;                      // 8 pixels per mL; 0 mL line at y=110; the cotton plug starts at 10.75 mL
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var st='ready', pressSt='', by='', rnd=0, v=0, target=0, shown=0, score=0, best=0, t0=0, tEnd=0, fxT=0, raf=0, held=false, over=false, perfect=false;
@@ -1840,7 +1966,7 @@ hompyGames.add('pipette',{max:500},function(root,ctx){
   // volume after holding for ms: the motor spins up over the first quarter second, then runs at the round's speed
   function vol(ms){ var t=Math.max(0,ms)/1000, S=ROUNDS[rnd][0]; return S*(t-TAU*(1-Math.exp(-t/TAU))) }
 
-  function ready(){ st='ready'; v=0; over=perfect=false; target=pick(); hud(); label(false); say('꾹 눌렀다가 목표에서 떼세요.','Hold, then let go at the target.'); draw() }
+  function ready(){ st='ready'; v=0; over=perfect=false; target=pick(); hud(); label(false); if(rnd<3) say('꾹 눌렀다가 목표에서 떼세요.','Hold, then let go at the target.'); else if(rnd===3) say('목표가 필터에 가까워졌어요.','The filter is getting close.'); else say('필터 바로 아래입니다. 조심!','Just under the filter. Careful.'); draw() }
   function reset(){ rnd=0; score=0; target=0; elLog.textContent=''; ctx.clear(); ready() }
   function press(src){ if(held) return; held=true; by=src; pressSt=st; btn.classList.add('down');
     if(st==='ready'){ st='up'; t0=performance.now(); say('올라가는 중…','Drawing up…'); loop() } }
@@ -1909,9 +2035,9 @@ hompyGames.add('pipette',{max:500},function(root,ctx){
     P(42,yT,1,1,'#ff4fae'); P(49,yT,1,1,'#ff4fae');
     P(85,95,24,1,'#cfc3f5'); P(84,70,24,25,'#fff3b0'); P(92,68,8,3,'#ff9ad5');                                            // sticky note with the target
     s=f1(target); text(s,84+((24-width(s,2))>>1),74,'#2a2350',2); text('mL',91,87,'#5c5690',1);
-    P(83,99,26,17,'#2a2350'); P(84,100,24,15,'#17123c');                                                                   // read-out
-    if(st==='ready'||st==='up') { P(89,107,5,1,'#3a3470'); P(98,107,5,1,'#3a3470') }
-    else { s=over?'--.-':f1(shown); text(s,84+((24-width(s,2))>>1),103,over?'#ff7cc5':perfect?'#ffd65c':'#8ff0ea',2) }
+    P(81,99,28,17,'#2a2350'); P(82,100,26,15,'#17123c');                                                                   // read-out (wide enough for 10.5)
+    if(st==='ready'||st==='up') { P(88,107,5,1,'#3a3470'); P(97,107,5,1,'#3a3470') }
+    else { s=over?'--.-':f1(shown); text(s,82+((26-width(s,2))>>1),103,over?'#ff7cc5':perfect?'#ffd65c':'#8ff0ea',2) }
     if(perfect&&!calm&&now-fxT<900){ var k=(now-fxT)/900, rr=4+k*12; for(i=0;i<6;i++){ var a=i*1.047+k*2, sx=Math.round(46+Math.cos(a)*rr), sy=Math.round(yT+Math.sin(a)*rr*.7), c=i%2?'#ffd65c':'#ffffff';
         P(sx,sy-1,1,3,c); P(sx-1,sy,3,1,c) } }
   }
@@ -2234,6 +2360,375 @@ hompyGames.add('qpcr',{max:300},function(root,ctx){
   window.hompyTest=window.hompyTest||{};
   window.hompyTest.qpcr={peek:function(){ return {st:st,round:rnd+1,score:score,rows:rowsP.slice(),cols:colsT.slice(),sel:sel,pen:pen,hid:map.classList.contains('hid'),wells:wells.map(function(w){return JSON.parse(JSON.stringify(w))}),marks:marks} }, xy:function(i){ return [OX+(i%COLS)*C+11,OY+(i/COLS|0)*C+11] }, slow:function(s){ t0-=s*1000 }};
   return {show:function(){ draw() }, hide:function(){ if(st==='play'||st==='res') ready() }};
+});
+// Microscope focus: raise the stage until the cells come into view, find the sharpest point, take the picture.
+// Two buttons. A tap moves the stage one step (the fine knob); holding moves it faster and faster (the coarse knob).
+// Three rounds, 4x, 10x and 40x: the higher the power, the thinner the slice that is in focus. Accuracy first, then speed.
+hompyGames.add('focus',{max:300},function(root,ctx){
+  var U=ctx.U, P=U.P, d=document, cv=root.querySelector('.gm-cv'), g=cv&&cv.getContext&&cv.getContext('2d'); if(!g) return;
+  function $(s){return root.querySelector(s)}
+  var elLens=$('.fc-lens b'), elTime=$('.gm-time b'), btn=$('.gm-hold'), kb=root.querySelectorAll('.fc-b'), elLog=$('.gm-log');
+  // each lens: its power, how many steps either side of the focus are still sharp, blur (pixels) per step beyond that, the colour of its ring, [seconds: full time bonus up to, none from]
+  var LENS=[{x:4,dof:5,k:.22,col:'#ff5a6e',par:[4,12]},{x:10,dof:3,k:.36,col:'#ffd65c',par:[5,14]},{x:40,dof:1,k:.62,col:'#6cc4ff',par:[6,16]}];
+  var ZMAX=140, FS=112, FX=5, FY=6, RAD=55, HOLD=260, LOSE=2.5;    // the stage has 141 positions; the field of view is a 112 x 112 picture at (5,6); a hold begins after 260 ms; a picture blurred by 2.5 pixels or more scores nothing
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st='ready', rnd=0, z=0, zf=70, score=0, t0=0, tEnd=0, tSnap=0, dir=0, by='', tDown=0, zDown=0, raf=0, timer=0, lastPts=0, lastE=0, shownR=-1;
+  var off=d.createElement('canvas'); off.width=off.height=FS; var og=off.getContext('2d');
+  var sharp=null, A=new Float32Array(FS*FS*3), B=new Float32Array(FS*FS*3), out=g.createImageData(FS,FS), mask=new Uint8Array(FS*FS), PAD=20, line=new Float32Array(FS+2*PAD+2), pre=new Float32Array(FS+2*PAD+3);
+  (function(){ var c=(FS-1)/2; for(var y=0;y<FS;y++) for(var x=0;x<FS;x++){ var q=Math.sqrt((x-c)*(x-c)+(y-c)*(y-c));             // the round field: 0 outside, 1 on its rim, else how bright (darker towards the edge)
+    mask[y*FS+x]=q>RAD+.5?0:q>RAD-1?1:q>RAD*.8?Math.round(255-70*(q-RAD*.8)/(RAD*.2)):255 } })();
+
+  // ---- the specimen: the cells of the miniroom, as a slide ----
+  function ell(x,y,rx,ry,c){ og.fillStyle=c; for(var dy=-ry;dy<=ry;dy++){ var w=Math.floor(rx*Math.sqrt(Math.max(0,1-dy*dy/((ry+.5)*(ry+.5))))+.5); og.fillRect(x-w,y+dy,2*w+1,1) } }
+  function R(x,y,w,h,c){ og.fillStyle=c; og.fillRect(x,y,w,h) }
+  function young(x,y,s){                                       // s: 0 small (4x), 1 middle (10x), 2 large (40x)
+    if(s===0){ R(x-1,y-1,3,3,'#4fc4ad'); R(x,y,1,1,'#e2fff7'); return }
+    if(s===1){ ell(x,y,5,4,'#4fc4ad'); ell(x,y,4,3,'#e2fff7'); R(x-2,y-1,1,2,'#2a2350'); R(x+2,y-1,1,2,'#2a2350'); R(x-3,y-3,1,1,'#fff'); return }
+    ell(x,y,17,15,'#4fc4ad'); ell(x,y,16,14,'#e2fff7'); ell(x,y+1,14,11,'#f0fffb'); ell(x+4,y-4,6,5,'#c9f5ea'); ell(x+4,y-4,4,3,'#b3ecdf');     // body, and a pale nucleus
+    R(x+3,y-5,1,1,'#8fd9c8'); R(x+6,y-3,1,1,'#8fd9c8'); R(x-12,y-9,3,2,'#fff'); R(x-13,y-7,1,2,'#fff');
+    R(x-7,y,2,5,'#2a2350'); R(x+5,y,2,5,'#2a2350'); R(x-11,y+6,3,2,'#ffa6d6'); R(x+8,y+6,3,2,'#ffa6d6'); R(x-2,y+6,1,1,'#2a2350'); R(x-1,y+7,3,1,'#2a2350'); R(x+2,y+6,1,1,'#2a2350') }
+  function old(x,y,s){
+    if(s===0){ R(x-2,y-1,5,3,'#2a66b5'); R(x-1,y,3,1,'#5aa4e6'); return }
+    if(s===1){ ell(x,y,9,5,'#2a66b5'); ell(x,y,8,4,'#5aa4e6'); R(x-4,y-1,3,1,'#173a78'); R(x+2,y-1,3,1,'#173a78'); R(x-6,y-3,1,1,'#cfe8ff'); R(x-3,y+2,1,1,'#3d83d0'); R(x+4,y+2,1,1,'#3d83d0'); return }
+    ell(x,y,33,18,'#2a66b5'); ell(x,y,32,17,'#5aa4e6'); ell(x-2,y+2,27,12,'#63abea'); ell(x-8,y-5,7,5,'#4a93da'); ell(x-8,y-5,5,3,'#3d83d0');
+    var sp=[[-22,3],[-14,9],[-3,11],[9,8],[18,2],[24,-4],[12,-9],[2,-12],[-18,-8],[5,1],[-10,4],[20,9]]; for(var i=0;i<sp.length;i++) R(x+sp[i][0],y+sp[i][1],2,2,'#3d83d0');
+    R(x-25,y-8,4,2,'#cfe8ff'); R(x-27,y-5,2,2,'#cfe8ff');
+    R(x-2,y-2,7,2,'#173a78'); R(x+12,y-2,7,2,'#173a78'); R(x+6,y+5,5,1,'#173a78') }
+  function imm(x,y,s){
+    if(s===0){ R(x-1,y-1,3,3,'#d98a12'); R(x,y,1,1,'#fff3b0'); R(x-2,y,1,1,'#d98a12'); R(x+2,y,1,1,'#d98a12'); R(x,y-2,1,1,'#d98a12'); R(x,y+2,1,1,'#d98a12'); return }
+    var r=s===1?4:13, k, a; for(k=0;k<(s===1?8:12);k++){ a=k*Math.PI*2/(s===1?8:12); R(Math.round(x+Math.cos(a)*(r+(s===1?2:4)))-(s===1?0:1),Math.round(y+Math.sin(a)*(r+(s===1?2:4)))-(s===1?0:1),s===1?1:3,s===1?1:3,'#d98a12') }
+    ell(x,y,r+1,r+1,'#d98a12'); ell(x,y,r,r,'#fff3b0');
+    if(s===1){ R(x-2,y-1,1,2,'#2a2350'); R(x+2,y-1,1,2,'#2a2350'); return }
+    R(x-9,y-8,3,2,'#fff'); R(x-6,y-1,2,5,'#2a2350'); R(x+5,y-1,2,5,'#2a2350'); R(x-10,y+5,3,2,'#ffb48a'); R(x+8,y+5,3,2,'#ffb48a'); R(x-1,y+6,3,1,'#2a2350') }
+  function specimen(){ var i, k, s=rnd, c=FS/2, placed=[], kinds=s===0?[[young,44,3],[old,7,4],[imm,4,3]]:s===1?[[old,3,11],[imm,2,7],[young,13,7]]:[[old,1,30],[young,3,20],[imm,1,17]];
+    R(0,0,FS,FS,'#f8faff'); for(i=0;i<70;i++) R(Math.random()*FS|0,Math.random()*FS|0,1,1,i%3?'#e9eefb':'#dde6f8');                    // the glass, with a little dust
+    for(k=0;k<kinds.length;k++) for(i=0;i<kinds[k][1];i++){ var tries=0, x, y, ok, rr=kinds[k][2];
+      do{ var a=Math.random()*6.283, q=Math.sqrt(Math.random())*(RAD-(s===2?rr*.55:rr)); x=Math.round(c+Math.cos(a)*q); y=Math.round(c+Math.sin(a)*q); ok=true;
+          for(var j=0;j<placed.length;j++){ var dx=x-placed[j][0], dy=y-placed[j][1], m=rr+placed[j][2]+(s===0?1:2); if(dx*dx+dy*dy<m*m){ ok=false; break } } }
+      while(!ok&&++tries<60);
+      if(ok){ placed.push([x,y,rr]); kinds[k][0](x,y,s) } }
+    sharp=og.getImageData(0,0,FS,FS).data; shownR=-1 }
+
+  // ---- out of focus: a box blur of any (fractional) radius, run twice each way ----
+  function pass(src,dst,r,stride,step){ var Ri=Math.floor(r), f=r-Ri, nrm=1/(2*Ri+1+2*f), n, c, i, o;
+    for(n=0;n<FS;n++) for(c=0;c<3;c++){ var base=n*stride*3+c, first=src[base], lastv=src[base+(FS-1)*step*3];
+      for(i=0;i<FS+2*PAD+2;i++){ o=i-PAD-1; line[i]=o<0?first:o>=FS?lastv:src[base+o*step*3] }
+      pre[0]=0; for(i=0;i<FS+2*PAD+2;i++) pre[i+1]=pre[i]+line[i];
+      for(i=0;i<FS;i++){ o=i+PAD+1; dst[base+i*step*3]=(pre[o+Ri+1]-pre[o-Ri]+f*(line[o-Ri-1]+line[o+Ri+1]))*nrm } } }
+  function field(r,fl){ var i, j, m, w=1-fl; r=Math.min(r,PAD-2);                                       // r: blur radius; fl: 0 to 1, the flash of the camera
+    if(Math.abs(r-shownR)>=.004){ shownR=r;
+      if(r<.02) for(i=0,j=0;i<FS*FS;i++,j+=3){ A[j]=sharp[i*4]; A[j+1]=sharp[i*4+1]; A[j+2]=sharp[i*4+2] }
+      else { for(i=0,j=0;i<FS*FS;i++,j+=3){ B[j]=sharp[i*4]; B[j+1]=sharp[i*4+1]; B[j+2]=sharp[i*4+2] }
+        pass(B,A,r,FS,1); pass(A,B,r,1,FS); pass(B,A,r,FS,1); pass(A,B,r,1,FS); var t=A; A=B; B=t } }
+    var o=out.data; for(i=0,j=0;i<FS*FS;i++,j+=3){ m=mask[i];
+      if(!m){ o[i*4]=23; o[i*4+1]=18; o[i*4+2]=60 } else if(m===1){ o[i*4]=91; o[i*4+1]=99; o[i*4+2]=133 }
+      else { o[i*4]=A[j]*m/255*w+255*fl; o[i*4+1]=A[j+1]*m/255*w+255*fl; o[i*4+2]=A[j+2]*m/255*w+255*fl } o[i*4+3]=255 } }
+  function off0(){ return Math.max(0,Math.abs(Math.round(z)-zf)-LENS[rnd].dof) }                       // steps beyond the sharp zone, counted in whole steps (what is scored)
+  function blur(){ return Math.max(0,Math.abs(z-zf)-LENS[rnd].dof)*LENS[rnd].k }
+
+  // ---- playing ----
+  function label(k){ btn.textContent=''; var s=d.createElement('span'); s.lang='ko'; s.textContent=k==='start'?'시작':k==='snap'?'찰칵':'다시 하기'; btn.appendChild(s); btn.appendChild(d.createTextNode(k==='start'?' START':k==='snap'?' SNAP':' RETRY')) }
+  function keys(on){ for(var i=0;i<kb.length;i++) kb[i].disabled=!on }
+  function hud(now){ elLens.textContent=LENS[rnd].x+'×'; elTime.textContent=U.f1(st==='play'?(t0?(now-t0)/1000:0):tEnd)+' s'; ctx.hud(score) }
+  function deal(){ z=0; zf=42+(Math.random()*67|0); t0=0; tEnd=0; dir=0; specimen() }                 // the stage starts at the bottom; the focus is somewhere between steps 42 and 108
+  function ready(){ clearTimeout(timer); st='ready'; rnd=0; score=0; elLog.textContent=''; ctx.clear(); deal(); label('start'); btn.disabled=false; keys(false);
+    ctx.say('시작을 누르면 4배 렌즈부터 봅니다.','Press start. The 4x lens comes first.'); hud(0); draw() }
+  function go(){ st='play'; deal(); label('snap'); btn.disabled=false; keys(true); hud(0);
+    ctx.say(rnd===0?'올리기를 꾹 눌러 세포를 찾고, 톡톡 눌러 또렷하게 맞춘 뒤 찰칵.':rnd===1?'10배 렌즈. 초점이 맞는 구간이 더 좁습니다.':'40배 렌즈. 꾹 누르면 휙 지나갑니다. 톡톡 맞추세요.',
+            rnd===0?'Hold UP to find the cells, tap to sharpen, then snap.':rnd===1?'The 10x lens: a narrower band is in focus.':'The 40x lens: a hold flies right past. Use taps.'); draw(); loop() }
+  function snap(){ var now=performance.now(), L=LENS[rnd]; release();
+    var e=off0(), t=t0?(now-t0)/1000:0, a=t0?Math.max(0,1-e*L.k/LOSE):0, tf=U.clamp((L.par[1]-t)/(L.par[1]-L.par[0]),0,1), pts=Math.round(70*a+30*a*tf);   // accuracy: what is lost is in proportion to the blur you can see
+    score+=pts; lastPts=pts; lastE=e; tEnd=t; tSnap=now; st='res'; btn.disabled=true; keys(false); hud(now);
+    var li=d.createElement('li'), b=d.createElement('b'), em=d.createElement('em'); b.textContent=L.x+'×'; em.textContent=pts;
+    li.appendChild(b); li.appendChild(d.createTextNode((!t0?'—':e===0?'SHARP':e+' off')+' · '+U.f1(t)+' s')); li.appendChild(em); elLog.appendChild(li);
+    if(!t0) ctx.say('스테이지를 올리지 않아 아무것도 보이지 않아요. 0점','The stage never moved: nothing to see. 0 points');
+    else if(e===0) ctx.say('칼초점! +'+pts+'점','Tack sharp! +'+pts+' points');
+    else if(pts>0) ctx.say((a>=.7?'아깝다, ':'흐려요, ')+'초점에서 '+e+'칸 벗어났어요. +'+pts+'점',(a>=.7?'So close: ':'Blurry: ')+e+(e>1?' steps':' step')+' out of focus. +'+pts+' points');
+    else ctx.say('너무 흐려서 알아볼 수 없어요. 0점','Too blurred to make anything out. 0 points');
+    draw(now); loop();
+    timer=setTimeout(function(){ if(st!=='res') return; if(rnd<2){ rnd++; go() } else done() },1700) }
+  function done(){ st='done'; label('again'); btn.disabled=false; draw();
+    var rank=score>=270?['칼초점 장인','Master of the fine knob']:score>=210?['믿고 맡기는 눈','Eyes you can trust']:score>=130?['가끔 흐린 사진','A blurry shot now and then']:['조동 나사와 친해지는 중','Still making friends with the coarse knob'];
+    ctx.finish(score,'끝! 300점 만점에 '+score+'점, ‘'+rank[0]+'’.','Done! '+score+' out of 300: '+rank[1]+'.') }
+  btn.addEventListener('click',function(){ if(st==='ready'){ go(); ctx.view('.gm-stage','.gm-hold') } else if(st==='play') snap(); else if(st==='done') ready() });
+
+  // one step at once; if the button is still down a quarter of a second later, the stage runs, slowly at first
+  function run(h){ return h<=1.2?14*h+15*h*h:38.4+50*(h-1.2) }                                         // steps covered after holding for h seconds: from 14 steps a second up to 50
+  function at(now){ return now-tDown>HOLD?U.clamp(zDown+dir*run((now-tDown-HOLD)/1000),0,ZMAX):zDown }
+  function press(dr,src){ if(st!=='play'||dir) return; var now=performance.now(); dir=dr; by=src; tDown=now; if(!t0) t0=now; z=zDown=U.clamp(Math.round(z)+dr,0,ZMAX);
+    for(var i=0;i<kb.length;i++) if(+kb[i].getAttribute('data-dir')===dr) kb[i].classList.add('down'); loop() }
+  function release(src){ if(!dir||(src&&src!==by)) return; z=Math.round(at(performance.now())); dir=0; for(var i=0;i<kb.length;i++) kb[i].classList.remove('down') }
+  function loop(){ if(!raf) raf=requestAnimationFrame(tick) }
+  function tick(now){ raf=0; if(ctx.off()){ if(st==='play'||st==='res') ready(); return }
+    if(st==='play'){
+      if(dir) z=at(now);
+      hud(now) }
+    draw(now); if(st==='play'||(st==='res'&&now-tSnap<500)) loop() }
+
+  // ---- drawing ----
+  function knob(cx,cy,r,turn,body,rim,n){ U.disc(g,cx,cy,r+1,'#5b6385'); U.disc(g,cx,cy,r,rim); U.disc(g,cx,cy,r-2,body);
+    for(var i=0;i<n;i++){ var a=turn+i*Math.PI*2/n; P(g,Math.round(cx+Math.cos(a)*(r-1)),Math.round(cy+Math.sin(a)*(r-1)),1,1,'#5b6385') } }
+  function draw(now){ now=now||performance.now(); var x, y, L=LENS[rnd], s;
+    P(g,0,0,160,124,'#e6deff'); for(y=4;y<122;y+=8) for(x=4+((y>>3)%2?4:0);x<160;x+=8) P(g,x,y,1,1,'#f6f1ff');
+    P(g,1,2,120,120,'#5b6385'); P(g,2,3,118,118,'#17123c'); P(g,1,2,1,1,'#e6deff'); P(g,120,2,1,1,'#e6deff'); P(g,1,121,1,1,'#e6deff'); P(g,120,121,1,1,'#e6deff');   // the eyepiece
+    var shot=st==='res'||st==='done', k=shot?(now-tSnap)/450:1;
+    field(st==='ready'?PAD:blur(),st==='res'&&k<1&&!calm?.8*(1-k):0); g.putImageData(out,FX,FY);
+    if(shot){ var c=lastE===0&&lastPts>0?'#ffd65c':'#ff7cc5';                                                           // the picture just taken: a flash, then the marks of the frame
+      P(g,24,25,9,2,c); P(g,24,25,2,9,c); P(g,89,25,9,2,c); P(g,96,25,2,9,c); P(g,24,97,9,2,c); P(g,24,90,2,9,c); P(g,89,97,9,2,c); P(g,96,90,2,9,c) }
+    // the microscope beside it: the lens in use, and the two focus knobs on one axle
+    P(g,126,4,31,116,'#5b6385'); P(g,127,5,29,114,'#eef1f8'); P(g,153,5,3,114,'#c9d0e0'); P(g,126,4,1,1,'#e6deff'); P(g,156,4,1,1,'#e6deff'); P(g,126,119,1,1,'#e6deff'); P(g,156,119,1,1,'#e6deff');
+    P(g,133,9,17,4,'#5b6385'); P(g,134,13,15,24,'#5b6385'); P(g,135,13,13,23,'#dfe4ef'); P(g,135,13,3,23,'#f8faff'); P(g,135,27,13,3,L.col); P(g,137,37,9,3,'#5b6385'); P(g,138,37,7,2,'#aeb8d0'); P(g,139,40,5,2,'#5b6385');
+    s=L.x+'X'; U.text(g,s,142-(U.width(s,1)>>1),18,'#2a2350',1);
+    var zz=z, on=st==='play'&&dir;
+    var fast=on&&now-tDown>HOLD;                                                                                      // the big knob lights up while the stage runs, the small one on a single step
+    knob(141,80,14,zz*.045,fast?'#e3dcff':'#b9a7ff','#8f7fe0',12); knob(141,80,7,zz*.52,on&&!fast?'#ffffff':'#ff9ad5','#e85aae',6);
+    P(g,Math.round(141+Math.cos(zz*.52)*3),Math.round(80+Math.sin(zz*.52)*3),2,2,'#2a2350');
+    if(on){ var up=dir>0; P(g,139,up?58:101,5,1,'#ff4fae'); P(g,140,up?57:102,3,1,'#ff4fae'); P(g,141,up?56:103,1,1,'#ff4fae') }
+    P(g,131,106,21,10,'#17123c'); s=st==='ready'?'---':U.pad(Math.round(zz)); U.text(g,s,142-(U.width(s,1)>>1),109,st==='play'||st==='ready'?'#8ff0ea':lastE===0&&lastPts>0?'#ffd65c':'#ff7cc5',1) }
+
+  // ---- input: the two focus buttons (mouse, finger or keys), the arrow keys, and the space bar for the picture ----
+  for(var bi=0;bi<kb.length;bi++) (function(b){ var dr=+b.getAttribute('data-dir');
+    b.addEventListener('pointerdown',function(e){ if(e.button) return; e.preventDefault(); try{ b.setPointerCapture(e.pointerId) }catch(x){} press(dr,'ptr'+dr) });
+    function up(){ release('ptr'+dr) } b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up); b.addEventListener('lostpointercapture',up);
+    b.addEventListener('contextmenu',function(e){ e.preventDefault() });
+    b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '||e.code==='Space'){ e.preventDefault(); e.stopPropagation(); if(!e.repeat) press(dr,'btn'+dr) } });
+    b.addEventListener('keyup',function(e){ if(e.key==='Enter'||e.key===' '||e.code==='Space'){ e.preventDefault(); release('btn'+dr) } });
+    b.addEventListener('blur',function(){ release('btn'+dr) }) })(kb[bi]);
+  d.addEventListener('keydown',function(e){ if(ctx.off()) return; var t=e.target, tag=t&&t.tagName, ar=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='SUMMARY'||tag==='AUDIO') return;
+    if(ar){ if(st!=='play') return; e.preventDefault(); if(!e.repeat) press(ar,'key'+ar); return }
+    if((e.code==='Space'||e.key===' ')&&tag!=='BUTTON'&&tag!=='A'){ e.preventDefault(); if(!e.repeat&&st==='play') snap() } });
+  d.addEventListener('keyup',function(e){ var ar=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0; if(ar) release('key'+ar) });
+  window.addEventListener('blur',function(){ release() });
+  d.addEventListener('visibilitychange',function(){ if(d.hidden) release() });
+
+  ready();
+  window.hompyTest=window.hompyTest||{};
+  window.hompyTest.focus={peek:function(){ return {st:st,round:rnd+1,lens:LENS[rnd].x,dof:LENS[rnd].dof,par:LENS[rnd].par,z:dir?at(performance.now()):z,zf:zf,off:off0(),blur:blur(),score:score,started:!!t0,held:dir,time:tEnd,last:lastPts} }};
+  return {show:function(){ draw() }, hide:function(){ release(); if(st==='play'||st==='res') ready() }};
+});
+// Cell counting: one large square of a counting chamber. Tap the live cells that count; a second tap takes a cell off the tally.
+// Dead cells (stained blue) are left out. Of the cells lying on the heavy border, those on the top and left lines count, those on the bottom and right lines do not.
+// Three rounds against the clock: more cells and more traps each time.
+hompyGames.add('count',{max:300},function(root,ctx){
+  var U=ctx.U, P=U.P, d=document, cv=root.querySelector('.gm-cv'), g=cv&&cv.getContext&&cv.getContext('2d'); if(!g) return;
+  function $(s){return root.querySelector(s)}
+  var elRound=$('.gm-round b'), elTime=$('.gm-time b'), elN=$('.ct-n b'), bar=$('.tp-bar i'), btn=$('.gm-hold'), elLog=$('.gm-log'), stage=$('.gm-stage');
+  var W=160, H=140, GX=24, GY=14, S=112, Q=28;                 // the large square: 112 x 112 at (24,14), in sixteen small squares of 28
+  // each round: [live cells inside, dead inside, live on the top or left line, live on the bottom or right line, live outside, dead on the top or left line, seconds allowed]
+  var ROUNDS=[[9,3,2,2,1,0,14],[13,4,3,3,2,0,18],[17,5,4,4,2,1,24]];
+  var LIVE=['..bbbbbb..','.baaaaaab.','bafaaaaaab','baadaadaab','baadaadaab','baeaaaaeab','.baaaaaab.','..bbbbbb..'];
+  var DEAD=['..bbbbbb..','.baaaaaab.','bafaaaaaab','baaaaaaaab','baddaaddab','baaaaaaaab','.baaaaaab.','..bbbbbb..'];
+  var CL={a:'#e2fff7',b:'#4fc4ad',d:'#2a2350',e:'#ffa6d6',f:'#ffffff'}, CD={a:'#5f86e8',b:'#27409c',d:'#17123c',f:'#9db6ff'};
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st='ready', rnd=0, score=0, cells=[], t0=0, tEnd=0, fx=[], raf=0, res=null;
+  function label(k){ btn.textContent=''; var s=d.createElement('span'); s.lang='ko'; s.textContent=k==='start'?'시작':k==='done'?'다 셌어요':k==='next'?'다음 판':'다시 하기'; btn.appendChild(s); btn.appendChild(d.createTextNode(k==='start'?' START':k==='done'?' DONE':k==='next'?' NEXT':' RETRY')) }
+  function counts(c){ return c.k==='in'||c.k==='top'||c.k==='left' }                                   // does this cell belong in the count?
+  function tally(){ var n=0; for(var i=0;i<cells.length;i++) if(cells[i].m) n++; return n }
+  function limit(){ return ROUNDS[rnd][6]*1000 }
+  function left(now){ return st==='play'?Math.max(0,limit()-(now-t0)):st==='res'||st==='done'?Math.max(0,limit()-tEnd*1000):limit() }
+  function hud(now){ var l=left(now); elRound.textContent=(rnd+1)+'/3'; elTime.textContent=U.f1(l/1000); elN.textContent=tally(); bar.style.width=(l/limit()*100)+'%'; ctx.hud(score) }
+
+  // ---- dealing the cells: no two overlap, and none sits where it would be unclear whether it is on a line ----
+  function free(x,y){ for(var i=0;i<cells.length;i++) if(Math.abs(cells[i].x-x)<13&&Math.abs(cells[i].y-y)<11) return false; return true }
+  function put(k,dead,pick){ for(var t=0;t<400;t++){ var p=pick(), x=Math.round(p[0]), y=Math.round(p[1]); if(x<5||x>W-5||y<4||y>H-4||!free(x,y)) continue; cells.push({x:x,y:y,k:dead?'dead':k,m:false,on:k}); return } }
+  function rnd2(a,b){ return a+Math.random()*(b-a) }
+  function inside(){ return [rnd2(GX+8,GX+S-8),rnd2(GY+7,GY+S-7)] }
+  function onLine(side){ var along=side==='top'||side==='bottom'?rnd2(GX+16,GX+S-16):rnd2(GY+14,GY+S-14), j=Math.random()*3-1|0;       // on a line, clear of the corners
+    return side==='top'?[along,GY+j]:side==='bottom'?[along,GY+S+j]:side==='left'?[GX+j,along]:[GX+S+j,along] }
+  function outside(){ var s=Math.random()*4|0; return s===0?[rnd2(5,GX-9),rnd2(6,H-6)]:s===1?[rnd2(GX+S+9,W-5),rnd2(6,H-6)]:s===2?[rnd2(8,W-8),rnd2(4,GY-8)]:[rnd2(8,W-8),rnd2(GY+S+8,H-4)] }
+  function deal(){ var r=ROUNDS[rnd], i; cells=[]; fx=[]; res=null;
+    for(i=0;i<r[2];i++) (function(sd){ put(sd,false,function(){ return onLine(sd) }) })(i%2?'left':'top');
+    for(i=0;i<r[3];i++) (function(sd){ put(sd,false,function(){ return onLine(sd) }) })(i%2?'right':'bottom');
+    for(i=0;i<r[5];i++) (function(sd){ put(sd,true,function(){ return onLine(sd) }) })(i%2?'left':'top');
+    for(i=0;i<r[4];i++) put('out',false,outside);
+    for(i=0;i<r[1];i++) put('in',true,inside);
+    for(i=0;i<r[0];i++) put('in',false,inside);
+    cells.sort(function(a,b){ return a.y-b.y||a.x-b.x }) }
+
+  // ---- playing ----
+  function ready(){ st='ready'; rnd=0; score=0; cells=[]; fx=[]; res=null; t0=0; tEnd=0; elLog.textContent=''; ctx.clear(); label('start');
+    ctx.say('시작을 누르면 세포가 나오고 시계가 갑니다.','Press start: the cells appear and the clock starts.'); hud(0); draw() }
+  function go(){ deal(); st='play'; t0=performance.now(); label('done'); hud(t0);
+    ctx.say(rnd===0?'밝은 세포만 눌러서 세세요. 선에 걸친 건 위쪽·왼쪽 선만 셉니다.':rnd===1?'세포가 늘었습니다. 파란 세포와 아래쪽·오른쪽 선을 조심하세요.':'마지막 판. 선 위의 파란 세포도 있습니다.',
+            rnd===0?'Tap the pale cells only. On the border, only the top and left lines count.':rnd===1?'More cells now. Mind the blue ones, and the bottom and right lines.':'Last round. There are blue cells on the lines, too.'); loop(); ctx.view('.gm-stage','.gm-hold') }
+  var WHY={low:['아래쪽·오른쪽 선에 걸친 세포는 세지 않습니다.','Cells on the bottom and right lines are not counted.'],dead:['파란 세포는 죽은 세포라 세지 않습니다.','Blue cells are dead and are not counted.'],
+    out:['테두리 밖의 세포는 세지 않습니다.','Cells outside the border are not counted.'],high:['위쪽·왼쪽 선에 걸친 세포는 셉니다.','Cells on the top and left lines are counted.'],miss:['빠뜨린 세포가 있어요.','Some cells were missed.']};
+  function grade(timeUp){ var now=performance.now(), t=Math.min(limit(),now-t0)/1000, hits=0, wrong=0, should=0, why='', lostIn=0, lostLine=0, i, c, ord=['low','dead','out'];
+    function note(x){ if(!why||ord.indexOf(x)<ord.indexOf(why)) why=x }
+    for(i=0;i<cells.length;i++){ c=cells[i]; var ok=counts(c); if(ok) should++;
+      if(c.m&&ok){ hits++; c.r=1 } else if(c.m){ wrong++; c.r=-1; note(c.k==='dead'?'dead':c.k==='out'?'out':'low') } else if(ok){ c.r=2; if(c.k==='in') lostIn++; else lostLine++ } else c.r=0 }
+    if(!why) why=lostLine&&!lostIn?'high':(lostIn||lostLine)&&!timeUp?'miss':'';                       // one thing to learn from the round: a wrong cell first, then a rule forgotten, then plain misses
+    var acc=should?Math.max(0,(hits-wrong)/should):0, tf=timeUp?0:U.clamp((limit()/1000-t)/(limit()/1000*.45),0,1), pts=5*Math.round((80*acc+20*acc*tf)/5);
+    score+=pts; tEnd=t; res={hits:hits,wrong:wrong,should:should,pts:pts,why:why,t:now}; hud(now);
+    var li=d.createElement('li'), b=d.createElement('b'), em=d.createElement('em'); b.textContent='R'+(rnd+1); em.textContent=pts;
+    li.appendChild(b); li.appendChild(d.createTextNode(hits+'/'+should+(wrong?' · −'+wrong:'')+' · '+U.f1(t)+' s')); li.appendChild(em); elLog.appendChild(li);
+    var head=(timeUp?'시간 끝! ':'')+(hits===should&&!wrong?'전부 맞았어요!':should+'개 중 '+hits+'개'+(wrong?', 잘못 센 것 '+wrong+'개.':'.'))+(pts?' +'+pts+'점':' 0점')+(why?'.':''), headEn=(timeUp?'Time! ':'')+(hits===should&&!wrong?'All correct!':hits+' of '+should+(wrong?', '+wrong+' wrong.':'.'))+(pts?' +'+pts+' points':' 0 points')+(why?'.':'');
+    if(wrong){ stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake') }
+    if(rnd<2){ st='res'; label('next'); ctx.say(head+(why?' '+WHY[why][0]:''),headEn+(why?' '+WHY[why][1]:'')); draw(now); loop(); ctx.view('.gm-stage','.gm-msg') }
+    else { st='done'; label('again'); draw(now); loop();
+      var rank=score>=270?['인간 셀 카운터','A cell counter in human form']:score>=210?['믿고 맡기는 계수','A count you can trust']:score>=130?['가끔 하나씩 더 세는 손','One too many now and then']:['자동 계수기가 그리운 날','A day for the automated counter'];
+      ctx.finish(score,'끝! 300점 만점에 '+score+'점, ‘'+rank[0]+'’.'+(why?' '+WHY[why][0]:''),'Done! '+score+' out of 300: '+rank[1]+'.'+(why?' '+WHY[why][1]:'')) } }
+  btn.addEventListener('click',function(){
+    if(st==='ready'){ rnd=0; score=0; elLog.textContent=''; go() }
+    else if(st==='play') grade(false);
+    else if(st==='res'){ rnd++; go() }
+    else if(st==='done') ready() });
+  cv.addEventListener('pointerdown',function(e){ if(st!=='play'||e.button) return; e.preventDefault(); var p=U.at(cv,e), best=-1, bd=81, i, c;
+    for(i=0;i<cells.length;i++){ c=cells[i]; var dx=p[0]-c.x, dy=p[1]-c.y, q=dx*dx+dy*dy; if(q<bd){ bd=q; best=i } }                // the nearest cell within 9 pixels
+    if(best<0) return; c=cells[best]; c.m=!c.m; fx.push({i:best,t:performance.now(),on:c.m}); hud(performance.now()); loop() });
+  cv.addEventListener('contextmenu',function(e){ e.preventDefault() });
+
+  // ---- drawing ----
+  function sprite(c,now){ var map=c.k==='dead'?DEAD:LIVE, col=c.k==='dead'?CD:CL, x0=c.x-5, y0=c.y-4, r, q, ch, shown=st==='res'||st==='done';
+    for(r=0;r<8;r++) for(q=0;q<10;q++){ ch=map[r].charAt(q); if(ch==='.') continue; P(g,x0+q,y0+r,1,1,ch==='b'&&c.m&&!(shown&&c.r===-1)?'#ff4fae':col[ch]||col.a) }
+    if(c.m&&!shown){ P(g,x0+8,y0-2,3,3,'#ff4fae'); P(g,x0+9,y0-1,1,1,'#fff') }                                                 // a little flag on a counted cell
+    if(shown&&c.r===-1){ for(var k=-3;k<=3;k++){ P(g,c.x+k,c.y+k,2,1,'#ff2e63'); P(g,c.x+k,c.y-k,2,1,'#ff2e63') } }             // counted by mistake
+    if(shown&&c.r===2&&(calm||now-res.t>=2600||((now-res.t)/260|0)%2===0)){ P(g,x0-2,y0-2,4,1,'#ff9a00'); P(g,x0-2,y0-2,1,4,'#ff9a00'); P(g,x0+8,y0-2,4,1,'#ff9a00'); P(g,x0+11,y0-2,1,4,'#ff9a00');   // missed: blinking corners
+      P(g,x0-2,y0+9,4,1,'#ff9a00'); P(g,x0-2,y0+6,1,4,'#ff9a00'); P(g,x0+8,y0+9,4,1,'#ff9a00'); P(g,x0+11,y0+6,1,4,'#ff9a00') } }
+  function draw(now){ now=now||performance.now(); var i, x, y, f;
+    P(g,0,0,W,H,'#eef2fd'); for(y=5;y<H;y+=9) for(x=3+((y/9|0)%2?5:0);x<W;x+=10) P(g,x,y,1,1,'#f8faff');
+    for(i=-1;i<=5;i++){ x=GX+i*Q; if(x>=0&&x<W) P(g,x,0,1,H,'#d5dcf2'); y=GY+i*Q; if(y>=0&&y<H) P(g,0,y,W,1,'#d5dcf2') }           // the grid runs on beyond this square
+    for(i=1;i<4;i++){ P(g,GX+i*Q,GY,1,S,'#aab4d6'); P(g,GX,GY+i*Q,S,1,'#aab4d6') }
+    P(g,GX-1,GY-1,S+2,2,'#5b6385'); P(g,GX-1,GY+S-1,S+2,2,'#5b6385'); P(g,GX-1,GY-1,2,S+2,'#5b6385'); P(g,GX+S-1,GY-1,2,S+2,'#5b6385');   // the heavy border, two pixels thick
+    for(i=0;i<cells.length;i++) sprite(cells[i],now);
+    for(i=fx.length-1;i>=0;i--){ f=fx[i]; var a=now-f.t; if(a>150){ fx.splice(i,1); continue } var c=cells[f.i]; if(!c) continue;
+      var rr=6+(a/50|0); P(g,c.x-rr,c.y-rr+1,2,1,f.on?'#ff4fae':'#7f8baa'); P(g,c.x+rr-1,c.y-rr+1,2,1,f.on?'#ff4fae':'#7f8baa'); P(g,c.x-rr,c.y+rr-2,2,1,f.on?'#ff4fae':'#7f8baa'); P(g,c.x+rr-1,c.y+rr-2,2,1,f.on?'#ff4fae':'#7f8baa') }
+    if(st==='ready'){ var s='?'; P(g,GX+S/2-9,GY+S/2-11,19,23,'#5b6385'); P(g,GX+S/2-8,GY+S/2-10,17,21,'#fff3b0'); U.text(g,s,GX+S/2-4,GY+S/2-7,'#2a2350',3) } }
+  function loop(){ if(!raf) raf=requestAnimationFrame(tick) }
+  function tick(now){ raf=0; if(ctx.off()){ if(st==='play'||st==='res') ready(); return }
+    if(st==='play'){ hud(now); if(now-t0>=limit()){ grade(true); return } }
+    draw(now); if(st==='play'||fx.length||((st==='res'||st==='done')&&res&&now-res.t<2600)) loop() }
+  ready();
+  window.hompyTest=window.hompyTest||{};
+  window.hompyTest.count={peek:function(){ return {st:st,round:rnd+1,score:score,left:left(performance.now()),limit:limit(),tally:tally(),cells:cells.map(function(c){ return {x:c.x,y:c.y,k:c.k,m:c.m,ok:counts(c),r:c.r||0} }),res:res&&{hits:res.hits,wrong:res.wrong,should:res.should,pts:res.pts,why:res.why}} },size:[W,H]};
+  return {show:function(){ draw() }, hide:function(){ if(st==='play'||st==='res') ready() }};
+});
+// Gel loading: an agarose gel in its tank, seen from the front. The pipette tip sways over the wells.
+// Hold the button when the tip is over the target well: it stops swaying and goes down. Let go and the sample comes out.
+// Inside the well is right. Above it the sample drifts off in the buffer; held too long, the tip goes through the bottom of the well. Six lanes.
+hompyGames.add('gel',{max:300},function(root,ctx){
+  var U=ctx.U, P=U.P, d=document, cv=root.querySelector('.gm-cv'), g=cv&&cv.getContext&&cv.getContext('2d'); if(!g) return;
+  function $(s){return root.querySelector(s)}
+  var elRound=$('.gm-round b'), elPips=root.querySelectorAll('.gm-speed i'), btn=$('.gm-hold'), elLog=$('.gm-log'), stage=$('.gm-stage');
+  var SURF=66, TOP=76, DEPTH=14, WX=20, PITCH=16, WW=9, HOVER=50;          // buffer surface, top of the gel, depth of a well, left edge of well 1, well to well, width of a well, where the tip waits (all in pixels)
+  var LANES=[1,2,3,4,5,6];                                                 // the six wells to load (well 0 holds the ladder, well 7 stays empty)
+  var SPEED=[24,30,37,45,54,64], AMP=[7,8,10,12,14,16], FREQ=[.4,.46,.52,.58,.64,.7];   // going down (pixels a second), sway (pixels either side), sway (times a second)
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st='aim', pressSt='', by='', held=false, rnd=0, score=0, tx=0, ty=HOVER, tA=0, tP=0, tEnd=0, ph=0, raf=0, timer=0, wells=[], last=null, fx=[], bands=[];
+  function cx(i){ return WX+i*PITCH+4 }                                    // the middle of well i
+  function label(again){ btn.textContent=''; var s=d.createElement('span'); s.lang='ko'; s.textContent=again?'다시 하기':'꾹 누르기'; btn.appendChild(s); btn.appendChild(d.createTextNode(again?' RETRY':' HOLD')) }
+  function hud(){ elRound.textContent=(Math.min(rnd,5)+1)+'/6'; for(var i=0;i<elPips.length;i++) elPips[i].className=i<=rnd?'on':''; ctx.hud(score) }
+  function sway(now){ var w=(now-tA)/1000*6.2832*FREQ[rnd]; return cx(LANES[rnd])+AMP[rnd]*(.82*Math.sin(w+ph)+.18*Math.sin(2.3*w+1.3+ph)) }
+  function wellAt(x){ for(var i=0;i<8;i++) if(x>=WX+i*PITCH+1&&x<=WX+i*PITCH+WW-2) return i; return -1 }       // which well the end of the tip would go into (a pixel clear of each wall), or -1
+
+  function aim(){ st='aim'; ty=HOVER; tA=performance.now(); ph=Math.random()*6.2832; last=null; hud(); label(false); btn.disabled=false;
+    ctx.say('팁이 '+(LANES[rnd]+1)+'번 well 위에 올 때 꾹 누르고, well 안에서 떼세요.','Hold when the tip is over well '+(LANES[rnd]+1)+'. Let go inside the well.'); draw(); loop() }
+  function reset(){ clearTimeout(timer); rnd=0; score=0; wells=[]; for(var i=0;i<8;i++) wells.push({q:0,how:''}); wells[0]={q:1,how:'ladder'}; fx=[]; bands=[]; elLog.textContent=''; ctx.clear(); aim() }
+  function press(src){ if(held) return; held=true; by=src; pressSt=st; btn.classList.add('down');
+    if(st==='aim'){ var now=performance.now(); tx=Math.round(sway(now)); st='down'; tP=now; ctx.say('내려가는 중…','Going down…'); loop() } }
+  function release(src){ if(!held||(src&&src!==by)) return; held=false; btn.classList.remove('down');
+    if(st==='down'){ ty=depthAt(performance.now()); if(!settle()) drop() }
+    else if(st==='done'&&pressSt==='done') reset() }
+  function settle(){ var w=wellAt(tx);                                                         // has the tip run into something on its way down?
+    if(ty>=TOP&&w<0){ ty=TOP-1; drop('miss'); return true }                                    // the gel between two wells
+    if(ty>=TOP+DEPTH){ ty=TOP+DEPTH+2; drop('pierce'); return true }                           // the bottom of a well
+    return false }
+  function depthAt(now){ return HOVER+SPEED[rnd]*Math.max(0,now-tP)/1000 }
+  // the sample leaves the tip: where it ends up, and what that is worth (50 a lane: 40 for depth, 10 for being in the middle of the well)
+  function drop(how){ var now=performance.now(), lane=LANES[rnd], w=wellAt(tx), y=Math.floor(ty), pts=0, ko, en, into=-1, q=0;
+    if(how==='pierce'){ ko='well 바닥이 뚫렸어요. 샘플이 새어 나갑니다.'; en='The tip went through the bottom of the well. The sample leaks away.'; fx.push({k:'leak',x:tx,t:now}) }
+    else if(how==='miss'){ ko='빗나갔어요. 샘플이 젤 위로 퍼졌습니다.'; en='Missed the well. The sample spreads over the gel.'; fx.push({k:'pool',x:tx,t:now}) }
+    else if(y<SURF){ how='air'; ko='버퍼에 닿기도 전에 쏟았어요.'; en='Let go before the tip even reached the buffer.'; fx.push({k:'cloud',x:tx,y:SURF+2,t:now,n:14}) }
+    else if(y<TOP){ fx.push({k:'cloud',x:tx,y:y,t:now,n:y>=TOP-3?5:12});
+      if(w!==lane){ how='buf0'; ko='well 위가 아니었어요. 샘플이 버퍼 속으로 퍼졌습니다.'; en='Not over the well. The sample drifts away in the buffer.' }
+      else if(y>=TOP-3){ how='near'; pts=25; q=.5; into=lane; ko='well 바로 위에서 넣었어요. 절반쯤은 가라앉았습니다.'; en='Just above the well: about half of it sank in.' }
+      else { how='buf'; pts=10; q=.2; into=lane; ko='너무 일찍 뗐어요. 샘플이 버퍼 속으로 퍼졌습니다.'; en='Too early. Most of the sample drifts away in the buffer.' } }
+    else if(w!==lane){ how='wrong'; into=w; q=.6; ko='옆 well에 넣었어요. '+(w+1)+'번이 아니라 '+(lane+1)+'번입니다.'; en='Wrong well: that was '+(w+1)+', not '+(lane+1)+'.' }
+    else { var dp=y-TOP, off=Math.abs(tx-cx(lane)), dpts=dp>=4&&dp<=9?40:dp>=2&&dp<=11?35:30; pts=dpts+(off<=1?10:off<=2?5:0); q=pts/50; into=lane; how='in';
+      if(pts===50){ ko='완벽해요!'; en='Perfect!' } else if(dp>=12){ ko='들어갔지만 바닥에 닿을 뻔했어요.'; en='In, but the tip nearly touched the bottom.' } else if(dp<=1){ ko='입구에서 넣었어요. 그래도 잘 가라앉았습니다.'; en='Right at the mouth of the well, but it sank in.' }
+      else if(off>2){ ko='들어갔어요. 벽에 바짝 붙었네요.'; en='In, though right against the wall.' } else { ko='잘 들어갔어요.'; en='Nicely in.' } }
+    if(into>=0){ wells[into].q=Math.min(1,wells[into].q+q); wells[into].t=now; if(into!==lane) wells[into].mix=true }
+    wells[lane].how=how;
+    score+=pts; st='res'; tEnd=now; last={how:how,pts:pts,x:tx,y:y,lane:lane}; hud();
+    ctx.say(ko+(pts?' +'+pts+'점':' 0점'),en+(pts?' +'+pts+' points':' 0 points'));
+    var li=d.createElement('li'), b=d.createElement('b'), em=d.createElement('em'); b.textContent='L'+(rnd+1); em.textContent=pts;
+    li.appendChild(b); li.appendChild(d.createTextNode(how==='in'?'IN':how==='near'?'ABOVE':how==='buf'||how==='buf0'||how==='air'?'EARLY':how==='wrong'?'WRONG WELL':how==='miss'?'MISSED':'PIERCED')); li.appendChild(em); elLog.appendChild(li);
+    if(how==='pierce'||how==='miss'){ stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake') }
+    loop(); timer=setTimeout(function(){ if(st!=='res') return; if(rnd<5){ rnd++; aim() } else run() },how==='in'?1300:1700) }
+  // after the last lane: the gel is run and photographed (seen from above now), each lane as bright as it was well loaded
+  function run(){ st='run'; tEnd=performance.now(); btn.disabled=true; bands=[]; for(var i=1;i<8;i++) if(i<7||wells[i].q>0) bands.push({lane:i,y:[62,48,78,55,70,42,58][i-1],q:wells[i].q,mix:i<7&&!!wells[i].mix});
+    ctx.say('전기영동 중…','Running the gel…'); loop(); timer=setTimeout(done,calm?400:2300) }
+  function done(){ st='done'; label(true); btn.disabled=false; draw();
+    var rank=score>=270?['로딩의 달인','Master loader']:score>=210?['믿고 맡기는 손','Hands you can trust']:score>=130?['손이 조금 떨리는 날','A slightly shaky day']:['커피를 줄여 볼까요','Maybe a little less coffee'];
+    ctx.finish(score,'끝! 300점 만점에 '+score+'점, ‘'+rank[0]+'’.','Done! '+score+' out of 300: '+rank[1]+'.') }
+
+  function loop(){ if(!raf) raf=requestAnimationFrame(tick) }
+  function tick(now){ raf=0;
+    if(ctx.off()){ if(st==='down'){ held=false; btn.classList.remove('down'); ty=depthAt(now); if(!settle()) drop() } if(st==='aim'||st==='run') return }
+    if(st==='down'){ ty=depthAt(now); settle() }
+    draw(now);
+    if(st==='aim'||st==='down'||st==='run'||(st==='res'&&now-tEnd<1700)) loop() }
+
+  // ---- drawing ----
+  function pipette(x,y,full){ var i, T='#ffe27a', TD='#d9a514', S='#5a6ad8';            // (x,y): the end of the tip
+    P(g,x-5,0,11,Math.max(0,y-38),'#b9a7ff'); P(g,x-5,0,1,Math.max(0,y-38),'#8f7fe0'); P(g,x+5,0,1,Math.max(0,y-38),'#8f7fe0'); P(g,x-3,0,2,Math.max(0,y-38),'#d6cbff');   // the body of the pipette
+    P(g,x-5,y-39,11,1,'#8f7fe0'); P(g,x-3,y-38,7,9,'#7f8baa'); P(g,x-2,y-38,5,9,'#c9d0e0'); P(g,x-2,y-38,1,9,'#eef1f8');                                                      // the shaft the tip sits on
+    P(g,x-3,y-29,7,3,TD); P(g,x-2,y-29,5,3,T);                                                                                                                                  // the tip: collar, then narrowing to one pixel
+    P(g,x-2,y-26,5,9,TD); P(g,x-1,y-26,3,9,T); P(g,x-1,y-17,3,8,TD); P(g,x,y-17,1,8,T); P(g,x,y-9,1,10,TD);
+    if(full){ P(g,x,y-15,1,6,S); P(g,x,y-9,1,10,S) } }
+  function front(now){ var i, x, y, lane=LANES[Math.min(rnd,5)], s;
+    P(g,0,0,160,124,'#e6deff'); for(y=4;y<110;y+=8) for(x=4+((y>>3)%2?4:0);x<160;x+=8) P(g,x,y,1,1,'#f6f1ff');
+    P(g,0,116,160,1,'#fff'); P(g,0,117,160,2,'#dde3f0'); P(g,0,119,160,1,'#aeb8d0'); P(g,0,120,160,4,'#c8bcf3');                                 // bench
+    P(g,2,56,156,61,'#7f8baa'); P(g,3,56,154,60,'#f4f8ff'); P(g,3,SURF,154,50,'#c9f1f4'); P(g,3,SURF,154,1,'#eafcff');                           // tank, buffer
+    P(g,4,58,1,7,'#fff'); P(g,154,58,1,7,'#dde3f0');
+    P(g,0,60,2,6,'#2a2350'); P(g,158,60,2,6,'#ff4fae'); P(g,6,104,148,1,'#9ad9de');                                                              // the two leads, and the tray under the gel
+    P(g,10,TOP,140,28,'#8f9bd0'); P(g,11,TOP,138,27,'#bcc8f4'); P(g,11,TOP,138,1,'#dbe3ff'); P(g,11,TOP+24,138,3,'#aab7ea');                     // the gel
+    for(i=0;i<8;i++){ x=WX+i*PITCH; var w=wells[i]||{q:0};
+      P(g,x-1,TOP,WW+2,DEPTH+1,'#8f9bd0'); P(g,x,TOP,WW,DEPTH,'#c9f1f4');
+      if(w.q>0){ var h=Math.max(1,Math.round(11*w.q*(w.t?Math.min(1,(now-w.t)/350):1))); P(g,x,TOP+DEPTH-h,WW,h,'#5a6ad8'); P(g,x,TOP+DEPTH-h,WW,1,'#8791ee') }
+      s=String(i+1); U.text(g,s,x+4-(U.width(s,1)>>1),TOP+18,i===lane&&st!=='done'?'#ff4fae':'#7f8baa',1) }
+    x=cx(lane); if(st==='aim'&&(calm||(now/400|0)%2)||st==='down'){ P(g,x,TOP-5,1,3,'#ff4fae'); P(g,x-1,TOP-4,3,1,'#ff4fae'); P(g,x-2,TOP-5,5,1,'#ff4fae') }             // the mark over the target well
+    for(i=fx.length-1;i>=0;i--){ var f=fx[i], a=(now-f.t)/1000, k;
+      if(f.k==='cloud'){ if(a>1.6){ fx.splice(i,1); continue } for(k=0;k<f.n;k++){ var an=k*2.4+f.x, rr=(4+k%5*3)*Math.min(1,a*1.4); if(a<1.1||k%2) P(g,Math.round(f.x+Math.cos(an)*rr),Math.round(Math.max(SURF+1,Math.min(TOP-1,f.y+Math.sin(an)*rr*.5+a*3))),k%3?1:2,1,a>1?'#aab0ee':'#5a6ad8') } }
+      else if(f.k==='pool'){ var wd=Math.min(15,Math.round(a*26)); P(g,f.x-wd,TOP-1,2*wd+1,1,'#5a6ad8'); if(wd>5) P(g,f.x-wd+3,TOP-2,2*wd-5,1,'#8791ee'); P(g,f.x-1,TOP,3,1,'#6f7bd8') }
+      else if(f.k==='leak'){ var ln=Math.min(9,Math.round(a*14)); P(g,f.x-1,TOP+DEPTH,3,2,'#5b6385'); P(g,f.x,TOP+DEPTH+2,1,ln,'#5a6ad8'); P(g,f.x-2,TOP+DEPTH+1,1,1,'#5b6385'); P(g,f.x+2,TOP+DEPTH+1,1,1,'#5b6385'); if(ln>4) P(g,f.x-2,TOP+DEPTH+2+ln-2,5,2,'#8791ee') } }
+    var px=st==='aim'?Math.round(sway(now)):tx, py=st==='aim'?HOVER:Math.floor(ty), up=st==='res'?Math.min(1,(now-tEnd)/500):0;
+    if(st==='res') py=Math.round(py-(py-HOVER)*up*(last&&last.how==='pierce'?0:1));
+    pipette(px,py,st==='aim'||st==='down');
+    P(g,3,SURF,154,1,'#eafcff') }
+  function photo(now){ var i, x, k=st==='run'&&!calm?Math.min(1,(now-tEnd)/2000):1, e=1-(1-k)*(1-k), LAD=[30,36,43,51,60,71,84,99];
+    P(g,0,0,160,124,'#17123c'); P(g,8,6,144,112,'#5b6385'); P(g,9,7,142,110,'#241d55'); P(g,10,8,140,108,'#2e2666');
+    for(i=0;i<8;i++){ x=WX+i*PITCH; P(g,x,14,WW,4,'#17123c'); var s=String(i+1); U.text(g,s,x+4-(U.width(s,1)>>1),8,'#7f76c8',1) }
+    function band(xx,yy,q,smear){ if(q<=0) return; var y2=Math.round(18+(yy-18)*e), c=q>=.9?'#fff3b0':q>=.6?'#ffcf8a':q>=.35?'#e89a7a':'#9a5f7a', gl=q>=.9?'#ffb48a':q>=.6?'#c9805f':'';
+      if(gl){ P(g,xx,y2-1,WW,1,gl); P(g,xx,y2+2,WW,1,gl) } P(g,xx+(q<.35?1:0),y2,WW-(q<.35?2:0),2,c); if(smear) for(var j=y2-8;j<y2;j+=2) P(g,xx+2,j,WW-4,1,'#5a3f6a') }
+    for(i=0;i<LAD.length;i++) band(WX,LAD[i],i%3===1?1:.7);
+    for(i=0;i<bands.length;i++){ var b=bands[i]; band(WX+b.lane*PITCH,b.y,b.q,b.q>0&&b.q<.35); if(b.mix) band(WX+b.lane*PITCH,b.y+13,.4) }
+    if(st==='run'){ P(g,150,60,6,3,'#ff4fae'); P(g,4,60,6,3,'#8ff0ea') } }
+  function draw(now){ now=now||performance.now(); if(st==='run'||st==='done') photo(now); else front(now) }
+
+  // ---- input: mouse or finger on the button, mouse on the picture, or the space bar ----
+  function down(e){ if(e.button) return; e.preventDefault(); try{ e.currentTarget.setPointerCapture(e.pointerId) }catch(x){} press('ptr') }
+  function up(){ release('ptr') }
+  [btn,cv].forEach(function(el){
+    el.addEventListener('pointerdown',function(e){ if(el===cv&&e.pointerType==='touch') return; down(e) });
+    el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); el.addEventListener('lostpointercapture',up);
+    el.addEventListener('contextmenu',function(e){ e.preventDefault() }) });
+  d.addEventListener('keydown',function(e){ var sp=e.code==='Space'||e.key===' ';
+    if(!sp&&!(e.key==='Enter'&&e.target===btn)) return;
+    if(ctx.off()) return;
+    var t=e.target, tag=t&&t.tagName;
+    if(t!==btn&&(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='BUTTON'||tag==='SUMMARY'||tag==='AUDIO')) return;
+    e.preventDefault(); if(!e.repeat) press('key') });
+  d.addEventListener('keyup',function(e){ if((e.code==='Space'||e.key===' '||e.key==='Enter')&&held&&by==='key'){ e.preventDefault(); release('key') } });
+  window.addEventListener('blur',function(){ release() });
+  d.addEventListener('visibilitychange',function(){ if(d.hidden) release() });
+
+  reset();
+  window.hompyTest=window.hompyTest||{};
+  window.hompyTest.gel={peek:function(){ var now=performance.now(); return {st:st,round:rnd+1,lane:LANES[Math.min(rnd,5)],score:score,x:st==='aim'?sway(now):tx,y:st==='down'?depthAt(now):ty,centre:cx(LANES[Math.min(rnd,5)]),speed:SPEED[Math.min(rnd,5)],amp:AMP[Math.min(rnd,5)],held:held,last:last,wells:wells.map(function(w){ return {q:w.q,how:w.how} })} },
+    geo:{surf:SURF,top:TOP,depth:DEPTH,hover:HOVER,wx:WX,pitch:PITCH,ww:WW}};
+  return {show:function(){ if(st==='aim') aim(); else draw() }, hide:function(){ release(); if(st==='aim'||st==='down'||st==='res'||st==='run'){ clearTimeout(timer); reset() } }};
 });
 if(window.hompyGames) hompyGames.ready();
 // The guestbook (Visitor tab): a character to dress up, a name and a message. Entries are kept in the store, ten to a page, newest first.

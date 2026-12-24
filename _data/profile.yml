@@ -370,6 +370,42 @@ game:
       - ko: "한 플레이트에서 여러 유전자와 여러 샘플을 한꺼번에 재기 때문에, 줄마다 primer를, 칸마다 샘플을 정해 구역을 나눕니다. 그래서 한 줄만 밀려도 엉뚱한 유전자를 재게 됩니다."
         en: "Several genes and several samples are measured on one plate, so the plate is divided into zones: one primer per row, one sample per column. Slip by a single row and you measure the wrong gene."
 
+  # 현미경 초점 맞추기
+  focus:
+    name_ko: "현미경 초점 맞추기"
+    name_en: "Microscope focus"
+    line_ko: "가장 또렷한 초점을 빨리 찾기"
+    line_en: "Find the sharpest focus, fast"
+    about:
+      - en: "On a microscope you get close with the coarse focus knob and finish with the fine one. Here a tap on a button is the fine knob (one step), and holding it down is the coarse knob (faster and faster)."
+        ko: "현미경은 조동 나사로 대강 맞추고 미동 나사로 또렷하게 다듬습니다. 여기서는 버튼을 톡 누르면 미동(한 칸), 꾹 누르고 있으면 조동(점점 빠르게)입니다."
+      - en: "The stage starts at the bottom. Hold UP until the cells appear, tap to find the sharpest point, then press SNAP. Three rounds, at 4x, 10x and 40x: the higher the power, the narrower the band that is in focus. Accuracy counts most, speed second."
+        ko: "스테이지는 맨 아래에서 시작합니다. 올리기를 꾹 눌러 세포가 보이기 시작하면, 톡톡 눌러 가장 또렷한 곳을 찾고 찰칵을 누르세요. 4배, 10배, 40배 순서로 세 판이고, 배율이 높을수록 초점이 맞는 구간이 좁아집니다. 정확할수록, 그리고 빠를수록 점수가 높습니다."
+
+  # 세포 계수
+  count:
+    name_ko: "세포 계수"
+    name_en: "Cell counting"
+    line_ko: "살아 있는 세포만 골라 세기"
+    line_en: "Count the live cells, and only those"
+    about:
+      - en: "A hemocytometer is a glass slide with a grid etched into it. Count the cells in a marked square and you can work out how many there are in the whole sample. Mixed with trypan blue, only the dead cells turn blue, so the live ones can be counted on their own."
+        ko: "혈구계산판은 격자가 새겨진 유리판입니다. 정해진 칸 안의 세포를 세면 샘플 전체의 세포 수를 계산할 수 있습니다. 트리판 블루를 섞으면 죽은 세포만 파랗게 물들어서, 살아 있는 세포만 골라 셀 수 있습니다."
+      - en: "Tap the live cells inside the heavy border to count them. Leave the blue ones out. Of the cells lying on the border, only those on two of its sides count. Here that means the top and left lines: count the cells on those, but not the ones on the bottom and right lines. Three rounds; the more exact you are and the sooner you finish, the higher the score."
+        ko: "굵은 테두리 안의 살아 있는 세포를 눌러서 세어 주세요. 파란 세포는 세지 않습니다. 테두리 선에 걸친 세포는 네 변 중 두 변의 것만 셉니다. 여기서는 위쪽 선과 왼쪽 선에 걸친 세포를 세고, 아래쪽 선과 오른쪽 선에 걸친 세포는 세지 않습니다. 모두 세 판이고, 정확할수록 그리고 빨리 끝낼수록 점수가 높습니다."
+
+  # 젤 로딩
+  gel:
+    name_ko: "젤 로딩"
+    name_en: "Gel loading"
+    line_ko: "떨리는 팁으로 well에 샘플 넣기"
+    line_en: "Load the wells with a shaky tip"
+    about:
+      - en: "To run a gel, each DNA sample goes into a well, a small pit in the agarose gel. The sample is mixed with loading dye first: the dye gives it a colour you can see, and makes it denser than the buffer, so it sinks to the bottom of the well."
+        ko: "전기영동을 하려면 아가로스 젤의 작은 홈(well)에 DNA 샘플을 넣어야 합니다. 샘플에는 먼저 로딩 다이를 섞습니다. 로딩 다이는 색이 있어서 샘플이 눈에 보이게 하고, 샘플을 버퍼보다 무겁게 만들어 well 바닥으로 가라앉게 합니다."
+      - en: "The tip sways from side to side. Hold the button when it is over the target well: the tip goes down, and the sample comes out the moment you let go. Let go while the end of the tip is inside the well. Too early and the sample drifts away in the buffer; too late and the tip goes through the bottom of the well. Miss the well and the sample spreads over the gel. Six lanes, each shakier and faster than the last."
+        ko: "팁이 좌우로 흔들립니다. 목표 well 위에 왔을 때 버튼을 꾹 누르면 팁이 내려가고, 손을 떼는 순간 샘플이 나옵니다. 팁 끝이 well 안에 들어왔을 때 떼세요. 너무 일찍 떼면 샘플이 버퍼 속으로 퍼지고, 너무 늦으면 well 바닥이 뚫립니다. well을 빗나가면 샘플이 젤 위로 퍼집니다. 모두 여섯 레인이고, 갈수록 손이 더 떨리고 빨라집니다."
+
 
 # -------------------------------------------------- 방문자 수, 게임 순위, 방명록을 적어 둘 곳
 # 이 사이트는 파일만 보여 주기 때문에, 방문자 수와 순위, 방명록처럼 쌓이는 것은 바깥에 적어 둘 곳이 있어야 합니다.
